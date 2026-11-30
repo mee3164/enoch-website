@@ -171,6 +171,7 @@ sec_contact = f'''<section id="contact" class="sec dark">
 {label('09', 'CONTACT')}
 <h2>상담은<br>편한 방법으로.</h2>
 <p class="lead">원하는 과목과 목표, 가능한 시간만 알려 주세요.</p>
+<a class="trial" href="{e(C.get('naverPlace') or C['naverMap'])}" target="_blank" rel="noopener">체험수업 예약하기 <small>네이버 예약</small></a>
 <div class="ctas big">{ctas}</div>
 </section>'''
 
@@ -286,6 +287,8 @@ figcaption{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var
 .ctas .tel{background:var(--iv);color:#111}
 .ctas.big a{height:64px;font-size:15px}
 .ctas small{font-size:10px;font-weight:400;opacity:.6}
+.trial{display:flex;justify-content:center;align-items:center;gap:10px;height:64px;margin-bottom:8px;background:var(--lime);color:#111;text-decoration:none;font-weight:700;font-size:16px;max-width:640px}
+.trial small{font-weight:400;font-size:12px;opacity:.7}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bk);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
 .dock .ctas{max-width:536px;margin:0 auto}
 footer{background:var(--bk);color:var(--iv);padding:40px 20px 60px;border-top:1px solid #333}
