@@ -61,10 +61,11 @@ sec_principle = f'''<section id="about" class="sec">
 </section>'''
 
 subjects = ['Vocal', 'Guitar', 'Drum', 'Bass', 'Piano', 'MIDI', 'Composition']
+SLUG = {x: x.lower() for x in subjects}
 sec_lesson = f'''<section id="lesson" class="sec">
 {label('02', 'LESSON')}
 <h2>모든 과정,<br>1:1 레슨입니다.</h2>
-<ul class="subjects">{''.join(f'<li><span class="en">{s}</span><span class="ko">{SUBJ_KO[s]}</span></li>' for s in subjects)}</ul>
+<ul class="subjects">{''.join(f'<li><a href="{SLUG[s]}/"><span class="en">{s}</span><span class="ko">{SUBJ_KO[s]} →</span></a></li>' for s in subjects)}</ul>
 <div class="courses">
   <div><h3>입시</h3><p>시험장에서도 연습한 만큼 연주할 수 있도록, 주기적으로 모의고사를 진행합니다.</p></div>
   <div><h3>취미</h3><p>처음 악기를 잡는 날부터, 좋아하는 곡을 내 소리로 연주하는 날까지.</p></div>
@@ -249,7 +250,8 @@ h2{font-size:30px;line-height:1.3;font-weight:700;letter-spacing:-.02em;margin-b
 .principles .ko{font-size:19px;font-weight:600}
 .principles .en{font-size:13px;color:var(--gy);font-weight:300}
 .subjects{list-style:none;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--bk);margin-bottom:28px}
-.subjects li{padding:14px 0;border-bottom:1px solid var(--ln);display:flex;align-items:baseline;gap:8px}
+.subjects li{padding:14px 0;border-bottom:1px solid var(--ln)}
+.subjects li a{display:flex;align-items:baseline;gap:8px;text-decoration:none}
 .subjects li:nth-child(odd){padding-right:10px}
 .subjects .en{font-weight:700;font-size:20px;letter-spacing:-.01em}
 .subjects .ko{font-size:13px;color:var(--gy)}
@@ -411,9 +413,10 @@ page = f'''<!doctype html>
 </body>
 </html>'''
 open(os.path.join(DIST, 'index.html'), 'w').write(page)
+SUBURLS = ''.join('<url><loc>' + SITE_URL + SLUG[x] + '/</loc></url>' for x in subjects)
 if SITE_URL:
     open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n')
-    open(os.path.join(DIST, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE_URL}</loc></url></urlset>\n')
+    open(os.path.join(DIST, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE_URL}</loc></url>{SUBURLS}</urlset>\n')
 print('site/dist/index.html', f'teachers {len(T)}')
 
 # ── 미리보기용 (claude.ai 링크): 문서 껍데기를 뺀 같은 페이지 → dist/artifact.html ──
@@ -425,3 +428,6 @@ head = re.sub(r'<title>.*?</title>', '<title>에녹실용음악학원 홈페이�
 head = head.replace('header{position:sticky;top:0;', 'header{position:sticky;top:env(safe-area-inset-top,0px);')
 head = head.replace('body{background:var(--iv);', 'body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:25;background:#F1EDE4}\nbody{background:var(--iv);')
 open(os.path.join(DIST, 'artifact.html'), 'w').write(head + body)
+
+# 과목별 페이지
+exec(open(os.path.join(HERE, 'build_subjects.py'), encoding='utf-8').read())
