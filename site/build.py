@@ -10,6 +10,8 @@ DIST = os.path.join(HERE, 'dist')
 B = json.load(open(os.path.join(ROOT, 'templates/brand.json')))
 T = json.load(open(os.path.join(HERE, 'data/teachers.json')))
 C = json.load(open(os.path.join(HERE, 'data/contact.json')))
+RES = json.load(open(os.path.join(HERE, 'data/results.json')))
+PRICE = json.load(open(os.path.join(HERE, 'data/prices.json')))
 SITE_URL = C.get('siteUrl', '')
 
 e = html.escape
@@ -71,10 +73,11 @@ sec_lesson = f'''<section id="lesson" class="sec">
 </div>
 </section>'''
 
+FILTERS = [('ALL', '전체'), ('Vocal', '보컬'), ('Guitar', '기타'), ('Drum', '드럼'), ('Bass', '베이스'), ('Piano', '피아노'), ('MIDI', '미디'), ('작곡', '작곡')]
 def teacher(t):
     p = img(t['photo'], 't-' + t['id'], 720, 1.25, focus=tuple(t.get('focus', (0.5, 0.35))), zoom=t.get('zoom', 1.0))
     car = ''.join(f'<li>{e(c)}</li>' for c in t['career'])
-    return f'''<article class="teacher" id="t-{t['id']}">
+    return f'''<article class="teacher" id="t-{t['id']}" data-s="{e(t['subject'])}">
   <img src="{p}" alt="{e(t['nameKo'])} {SUBJ_KO.get(t['subject'], t['subject'])} 강사" loading="lazy" width="720" height="900">
   <p class="subj"><i></i>{t['subject']}</p>
   <h3 class="en">{e(t['nameEn'])}</h3>
@@ -84,22 +87,64 @@ def teacher(t):
 </article>'''
 
 sec_teachers = f'''<section id="teachers" class="sec">
-{label('03', 'TEACHERS')}
+{label('04', 'TEACHERS')}
 <h2>함께 가르치는 사람들</h2>
-<p class="lead">파트별 강사가 1:1로 수업합니다. 옆으로 넘겨 보세요.</p>
-<div class="rail">{''.join(teacher(t) for t in T)}</div>
+<p class="lead">20명이 넘는 파트별 강사가 1:1로 수업합니다.</p>
+<div class="filter" role="tablist">{''.join(f'<button data-f="{f}"{" class=on" if f=="ALL" else ""}>{l}</button>' for f, l in FILTERS)}</div>
+<div class="rail tgrid">{''.join(teacher(t) for t in T)}</div>
 </section>'''
 
 spaces = ''.join(f'<figure><img src="{img(s, n, 900, 1.25)}" alt="{c}" loading="lazy" width="900" height="1125"><figcaption>{c}</figcaption></figure>' for s, n, c in SPACES)
 sec_space = f'''<section id="space" class="sec">
-{label('04', 'SPACE')}
+{label('06', 'SPACE')}
 <h2>분위기에<br>가장 신경 썼어요.</h2>
 <p class="lead">수강생은 운영시간 안에 연습실을 자유롭게 이용할 수 있습니다.</p>
 <div class="rail">{spaces}</div>
 </section>'''
 
+def res_year(y):
+    rows = ''.join(f'<li><span class="st{" fin" if i["stage"] in ("최종 합격", "합격") else ""}">{e(i["stage"])}</span><b>{e(i["school"])}</b><span class="dp">{e(i["dept"])}{(" · " + e(i["note"])) if i["note"] else ""}</span></li>' for i in y['items'])
+    return f'<div class="yr"><p class="y">{y["year"]}</p><ul>{rows}</ul></div>'
+sec_result = f'''<section id="result" class="sec">
+{label('03', 'RESULTS')}
+<h2>합격은,<br>준비한 만큼 나옵니다.</h2>
+<p class="lead">합격 통지서에 적힌 그대로 옮깁니다. 1단계 합격과 최종 합격은 나눠 적어요.</p>
+<div class="years">{''.join(res_year(y) for y in RES['years'])}</div>
+<p class="note">시험장에서도 연습한 만큼 연주할 수 있도록, 주기적으로 모의고사를 진행합니다.</p>
+</section>'''
+
+def prow(r):
+    ex = f'<small>{e(r["extra"])}</small>' if r['extra'] else ''
+    return f'<div class="pr"><span class="n">{e(r["name"])}{ex}</span><span class="p">{e(r["price"])}</span></div>'
+sec_price = f'''<section id="price" class="sec">
+{label('05', 'TUITION')}
+<h2>레슨비를<br>숨기지 않습니다.</h2>
+<p class="lead">{e(PRICE['basis'])}. 상담 전에 먼저 확인해 보세요.</p>
+<p class="ptag">1:1 PRIVATE LESSON</p>
+<div class="ptable">{''.join(prow(r) for r in PRICE['private'])}</div>
+<p class="ptag">GROUP LESSON</p>
+<div class="ptable">{''.join(prow(r) for r in PRICE['group'])}</div>
+<p class="note">한 번에 22,500원. 일주일에 30분이면, 혼자 연습하는 나머지 시간의 방향이 정해집니다.</p>
+</section>'''
+
+FAQ = [
+    ('처음 배우는데 괜찮을까요?', '모든 과정이 1:1이라 한 사람의 속도에 맞춰 시작합니다. 같은 곡도 사람마다 다르게 가르치고, 기본은 건너뛰지 않아요.'),
+    ('체험수업은 어떻게 예약하나요?', '네이버 플레이스에서 체험수업을 예약할 수 있습니다.'),
+    ('상담은 어떻게 하나요?', '방문 상담은 네이버 톡톡 · 카카오톡 채널 · 전화(' + B['phone'] + ')로 예약할 수 있어요.'),
+    ('30분 수업, 너무 짧지 않나요?', '1:1 레슨의 30분은 처음부터 끝까지 내 소리만 듣는 시간입니다. 무엇을 어떻게 연습할지, 다음 일주일의 방향이 정해져요.'),
+    ('연습실을 쓸 수 있나요?', '수강생은 운영시간 안에 연습실을 자유롭게 이용할 수 있습니다.'),
+    ('입시도 준비할 수 있나요?', '입시 · 취미 · 성인 · 전문 과정이 있고, 모두 1:1입니다. 시험장에서도 연습한 만큼 연주할 수 있도록, 주기적으로 모의고사를 진행합니다.'),
+    ('어디에 있나요?', B['address'] + '. ' + B['directions'] + '.'),
+    ('운영시간은요?', '평일 13:00–22:00, 토요일 10:00–18:00, 일요일 휴무입니다.'),
+]
+sec_faq = f'''<section id="faq" class="sec">
+{label('07', 'FAQ')}
+<h2>자주 묻는 질문</h2>
+<div class="faq">{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)}</div>
+</section>'''
+
 sec_visit = f'''<section id="visit" class="sec">
-{label('05', 'VISIT')}
+{label('08', 'VISIT')}
 <h2>오시는 길</h2>
 <dl class="info">
   <dt>주소</dt><dd>{e(B['address'])}</dd>
@@ -123,7 +168,7 @@ TEL = 'tel:' + B['phone'].replace(' ', '')
 ctas = cta(C['kakao'], '카카오톡', 'kakao') + cta(C['naverTalk'], '네이버 톡톡', 'naver') + cta(TEL, '전화 상담', 'tel')
 
 sec_contact = f'''<section id="contact" class="sec dark">
-{label('06', 'CONTACT')}
+{label('09', 'CONTACT')}
 <h2>상담은<br>편한 방법으로.</h2>
 <p class="lead">원하는 과목과 목표, 가능한 시간만 알려 주세요.</p>
 <div class="ctas big">{ctas}</div>
@@ -158,6 +203,9 @@ ld = {
 if SITE_URL: ld["url"] = SITE_URL
 same = [u for u in (C.get('instagram'), C.get('naverMap')) if u]
 if same: ld["sameAs"] = same
+
+ld_faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
 
 TITLE = '에녹실용음악학원 시흥점 | 시흥 대야역 실용음악학원 · 보컬 기타 드럼 베이스 피아노 미디 작곡 1:1'
 DESC = '경기도 시흥시 은행로 157 2층, 대야역 인근 실용음악학원. 보컬·기타·드럼·베이스·피아노·미디·작곡, 입시·취미·성인·전문 과정 모두 1:1 레슨. 나만의 진짜 소리를 찾는 곳.'
@@ -245,6 +293,68 @@ footer .ghost{font-weight:700;font-size:min(27vw,150px);letter-spacing:-.04em;co
 footer .sig{font-size:22px;font-weight:600;margin:20px 0 26px;line-height:1.4}
 footer .sig span{font-size:14px;color:#999;font-weight:300}
 footer .small{font-size:12px;color:#999;line-height:1.8;border-top:1px solid #333;padding-top:16px}
+.hcta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.hcta a{display:flex;align-items:center;justify-content:center;height:54px;text-decoration:none;font-weight:600;font-size:15px}
+.hcta .pri{background:var(--bk);color:var(--iv)}
+.hcta .sec2{border:1px solid var(--bk)}
+.facts{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px;border-top:1px solid var(--bk)}
+.facts li{padding:12px 4px 0;display:flex;flex-direction:column}
+.facts b{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.facts span{font-size:11px;color:var(--gy);line-height:1.35}
+.years{display:grid;gap:26px}
+.yr .y{font-family:var(--mono);font-size:13px;letter-spacing:.2em;border-bottom:1px solid var(--bk);padding-bottom:8px}
+.yr ul{list-style:none}
+.yr li{display:grid;grid-template-columns:86px 1fr;padding:12px 0;border-bottom:1px solid var(--ln);column-gap:10px}
+.yr .st{font-size:11px;font-family:var(--mono);color:var(--gy);padding-top:4px;grid-row:span 2}
+.yr .st.fin{color:var(--bk);font-weight:600}
+.yr b{font-size:16px}
+.yr .dp{font-size:13px;color:#555;font-weight:300}
+.note{margin-top:20px;font-size:14px;color:#555;background:var(--sage);padding:14px 16px}
+.ptag{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--gy);margin:22px 0 8px}
+.ptable{border-top:1px solid var(--bk)}
+.pr{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--ln);gap:12px}
+.pr .n{font-size:15px;font-weight:600}
+.pr .n small{display:block;font-size:12px;font-weight:300;color:var(--gy)}
+.pr .p{font-size:17px;font-weight:700;white-space:nowrap}
+.filter{display:flex;gap:6px;overflow-x:auto;margin:-6px -20px 16px;padding:0 20px;scrollbar-width:none}
+.filter button{flex:0 0 auto;border:1px solid var(--bk);background:none;font:inherit;font-size:13px;padding:7px 14px;border-radius:0;cursor:pointer;color:var(--bk)}
+.filter button.on{background:var(--bk);color:var(--iv)}
+.faq details{border-bottom:1px solid var(--ln)}
+.faq details:first-child{border-top:1px solid var(--bk)}
+.faq summary{list-style:none;cursor:pointer;padding:16px 28px 16px 0;font-weight:600;font-size:16px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:2px;top:13px;font-weight:300;font-size:22px}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 0 16px;color:#555;font-size:14px}
+@media (min-width:900px){
+ body{padding-bottom:0}
+ .wrap{max-width:1120px}
+ header{padding:18px 40px;font-size:12px}
+ nav.toc{padding:12px 40px;justify-content:center;gap:28px}
+ .sec{padding:96px 40px}
+ h2{font-size:44px}
+ .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;padding:40px;align-items:end}
+ .hero img{grid-row:span 6}
+ .hero .big{font-size:150px;margin-top:0}
+ #about,#lesson,#price,#faq,#visit{display:grid;grid-template-columns:1fr 1.3fr;column-gap:64px;align-items:start}
+ #about>.label,#lesson>.label,#price>.label,#faq>.label,#visit>.label{grid-column:1/-1}
+ #about>h2,#lesson>h2,#price>h2,#faq>h2,#visit>h2{grid-column:1}
+ #about>*:not(.label):not(h2),#lesson>*:not(.label):not(h2),#faq>*:not(.label):not(h2),#visit>*:not(.label):not(h2){grid-column:2}
+ #price>*:not(.label):not(h2):not(.lead){grid-column:2}
+ #price>.lead{grid-column:1}
+ .subjects{grid-template-columns:repeat(4,1fr)}
+ .courses{grid-template-columns:1fr 1fr}
+ .years{grid-template-columns:1fr 1fr;gap:48px}
+ .tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px;overflow:visible;margin:0;padding:0}
+ .teacher{flex:none}
+ .teacher[hidden]{display:none}
+ #space .rail{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;overflow:visible;margin:0;padding:0}
+ #space figure{flex:none}
+ .filter{margin:0 0 24px;padding:0;flex-wrap:wrap}
+ .ctas.big{max-width:640px}
+ .dock{display:none}
+ footer{padding:64px 40px 80px}
+}
 '''
 
 TICK = ' — '.join(['ENOCH MUSIC ACADEMY', 'FIND YOUR OWN TRUE SOUND', '나만의 진짜 소리를 찾는 곳'] * 4)
@@ -263,12 +373,13 @@ page = f'''<!doctype html>
 {f'<link rel="canonical" href="{SITE_URL}">' if SITE_URL else ''}
 <meta property="og:locale" content="ko_KR">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps(ld_faq, ensure_ascii=False)}</script>
 <style>{CSS}</style>
 </head>
 <body>
 <div class="wrap">
 <header><a href="#top">ENOCH MUSIC ACADEMY</a><a href="#contact">상담 →</a></header>
-<nav class="toc"><a href="#about">ABOUT</a><a href="#lesson">LESSON</a><a href="#teachers">TEACHERS</a><a href="#space">SPACE</a><a href="#visit">VISIT</a><a href="#contact">CONTACT</a></nav>
+<nav class="toc"><a href="#about">ABOUT</a><a href="#lesson">LESSON</a><a href="#result">RESULTS</a><a href="#teachers">TEACHERS</a><a href="#price">TUITION</a><a href="#space">SPACE</a><a href="#faq">FAQ</a><a href="#visit">VISIT</a><a href="#contact">CONTACT</a></nav>
 <main id="top">
 <section class="hero">
 <img src="{HERO}" alt="에녹실용음악학원 시흥점 ENOCH 로고 월" width="1080" height="1296">
@@ -276,18 +387,24 @@ page = f'''<!doctype html>
 <p class="sig">{e(B['signature'])}</p>
 <p class="sig-en">{e(B['signatureEn'])}</p>
 <p class="name"><span>{e(B['name'])}</span><span>시흥 · 대야역</span></p>
+<div class="hcta"><a class="pri" href="{e(C.get('naverPlace') or C['naverMap'])}" target="_blank" rel="noopener">체험수업 예약</a><a class="sec2" href="#price">레슨비 보기</a></div>
+<ul class="facts"><li><b>1:1</b><span>모든 과정</span></li><li><b>20+</b><span>파트별 강사</span></li><li><b>자유</b><span>운영시간 내 연습실</span></li><li><b>10분</b><span>대야역 도보 10–15분</span></li></ul>
 </section>
 <div class="ticker"><span>{TICK} — {TICK} — </span></div>
 {sec_principle}
 {sec_lesson}
+{sec_result}
 {sec_teachers}
+{sec_price}
 {sec_space}
+{sec_faq}
 {sec_visit}
 {sec_contact}
 </main>
 {footer}
 </div>
 <div class="dock"><div class="ctas">{ctas}</div></div>
+<script>document.querySelectorAll('.filter button').forEach(b=>b.onclick=()=>{{document.querySelectorAll('.filter button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;document.querySelectorAll('.teacher').forEach(t=>{{t.hidden=f!=='ALL'&&!t.dataset.s.includes(f)}})}})</script>
 </body>
 </html>'''
 open(os.path.join(DIST, 'index.html'), 'w').write(page)
