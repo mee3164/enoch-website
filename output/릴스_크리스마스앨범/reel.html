@@ -1,100 +1,130 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>릴스 — 크리스마스 앨범 추천</title>
-<!-- 릴스 1080×1920, 21초. R&B · 소울 결의 크리스마스 앨범 6장 (2026-12-08 원장님).
-     앨범 커버 이미지는 저작권 때문에 쓰지 않고, 돌아가는 LP를 그려서 대신함. 특정 가수가 추천했다는 표현은 쓰지 않음.
-     node render.mjs reel.html 21 reel.mp4  /  미리보기: node render.mjs reel.html peek 1 4 18 20 -->
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>릴스 — 크리스마스 R&B 앨범 7장</title>
+<!-- 릴스 1080×1920, 약 21초 (2026-12-08 원장님). 앨범 커버는 원장님이 준 이미지(src/, 저장소 제외) + 출처 작게 표기.
+     장면: 훅(0–2.2, 커버 7장이 부채꼴로 펼쳐짐) → 앨범 7장(각 2.3초, 커버에서 LP가 빠져나와 회전) → 마무리(그리드 + ENOCH)
+     특정 가수가 추천했다는 표현은 쓰지 않음. node render.mjs reel.html 21.3 reel.mp4 -->
 <link rel="stylesheet" href="../../templates/card.css">
 <style>
 html,body{background:#555}
-#R{position:relative;width:1080px;height:1920px;overflow:hidden;background:#F1EDE4;color:#111;font-family:var(--ko);word-break:keep-all}
-.sc{position:absolute;inset:0;opacity:0}
-.hd{position:absolute;left:96px;right:96px;top:150px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:22px;letter-spacing:2.4px;padding-bottom:16px;border-bottom:1.5px solid currentColor}
-/* 오프닝 */
-#s0{background:#111;color:#F1EDE4}
-#s0 .k{position:absolute;left:96px;top:600px;font-family:var(--mono);font-size:26px;letter-spacing:5px;color:#E8C9BE}
-#s0 .t{position:absolute;left:92px;top:650px;font-size:104px;font-weight:800;letter-spacing:-4px;line-height:1.15}
-#s0 .s{position:absolute;left:96px;top:1000px;font-size:36px;font-weight:400;color:#C9C4BB;letter-spacing:-.5px;line-height:1.5}
-#s0 .lp{position:absolute;left:560px;top:1150px}
-/* 앨범 카드 */
-.al .no{position:absolute;left:96px;top:260px;font-family:var(--mono);font-size:26px;letter-spacing:4px;color:#8A8A8A}
-.al .lp{position:absolute;left:150px;top:330px}
-.al .yr{position:absolute;left:96px;top:1170px;font-family:var(--mono);font-size:28px;letter-spacing:4px}
-.al .ar{position:absolute;left:92px;top:1215px;font-family:var(--en);font-size:86px;font-weight:700;letter-spacing:-3px;line-height:1;text-transform:uppercase}
-.al .ti{position:absolute;left:96px;top:1320px;font-size:42px;font-weight:600;letter-spacing:-1px;font-style:italic;font-family:var(--en)}
-.al .pt{position:absolute;left:96px;right:96px;top:1405px;font-size:36px;font-weight:400;color:#55524D;letter-spacing:-.6px;line-height:1.5;border-top:1.5px solid #111;padding-top:26px}
-.al .pt b{color:#111;font-weight:700}
+#R{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0B0B0B;color:#F1EDE4;font-family:var(--ko);word-break:keep-all}
+.sc{position:absolute;inset:0;opacity:0;overflow:hidden}
+.bg{position:absolute;inset:-120px;background-size:cover;background-position:center;filter:blur(70px) saturate(1.3) brightness(.42);transform:scale(1.2)}
+.hd{position:absolute;left:80px;right:80px;top:150px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:22px;letter-spacing:2.6px;padding-bottom:16px;border-bottom:1.5px solid rgba(241,237,228,.6);z-index:5}
+/* 훅 */
+#h .fan{position:absolute;left:540px;top:1080px;width:0;height:0}
+#h .fan img{position:absolute;width:480px;height:480px;left:-240px;top:-240px;object-fit:cover;box-shadow:0 30px 60px rgba(0,0,0,.6);border-radius:4px}
+#h .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.95) 0%,rgba(11,11,11,.85) 34%,rgba(11,11,11,.1) 55%,rgba(11,11,11,0) 100%);z-index:2}
+#h .k{position:absolute;left:84px;top:300px;font-family:var(--mono);font-size:26px;letter-spacing:6px;color:#E8B4AA;z-index:3}
+#h .t{position:absolute;left:80px;top:350px;font-size:112px;font-weight:800;letter-spacing:-5px;line-height:1.08;z-index:3}
+#h .t em{font-style:normal;color:#F06A5C}
+/* 앨범 */
+.al .no{position:absolute;left:84px;top:250px;font-family:var(--en);font-size:150px;font-weight:700;letter-spacing:-6px;line-height:1;color:rgba(241,237,228,.14);z-index:1}
+.al .stage{position:absolute;left:80px;top:360px;width:920px;height:820px}
+.al .disc{position:absolute;left:150px;top:30px;width:740px;height:740px;border-radius:50%;
+ background:repeating-radial-gradient(circle,#151515 0 3px,#1f1f1f 3px 6px);box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.al .disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.16) 40deg,rgba(255,255,255,0) 90deg,rgba(255,255,255,0) 200deg,rgba(255,255,255,.1) 240deg,rgba(255,255,255,0) 290deg)}
+.al .lbl{position:absolute;left:50%;top:50%;width:250px;height:250px;margin:-125px 0 0 -125px;border-radius:50%;background-size:cover;background-position:center}
+.al .lbl::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#0B0B0B}
+.al .cover{position:absolute;left:0;top:30px;width:740px;height:740px;background-size:cover;background-position:center;box-shadow:0 40px 80px rgba(0,0,0,.6);z-index:2}
+.al .tx{position:absolute;left:84px;right:84px;top:1230px;z-index:3}
+.al .yr{font-family:var(--mono);font-size:26px;letter-spacing:5px;color:#E8B4AA}
+.al .ar{font-family:var(--en);font-size:92px;font-weight:700;letter-spacing:-3.5px;line-height:1;margin-top:14px;text-transform:uppercase}
+.al .ti{font-family:var(--en);font-size:40px;font-style:italic;font-weight:400;margin-top:14px;color:#E4DFD6}
+.al .tr{margin-top:30px;padding-top:24px;border-top:1.5px solid rgba(241,237,228,.45);font-size:36px;font-weight:600;letter-spacing:-.6px;display:flex;gap:16px;align-items:baseline}
+.al .tr span{font-family:var(--mono);font-size:22px;letter-spacing:3px;color:#C9C4BB;font-weight:400}
+.al .pt{margin-top:12px;font-size:30px;color:#C9C4BB;letter-spacing:-.5px}
+.cr{position:absolute;left:84px;right:84px;top:1665px;font-family:var(--mono);font-size:17px;letter-spacing:.5px;color:rgba(241,237,228,.45);z-index:6;line-height:1.5}
+/* 45 싱글 */
+.al.single .disc{left:90px;width:740px}
 /* 마무리 */
-#s7{background:#111;color:#F1EDE4}
-#s7 .ghost{position:absolute;left:90px;top:520px;font-family:var(--en);font-size:250px;font-weight:700;letter-spacing:-8px;color:#2A2825}
-#s7 .t{position:absolute;left:96px;top:880px;font-size:60px;font-weight:700;letter-spacing:-2px;line-height:1.35}
-#s7 .s{position:absolute;left:96px;top:1190px;font-size:34px;color:#C9C4BB;line-height:1.5}
-#s7 .ft{position:absolute;left:96px;right:96px;top:1460px;padding-top:20px;border-top:1.5px solid rgba(241,237,228,.6);display:flex;justify-content:space-between;font-size:28px;color:#C9C4BB}
-#s7 .ft span:last-child{font-family:var(--mono);letter-spacing:1px}
-.star{position:absolute}
+#e{background:#0B0B0B}
+#e .grid{position:absolute;left:80px;top:250px;width:920px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+#e .grid div{aspect-ratio:1;background-size:cover;background-position:center;border-radius:3px}
+#e .t{position:absolute;left:84px;top:800px;font-size:64px;font-weight:800;letter-spacing:-2.5px;line-height:1.28}
+#e .s{position:absolute;left:84px;top:1060px;font-size:32px;color:#C9C4BB}
+#e .ft{position:absolute;left:84px;right:84px;top:1400px;padding-top:22px;border-top:1.5px solid rgba(241,237,228,.6);display:flex;justify-content:space-between;align-items:baseline;font-size:30px;font-weight:700}
+#e .ft span:last-child{font-family:var(--mono);font-weight:400;font-size:26px;letter-spacing:1px;color:#C9C4BB}
+#e .ghost{position:absolute;left:78px;top:1130px;font-family:var(--en);font-size:230px;font-weight:700;letter-spacing:-8px;color:#1E1C1A}
 </style></head><body>
-<div id="R">
- <div class="sc" id="s0">
-  <div class="hd" style="border-color:rgba(241,237,228,.7)"><span>ENOCH MUSIC ACADEMY</span><span>CHRISTMAS PLAYLIST</span></div>
-  <div class="k">R&amp;B · SOUL · JAZZ</div>
-  <div class="t">올해 크리스마스는,<br>소울로.</div>
-  <div class="s">겨울마다 꺼내 듣는<br>크리스마스 앨범 여섯 장.</div>
-  <svg class="lp" width="640" height="640" viewBox="-320 -320 640 640"><g class="spin"></g></svg>
- </div>
-</div>
+<div id="R"></div>
 <script>
 const AL=[
- {yr:"1967",ar:"Stevie Wonder",ti:"Someday at Christmas",pt:"열일곱 살 스티비의 목소리. <b>맑은데 깊은 소울</b>이 겨울과 잘 어울립니다.",c:"#EEDFD8"},
- {yr:"1970",ar:"The Jackson 5",ti:"Jackson 5 Christmas Album",pt:"어린 마이클의 목소리로 듣는 <b>Santa Claus Is Coming to Town</b>. 모타운의 리듬 그대로.",c:"#F1E8CB"},
- {yr:"1965",ar:"Vince Guaraldi Trio",ti:"A Charlie Brown Christmas",pt:"피아노 · 베이스 · 드럼 세 대만으로. <b>재즈 트리오의 크리스마스</b>.",c:"#D9E1E8"},
- {yr:"1993",ar:"Boyz II Men",ti:"Christmas Interpretations",pt:"네 사람의 <b>하모니</b>만으로도 꽉 차는 소리. 화음을 따라 불러 보기 좋아요.",c:"#DCE2D3"},
- {yr:"1995",ar:"Luther Vandross",ti:"This Is Christmas",pt:"부드럽게 감기는 보컬. <b>숨 쉬는 자리</b>까지 들으며 듣는 앨범.",c:"#E3DDE9"},
- {yr:"2018",ar:"John Legend",ti:"A Legendary Christmas",pt:"피아노와 소울, 그리고 브라스. <b>지금의 R&amp;B</b>로 듣는 캐럴.",c:"#EEDFD8"},
+ {img:"src/stevie.jpg",yr:"1967",ar:"Stevie Wonder",ti:"Someday at Christmas",tr:"Someday at Christmas",pt:"열일곱 살 스티비의 맑고 깊은 소울.",cr:"Tamla / Motown Records"},
+ {img:"src/j5.jpg",yr:"1970",ar:"The Jackson 5",ti:"Jackson 5 Christmas Album",tr:"Santa Claus Is Coming to Town",pt:"어린 마이클의 목소리와 모타운 리듬.",cr:"Motown Records"},
+ {img:"src/b2m.jpg",yr:"1993",ar:"Boyz II Men",ti:"Christmas Interpretations",tr:"Let It Snow",pt:"네 사람의 하모니로 꽉 차는 소리.",cr:"Motown Records"},
+ {img:"src/luther.jpg",yr:"1995",ar:"Luther Vandross",ti:"This Is Christmas",tr:"This Is Christmas",pt:"부드럽게 감기는 보컬.",cr:"Epic Records"},
+ {img:"src/legend.jpg",yr:"2018",ar:"John Legend",ti:"A Legendary Christmas",tr:"Bring Me Love",pt:"지금의 R&B로 듣는 캐럴.",cr:"Columbia Records"},
+ {img:"src/charlie.jpg",yr:"1965",ar:"Vince Guaraldi Trio",ti:"A Charlie Brown Christmas",tr:"Christmas Time Is Here",pt:"피아노 트리오의 겨울.",cr:"Fantasy Records"},
+ {img:"src/donny.jpg",yr:"1970",ar:"Donny Hathaway",ti:"This Christmas (Single)",tr:"This Christmas",pt:"R&B 크리스마스 하면 빠지지 않는 한 곡.",cr:"Atco Records",single:true},
 ];
+const CREDIT="Album covers: Original record artwork / Motown Records, Epic Records, Columbia Records, Fantasy Records, Atco Records.";
 const R=document.getElementById('R');
-const T0=2.6, D=2.75;  // 앨범 한 장당 시간
-function lp(c){ // LP: 홈 + 라벨 + 하이라이트
- let g='<circle r="300" fill="#141414"/>';
- for(let r=290;r>120;r-=9) g+=`<circle r="${r}" fill="none" stroke="#2a2a2a" stroke-width="1.4"/>`;
- g+=`<path d="M-250 -150 A290 290 0 0 1 -150 -250" stroke="rgba(255,255,255,.18)" stroke-width="22" fill="none" stroke-linecap="round"/>`;
- g+=`<circle r="112" fill="${c}"/><circle r="104" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/>`;
- g+=`<text y="-34" text-anchor="middle" font-family="IBM Plex Mono,DejaVu Sans Mono,monospace" font-size="17" letter-spacing="3" fill="#111">ENOCH</text>`;
- g+=`<text y="44" text-anchor="middle" font-family="IBM Plex Mono,DejaVu Sans Mono,monospace" font-size="14" letter-spacing="2" fill="#111">33⅓ RPM</text>`;
- g+=`<circle r="9" fill="#141414"/>`;
- return g;
-}
-document.querySelector('#s0 .spin').innerHTML=lp('#E8C9BE');
+const H=2.2, D=2.3, E=H+AL.length*D, END=E+3;
+// 훅
+const h=document.createElement('div'); h.className='sc'; h.id='h';
+h.innerHTML=`<div class="hd"><span>ENOCH MUSIC ACADEMY</span><span>CHRISTMAS PLAYLIST</span></div>
+<div class="fan">${AL.map(a=>`<img src="${a.img}">`).join('')}</div><div class="shade"></div>
+<div class="k">R&amp;B · SOUL · JAZZ</div>
+<div class="t">R&amp;B 좋아한다면,<br>크리스마스엔<br><em>이 7장.</em></div>`;
+R.appendChild(h);
+// 앨범
 AL.forEach((a,i)=>{
- const s=document.createElement('div'); s.className='sc al'; s.id='s'+(i+1);
- s.innerHTML=`<div class="hd"><span>ENOCH MUSIC ACADEMY</span><span>CHRISTMAS PLAYLIST</span></div>
- <div class="no">${String(i+1).padStart(2,'0')} / 06</div>
- <svg class="lp" width="780" height="780" viewBox="-390 -390 780 780"><g class="spin">${lp(a.c)}</g></svg>
- <div class="yr">${a.yr}</div><div class="ar">${a.ar}</div><div class="ti">${a.ti}</div><div class="pt">${a.pt}</div>`;
- s.style.background=i%2? '#F1EDE4':'#F1EDE4';
+ const s=document.createElement('div'); s.className='sc al'+(a.single?' single':''); s.id='a'+i;
+ s.innerHTML=`<div class="bg" style="background-image:url(${a.img})"></div>
+ <div class="hd"><span>ENOCH MUSIC ACADEMY</span><span>${String(i+1).padStart(2,'0')} / 07</span></div>
+ <div class="no">${String(i+1).padStart(2,'0')}</div>
+ <div class="stage">${a.single?`<div class="disc" style="background:repeating-radial-gradient(circle,#151515 0 3px,#1f1f1f 3px 6px)"><div class="lbl" style="width:470px;height:470px;margin:-235px 0 0 -235px;background-image:url(${a.img})"></div></div>`
+  :`<div class="disc"><div class="lbl" style="background-image:url(${a.img})"></div></div><div class="cover" style="background-image:url(${a.img})"></div>`}</div>
+ <div class="tx"><div class="yr">${a.yr}</div><div class="ar">${a.ar}</div><div class="ti">${a.ti}</div>
+ <div class="tr"><span>TRACK</span>${a.tr}</div><div class="pt">${a.pt}</div></div>
+ <div class="cr">Album ${a.single?'label':'cover'}: Original record artwork / ${a.cr}</div>`;
  R.appendChild(s);
 });
-const end=document.createElement('div'); end.className='sc'; end.id='s7';
-end.innerHTML=`<div class="hd" style="border-color:rgba(241,237,228,.7)"><span>ENOCH MUSIC ACADEMY</span><span>MERRY CHRISTMAS</span></div>
-<div class="ghost">ENOCH</div>
+// 마무리
+const e=document.createElement('div'); e.className='sc'; e.id='e';
+e.innerHTML=`<div class="hd"><span>ENOCH MUSIC ACADEMY</span><span>MERRY CHRISTMAS</span></div>
+<div class="grid">${AL.map(a=>`<div style="background-image:url(${a.img})"></div>`).join('')}<div style="background:#1E1C1A;display:flex;align-items:center;justify-content:center;font-family:var(--en);font-weight:700;font-size:34px;color:#F1EDE4">ENOCH</div></div>
 <div class="t">듣다 보면,<br>한 곡쯤은 직접<br>불러 보고 싶어질 거예요.</div>
 <div class="s">나만의 진짜 소리를 찾는 곳.</div>
-<div class="ft"><span>에녹실용음악학원 시흥점</span><span>031 315 3666</span></div>`;
-R.appendChild(end);
-const cl=u=>Math.max(0,Math.min(1,u));
-const fade=(t,a,b,d=.18)=>Math.min(cl((t-a)/d), b==null?1:cl((b-t)/d));
+<div class="ghost">ENOCH</div>
+<div class="ft"><span>에녹실용음악학원 시흥점</span><span>031 315 3666</span></div>
+<div class="cr">${CREDIT}</div>`;
+R.appendChild(e);
+
+const cl=u=>Math.max(0,Math.min(1,u)), ez=u=>1-Math.pow(1-cl(u),3);
+const fade=(t,a,b,d=.12)=>Math.min(cl((t-a)/d), b==null?1:cl((b-t)/d));
+const fanImgs=[...h.querySelectorAll('.fan img')];
 function setT(t){
- document.getElementById('s0').style.opacity=fade(t,-1,T0);
- const o=document.querySelector('#s0 .lp'); o.style.transform=`translateX(${(1-cl(t/0.6))*500}px)`;
- document.querySelector('#s0 .spin').setAttribute('transform',`rotate(${t*200})`);
- AL.forEach((a,i)=>{
-  const st=T0+i*D, s=document.getElementById('s'+(i+1));
-  s.style.opacity=fade(t,st,st+D);
-  const k=cl((t-st)/.45), e=1-Math.pow(1-k,3);
-  s.querySelector('.lp').style.transform=`translateX(${(1-e)*700}px)`;
-  s.querySelector('.spin').setAttribute('transform',`rotate(${(t-st)*200})`);
-  for(const [cls,dl] of [['.yr',.15],['.ar',.22],['.ti',.3],['.pt',.4]]){
-   const q=cl((t-st-dl)/.3); const el=s.querySelector(cls); el.style.opacity=q; el.style.transform=`translateY(${(1-q)*24}px)`;
-  }
+ h.style.opacity=fade(t,-1,H);
+ // 훅: 첫 프레임부터 움직임 — 겹친 커버가 0.6초 안에 부채꼴로 펼쳐지고 계속 천천히 돔
+ const k=ez(t/.6);
+ fanImgs.forEach((im,i)=>{
+  const n=fanImgs.length, a=(i-(n-1)/2)*15*k + t*3;
+  const r=420*k;
+  const x=Math.sin(a*Math.PI/180)*r, y=-Math.cos(a*Math.PI/180)*r*0.35 + 120;
+  im.style.transform=`translate(${x}px,${y}px) rotate(${a}deg) scale(${0.9+0.1*k})`;
+  im.style.zIndex=10-Math.abs(i-3);
  });
- end.style.opacity=fade(t,T0+AL.length*D,null);
+ h.querySelector('.t').style.transform=`translateY(${(1-ez(t/.35))*30}px)`;
+ AL.forEach((a,i)=>{
+  const st=H+i*D, s=document.getElementById('a'+i);
+  s.style.opacity=fade(t,st,st+D);
+  const lt=t-st;
+  const disc=s.querySelector('.disc'), cov=s.querySelector('.cover');
+  if(cov){
+   const p=ez((lt-.15)/.55);                // LP가 커버 뒤에서 빠져나옴
+   disc.style.transform=`translateX(${-150+p*320}px) rotate(${lt*240}deg)`;
+   cov.style.transform=`translateX(${(1-ez(lt/.35))*-260}px) rotate(${(1-ez(lt/.35))*-6}deg)`;
+  } else {
+   disc.style.transform=`scale(${0.8+0.2*ez(lt/.4)}) rotate(${lt*300}deg)`;
+  }
+  s.querySelector('.bg').style.transform=`scale(${1.2+lt*0.04})`;
+  s.querySelector('.no').style.transform=`translateY(${(1-ez(lt/.4))*40}px)`;
+  const tx=s.querySelector('.tx'); const q=ez((lt-.2)/.35);
+  tx.style.opacity=q; tx.style.transform=`translateY(${(1-q)*40}px)`;
+ });
+ e.style.opacity=fade(t,E,null);
+ const g=[...e.querySelectorAll('.grid div')];
+ g.forEach((d,i)=>{const q=ez((t-E-i*.06)/.35); d.style.opacity=q; d.style.transform=`scale(${.85+.15*q})`;});
 }
 window.setT=setT; setT(0);
 </script>
