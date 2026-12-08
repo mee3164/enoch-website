@@ -1,0 +1,101 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>릴스 — 크리스마스 앨범 추천</title>
+<!-- 릴스 1080×1920, 21초. R&B · 소울 결의 크리스마스 앨범 6장 (2026-12-08 원장님).
+     앨범 커버 이미지는 저작권 때문에 쓰지 않고, 돌아가는 LP를 그려서 대신함. 특정 가수가 추천했다는 표현은 쓰지 않음.
+     node render.mjs reel.html 21 reel.mp4  /  미리보기: node render.mjs reel.html peek 1 4 18 20 -->
+<link rel="stylesheet" href="../../templates/card.css">
+<style>
+html,body{background:#555}
+#R{position:relative;width:1080px;height:1920px;overflow:hidden;background:#F1EDE4;color:#111;font-family:var(--ko);word-break:keep-all}
+.sc{position:absolute;inset:0;opacity:0}
+.hd{position:absolute;left:96px;right:96px;top:150px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:22px;letter-spacing:2.4px;padding-bottom:16px;border-bottom:1.5px solid currentColor}
+/* 오프닝 */
+#s0{background:#111;color:#F1EDE4}
+#s0 .k{position:absolute;left:96px;top:600px;font-family:var(--mono);font-size:26px;letter-spacing:5px;color:#E8C9BE}
+#s0 .t{position:absolute;left:92px;top:650px;font-size:104px;font-weight:800;letter-spacing:-4px;line-height:1.15}
+#s0 .s{position:absolute;left:96px;top:1000px;font-size:36px;font-weight:400;color:#C9C4BB;letter-spacing:-.5px;line-height:1.5}
+#s0 .lp{position:absolute;left:560px;top:1150px}
+/* 앨범 카드 */
+.al .no{position:absolute;left:96px;top:260px;font-family:var(--mono);font-size:26px;letter-spacing:4px;color:#8A8A8A}
+.al .lp{position:absolute;left:150px;top:330px}
+.al .yr{position:absolute;left:96px;top:1170px;font-family:var(--mono);font-size:28px;letter-spacing:4px}
+.al .ar{position:absolute;left:92px;top:1215px;font-family:var(--en);font-size:86px;font-weight:700;letter-spacing:-3px;line-height:1;text-transform:uppercase}
+.al .ti{position:absolute;left:96px;top:1320px;font-size:42px;font-weight:600;letter-spacing:-1px;font-style:italic;font-family:var(--en)}
+.al .pt{position:absolute;left:96px;right:96px;top:1405px;font-size:36px;font-weight:400;color:#55524D;letter-spacing:-.6px;line-height:1.5;border-top:1.5px solid #111;padding-top:26px}
+.al .pt b{color:#111;font-weight:700}
+/* 마무리 */
+#s7{background:#111;color:#F1EDE4}
+#s7 .ghost{position:absolute;left:90px;top:520px;font-family:var(--en);font-size:250px;font-weight:700;letter-spacing:-8px;color:#2A2825}
+#s7 .t{position:absolute;left:96px;top:880px;font-size:60px;font-weight:700;letter-spacing:-2px;line-height:1.35}
+#s7 .s{position:absolute;left:96px;top:1190px;font-size:34px;color:#C9C4BB;line-height:1.5}
+#s7 .ft{position:absolute;left:96px;right:96px;top:1460px;padding-top:20px;border-top:1.5px solid rgba(241,237,228,.6);display:flex;justify-content:space-between;font-size:28px;color:#C9C4BB}
+#s7 .ft span:last-child{font-family:var(--mono);letter-spacing:1px}
+.star{position:absolute}
+</style></head><body>
+<div id="R">
+ <div class="sc" id="s0">
+  <div class="hd" style="border-color:rgba(241,237,228,.7)"><span>ENOCH MUSIC ACADEMY</span><span>CHRISTMAS PLAYLIST</span></div>
+  <div class="k">R&amp;B · SOUL · JAZZ</div>
+  <div class="t">올해 크리스마스는,<br>소울로.</div>
+  <div class="s">겨울마다 꺼내 듣는<br>크리스마스 앨범 여섯 장.</div>
+  <svg class="lp" width="640" height="640" viewBox="-320 -320 640 640"><g class="spin"></g></svg>
+ </div>
+</div>
+<script>
+const AL=[
+ {yr:"1967",ar:"Stevie Wonder",ti:"Someday at Christmas",pt:"열일곱 살 스티비의 목소리. <b>맑은데 깊은 소울</b>이 겨울과 잘 어울립니다.",c:"#EEDFD8"},
+ {yr:"1970",ar:"The Jackson 5",ti:"Jackson 5 Christmas Album",pt:"어린 마이클의 목소리로 듣는 <b>Santa Claus Is Coming to Town</b>. 모타운의 리듬 그대로.",c:"#F1E8CB"},
+ {yr:"1965",ar:"Vince Guaraldi Trio",ti:"A Charlie Brown Christmas",pt:"피아노 · 베이스 · 드럼 세 대만으로. <b>재즈 트리오의 크리스마스</b>.",c:"#D9E1E8"},
+ {yr:"1993",ar:"Boyz II Men",ti:"Christmas Interpretations",pt:"네 사람의 <b>하모니</b>만으로도 꽉 차는 소리. 화음을 따라 불러 보기 좋아요.",c:"#DCE2D3"},
+ {yr:"1995",ar:"Luther Vandross",ti:"This Is Christmas",pt:"부드럽게 감기는 보컬. <b>숨 쉬는 자리</b>까지 들으며 듣는 앨범.",c:"#E3DDE9"},
+ {yr:"2018",ar:"John Legend",ti:"A Legendary Christmas",pt:"피아노와 소울, 그리고 브라스. <b>지금의 R&amp;B</b>로 듣는 캐럴.",c:"#EEDFD8"},
+];
+const R=document.getElementById('R');
+const T0=2.6, D=2.75;  // 앨범 한 장당 시간
+function lp(c){ // LP: 홈 + 라벨 + 하이라이트
+ let g='<circle r="300" fill="#141414"/>';
+ for(let r=290;r>120;r-=9) g+=`<circle r="${r}" fill="none" stroke="#2a2a2a" stroke-width="1.4"/>`;
+ g+=`<path d="M-250 -150 A290 290 0 0 1 -150 -250" stroke="rgba(255,255,255,.18)" stroke-width="22" fill="none" stroke-linecap="round"/>`;
+ g+=`<circle r="112" fill="${c}"/><circle r="104" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/>`;
+ g+=`<text y="-34" text-anchor="middle" font-family="IBM Plex Mono,DejaVu Sans Mono,monospace" font-size="17" letter-spacing="3" fill="#111">ENOCH</text>`;
+ g+=`<text y="44" text-anchor="middle" font-family="IBM Plex Mono,DejaVu Sans Mono,monospace" font-size="14" letter-spacing="2" fill="#111">33⅓ RPM</text>`;
+ g+=`<circle r="9" fill="#141414"/>`;
+ return g;
+}
+document.querySelector('#s0 .spin').innerHTML=lp('#E8C9BE');
+AL.forEach((a,i)=>{
+ const s=document.createElement('div'); s.className='sc al'; s.id='s'+(i+1);
+ s.innerHTML=`<div class="hd"><span>ENOCH MUSIC ACADEMY</span><span>CHRISTMAS PLAYLIST</span></div>
+ <div class="no">${String(i+1).padStart(2,'0')} / 06</div>
+ <svg class="lp" width="780" height="780" viewBox="-390 -390 780 780"><g class="spin">${lp(a.c)}</g></svg>
+ <div class="yr">${a.yr}</div><div class="ar">${a.ar}</div><div class="ti">${a.ti}</div><div class="pt">${a.pt}</div>`;
+ s.style.background=i%2? '#F1EDE4':'#F1EDE4';
+ R.appendChild(s);
+});
+const end=document.createElement('div'); end.className='sc'; end.id='s7';
+end.innerHTML=`<div class="hd" style="border-color:rgba(241,237,228,.7)"><span>ENOCH MUSIC ACADEMY</span><span>MERRY CHRISTMAS</span></div>
+<div class="ghost">ENOCH</div>
+<div class="t">듣다 보면,<br>한 곡쯤은 직접<br>불러 보고 싶어질 거예요.</div>
+<div class="s">나만의 진짜 소리를 찾는 곳.</div>
+<div class="ft"><span>에녹실용음악학원 시흥점</span><span>031 315 3666</span></div>`;
+R.appendChild(end);
+const cl=u=>Math.max(0,Math.min(1,u));
+const fade=(t,a,b,d=.18)=>Math.min(cl((t-a)/d), b==null?1:cl((b-t)/d));
+function setT(t){
+ document.getElementById('s0').style.opacity=fade(t,-1,T0);
+ const o=document.querySelector('#s0 .lp'); o.style.transform=`translateX(${(1-cl(t/0.6))*500}px)`;
+ document.querySelector('#s0 .spin').setAttribute('transform',`rotate(${t*200})`);
+ AL.forEach((a,i)=>{
+  const st=T0+i*D, s=document.getElementById('s'+(i+1));
+  s.style.opacity=fade(t,st,st+D);
+  const k=cl((t-st)/.45), e=1-Math.pow(1-k,3);
+  s.querySelector('.lp').style.transform=`translateX(${(1-e)*700}px)`;
+  s.querySelector('.spin').setAttribute('transform',`rotate(${(t-st)*200})`);
+  for(const [cls,dl] of [['.yr',.15],['.ar',.22],['.ti',.3],['.pt',.4]]){
+   const q=cl((t-st-dl)/.3); const el=s.querySelector(cls); el.style.opacity=q; el.style.transform=`translateY(${(1-q)*24}px)`;
+  }
+ });
+ end.style.opacity=fade(t,T0+AL.length*D,null);
+}
+window.setT=setT; setT(0);
+</script>
+</body></html>
