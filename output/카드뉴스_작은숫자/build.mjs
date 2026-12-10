@@ -11,7 +11,7 @@ const P = { sage: "#DCE2D3", blush: "#EEDFD8", mist: "#D9E1E8", butter: "#F1E8CB
 
 const CARDS = [
   { pastel: "butter", kick: "LET'S DO THE MATH", num: "4", unit: "분", eq: "",
-    title: "음악, 생각보다<br>작게 시작해도 됩니다.", body: "일주일 30분 레슨을<br>숫자로 쪼개 봤어요.",
+    title: "음악, 생각보다<br>작게 시작해도 됩니다.", body: "일주일 30분 취미 레슨을<br>숫자로 쪼개 봤어요.",
     dd: [{ name: "notes", x: 760, y: 250, size: 220, rotate: 8 }, { name: "spiral", x: 840, y: 1040, size: 130, rotate: -10 }] },
   { pastel: "sage", kick: "PER WEEK", num: "30", unit: "분", eq: "일주일에 한 번",
     title: "레슨은 일주일에<br>딱 30분.", body: "한 번에 몰아서 오래가 아니라, 매주 조금씩.<br>하루로 나누면 <b>약 4분</b>이에요.",
@@ -94,7 +94,7 @@ html += `<section class="c end" data-name="${String(N).padStart(2, "0")}">
   <div class="title">크게 마음먹지<br>않아도 됩니다.</div>
   <div class="body">일주일에 30분이면, 시작하기엔 충분해요.</div>
   <div class="info">
-    <div><span>LESSON</span><b>주 1회 30분 · 월 4회 · 1:1</b></div>
+    <div><span>LESSON</span><b>취미반 · 주 1회 30분 · 월 4회 · 1:1</b></div>
     <div><span>TUITION</span><b>월 90,000원</b></div>
     <div><span>TRIAL</span><b>체험수업 · 네이버 플레이스</b></div>
     <div><span>CALL</span><b>031 315 3666</b></div>
