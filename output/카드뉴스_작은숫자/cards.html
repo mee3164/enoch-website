@@ -1,0 +1,166 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>작은 숫자</title>
+<link rel="stylesheet" href="../../templates/card.css">
+<style>
+@font-face{font-family:Pretendard;src:url(../../templates/fonts/Pretendard-Light.woff2);font-weight:300}
+@font-face{font-family:Pretendard;src:url(../../templates/fonts/Pretendard-Regular.woff2);font-weight:400}
+@font-face{font-family:Pretendard;src:url(../../templates/fonts/Pretendard-Medium.woff2);font-weight:500}
+@font-face{font-family:Pretendard;src:url(../../templates/fonts/Pretendard-SemiBold.woff2);font-weight:600}
+@font-face{font-family:Pretendard;src:url(../../templates/fonts/Pretendard-Bold.woff2);font-weight:700}
+@font-face{font-family:Pretendard;src:url(../../templates/fonts/Pretendard-Bold.woff2);font-weight:800}
+
+html,body{background:#555}
+.c{position:relative;width:1080px;height:1350px;overflow:hidden;background:#F1EDE4;color:#111;font-family:var(--ko);word-break:keep-all;margin-bottom:20px}
+.c>*{position:absolute}
+.mh{left:96px;right:96px;top:70px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:20px;letter-spacing:2.4px;padding-bottom:14px;border-bottom:1.5px solid #111}
+.kick{left:96px;top:160px;font-family:var(--mono);font-size:22px;letter-spacing:4px;color:#6E6A64}
+.blob{left:40px;top:200px;width:700px;height:640px;border-radius:48% 52% 46% 54% / 55% 45% 55% 45%}
+.num{left:80px;top:230px;font-family:var(--en);font-weight:700;line-height:.82;letter-spacing:-.05em;display:flex;align-items:flex-end;gap:14px}
+.num b{font-size:440px}
+.num.long b{font-size:196px}
+.num span{font-family:var(--ko);font-size:96px;font-weight:800;letter-spacing:-3px;padding-bottom:30px}
+.eq{left:100px;top:700px;font-size:40px;font-weight:700;letter-spacing:-1px;background:#111;color:#F1EDE4;padding:8px 18px}
+.title{left:96px;right:96px;top:840px;font-size:64px;font-weight:800;line-height:1.3;letter-spacing:-2px}
+.body{left:96px;right:96px;top:1040px;font-size:30px;font-weight:300;line-height:1.75;color:#55524D;letter-spacing:-.4px}
+.body b{font-weight:700;color:#111}
+.ft{left:96px;right:96px;top:1230px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:20px;letter-spacing:2px;padding-top:14px;border-top:1.5px solid #111}
+.ft span:first-child{font-family:var(--ko);letter-spacing:0;font-size:21px}
+/* 표지 */
+.cover .num{top:250px}.cover .num b{font-size:560px}
+.cover .title{top:860px;font-size:76px}
+.cover .body{top:1070px;font-size:32px}
+/* 마무리 */
+.end{background:#111;color:#F1EDE4}
+.end .mh,.end .ft{border-color:rgba(241,237,228,.75)}
+.end .ghost{left:84px;top:200px;font-family:var(--en);font-size:236px;font-weight:700;letter-spacing:-6px;color:#2A2825}
+.end .title{top:520px;font-size:72px}
+.end .body{top:760px;color:#C9C4BB;font-size:32px}
+.end .info{left:96px;right:96px;top:930px;border-top:1.5px solid rgba(241,237,228,.4)}
+.end .info div{display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid rgba(241,237,228,.18);font-size:27px}
+.end .info span:first-child{font-family:var(--mono);font-size:19px;letter-spacing:2px;color:#9A958C;padding-top:5px}
+</style></head><body><section class="c cover" data-name="01">
+  <div class="mh"><span>ENOCH MUSIC ACADEMY</span><span>SMALL NUMBERS</span></div>
+  <div class="blob" style="background:#F1E8CB"></div>
+  <div class="kick">LET'S DO THE MATH</div>
+  <div class="num"><b>4</b><span>분</span></div>
+  
+  <div class="title">음악, 생각보다<br>작게 시작해도 됩니다.</div>
+  <div class="body">일주일 30분 레슨을<br>숫자로 쪼개 봤어요.</div>
+  <svg class="doodle" viewBox="0 0 200 200" width="220" height="220"
+    style="position:absolute;left:760px;top:250px;transform:rotate(8deg);opacity:1;color:#111;overflow:visible;pointer-events:none">
+    <defs><filter id="wob1" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1"/>
+  <feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs>
+    <g filter="url(#wob1)" stroke="#111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="160" rx="26" ry="19" transform="rotate(-20 50 160)" fill="none"/>
+    <ellipse cx="140" cy="140" rx="26" ry="19" transform="rotate(-20 140 140)" fill="none"/>
+    <path d="M74 153 L74 40 L164 22 L164 133 M74 62 L164 44" fill="none"/></g></svg><svg class="doodle" viewBox="0 0 200 200" width="130" height="130"
+    style="position:absolute;left:840px;top:1040px;transform:rotate(-10deg);opacity:1;color:#111;overflow:visible;pointer-events:none">
+    <defs><filter id="wob2" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="2"/>
+  <feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs>
+    <g filter="url(#wob2)" stroke="#111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M100.0 100.0 L100.6 100.1 L101.1 100.3 L101.6 100.6 L102.0 101.1 L102.3 101.7 L102.5 102.3 L102.5 103.0 L102.4 103.8 L102.2 104.6 L101.7 105.3 L101.2 106.1 L100.4 106.7 L99.5 107.3 L98.5 107.7 L97.4 108.0 L96.2 108.1 L94.9 108.1 L93.5 107.8 L92.2 107.3 L90.9 106.6 L89.6 105.7 L88.5 104.6 L87.5 103.2 L86.6 101.7 L85.9 100.0 L85.5 98.2 L85.3 96.2 L85.4 94.2 L85.7 92.1 L86.3 90.1 L87.3 88.1 L88.5 86.1 L90.1 84.3 L91.9 82.7 L93.9 81.3 L96.2 80.1 L98.7 79.2 L101.3 78.7 L104.1 78.5 L107.0 78.6 L109.8 79.1 L112.7 80.1 L115.4 81.4 L118.0 83.1 L120.5 85.1 L122.7 87.5 L124.6 90.3 L126.2 93.3 L127.3 96.5 L128.1 100.0 L128.5 103.6 L128.3 107.3 L127.7 111.0 L126.6 114.6 L125.0 118.2 L123.0 121.6 L120.4 124.7 L117.5 127.5 L114.1 130.0 L110.4 132.1 L106.4 133.7 L102.2 134.8 L97.8 135.4 L93.3 135.4 L88.7 134.8 L84.2 133.6 L79.8 131.8 L75.6 129.5 L71.7 126.6 L68.1 123.1 L65.0 119.2 L62.3 114.9 L60.2 110.2 L58.7 105.2 L57.8 100.0 L57.6 94.6 L58.0 89.2 L59.2 83.8 L61.1 78.6 L63.6 73.5 L66.8 68.8 L70.6 64.5 L75.0 60.6 L79.9 57.2 L85.2 54.5 L90.9 52.5 L96.9 51.2 L103.1 50.6 L109.4 50.8 L115.6 51.9 L121.8 53.7 L127.7 56.3 L133.3 59.7 L138.5 63.8 L143.2 68.6 L147.3 74.0 L150.7 79.9 L153.4 86.3 L155.2 93.0 L156.3 100.0 L156.4 107.1 L155.6 114.3 L153.9 121.3 L151.3 128.2 L147.8 134.7 L143.5 140.8 L138.4 146.4 L132.6 151.3 L126.1 155.5 L119.1 158.8 L111.7 161.3 L104.0 162.9 L96.0 163.4 L88.0 163.0 L80.0 161.5 L72.2 159.0 L64.7 155.6 L57.7 151.1 L51.2 145.8 L45.4 139.7 L40.4 132.8 L36.2 125.3 L33.0 117.2 L30.8 108.7 L29.7 100.0 L29.7 91.1 L30.8 82.2 L33.1 73.5 L36.4 65.0 L40.8 57.0 L46.3 49.6 L52.7 42.8 L59.9 36.8 L67.9 31.8 L76.5 27.8 L85.7 24.9 L95.2 23.1 L104.9 22.5 L114.7 23.2 L124.3 25.1 L133.8 28.2 L142.8 32.6 L151.3 38.0 L159.0 44.6 L166.0 52.1 L172.0 60.4 L176.9 69.6 L180.6 79.3 L183.2 89.5 L184.4 100.0 L184.3 110.6 L182.8 121.3 L180.0 131.7 L175.9 141.7 L170.5 151.2 L164.0 160.1 L156.3 168.0 L147.6 175.0 L138.1 180.9 L127.8 185.6" fill="none"/></g></svg>
+  <div class="ft"><span>작은 숫자</span><span>01 / 07</span></div>
+</section><section class="c" data-name="02">
+  <div class="mh"><span>ENOCH MUSIC ACADEMY</span><span>SMALL NUMBERS</span></div>
+  <div class="blob" style="background:#DCE2D3"></div>
+  <div class="kick">PER WEEK</div>
+  <div class="num"><b>30</b><span>분</span></div>
+  <div class="eq">일주일에 한 번</div>
+  <div class="title">레슨은 일주일에<br>딱 30분.</div>
+  <div class="body">한 번에 몰아서 오래가 아니라, 매주 조금씩.<br>하루로 나누면 <b>약 4분</b>이에요.</div>
+  <svg class="doodle" viewBox="0 0 200 200" width="200" height="200"
+    style="position:absolute;left:780px;top:300px;transform:rotate(-6deg);opacity:1;color:#111;overflow:visible;pointer-events:none">
+    <defs><filter id="wob3" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/>
+  <feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs>
+    <g filter="url(#wob3)" stroke="#111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M40 130 V100 Q40 30 100 30 Q160 30 160 100 V130" fill="none"/>
+    <rect x="26" y="112" width="34" height="58" rx="12" fill="none"/><rect x="140" y="112" width="34" height="58" rx="12" fill="none"/></g></svg>
+  <div class="ft"><span>작은 숫자</span><span>02 / 07</span></div>
+</section><section class="c" data-name="03">
+  <div class="mh"><span>ENOCH MUSIC ACADEMY</span><span>SMALL NUMBERS</span></div>
+  <div class="blob" style="background:#EEDFD8"></div>
+  <div class="kick">PER DAY</div>
+  <div class="num"><b>4</b><span>분</span></div>
+  <div class="eq">= 노래 한 곡</div>
+  <div class="title">하루 4분은<br>노래 한 곡 길이.</div>
+  <div class="body">좋아하는 노래 한 곡 듣는 시간이면 됩니다.<br>출근길 이어폰 속 그 한 곡만큼.</div>
+  <svg class="doodle" viewBox="0 0 200 200" width="190" height="190"
+    style="position:absolute;left:800px;top:290px;transform:rotate(10deg);opacity:1;color:#111;overflow:visible;pointer-events:none">
+    <defs><filter id="wob4" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/>
+  <feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs>
+    <g filter="url(#wob4)" stroke="#111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="72" cy="150" rx="30" ry="22" transform="rotate(-20 72 150)" fill="#EEDFD8"/>
+    <path d="M100 142 L100 30 Q130 45 150 80" fill="none"/></g></svg>
+  <div class="ft"><span>작은 숫자</span><span>03 / 07</span></div>
+</section><section class="c" data-name="04">
+  <div class="mh"><span>ENOCH MUSIC ACADEMY</span><span>SMALL NUMBERS</span></div>
+  <div class="blob" style="background:#D9E1E8"></div>
+  <div class="kick">PER MONTH</div>
+  <div class="num"><b>2</b><span>시간</span></div>
+  <div class="eq">= 영화 한 편</div>
+  <div class="title">한 달이면<br>영화 한 편.</div>
+  <div class="body">주 1회 30분, 한 달 네 번.<br>주말에 영화 한 편 보는 시간이에요.</div>
+  <svg class="doodle" viewBox="0 0 200 200" width="210" height="210"
+    style="position:absolute;left:780px;top:300px;transform:rotate(-12deg);opacity:1;color:#111;overflow:visible;pointer-events:none">
+    <defs><filter id="wob5" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="5"/>
+  <feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs>
+    <g filter="url(#wob5)" stroke="#111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 60 H180 V88 Q164 100 180 112 V140 H20 V112 Q36 100 20 88 Z" fill="none"/>
+    <path d="M130 64 V136" fill="none" stroke-dasharray="6 8"/><path d="M42 88 H108 M42 112 H96" fill="none"/></g></svg>
+  <div class="ft"><span>작은 숫자</span><span>04 / 07</span></div>
+</section><section class="c" data-name="05">
+  <div class="mh"><span>ENOCH MUSIC ACADEMY</span><span>SMALL NUMBERS</span></div>
+  <div class="blob" style="background:#E3DDE9"></div>
+  <div class="kick">PER YEAR</div>
+  <div class="num"><b>26</b><span>시간</span></div>
+  <div class="eq">= 하루하고 2시간</div>
+  <div class="title">일 년을 모아도<br>하루 조금 넘게.</div>
+  <div class="body">일 년 중 딱 하루 남짓한 시간.<br>그 시간이 조금씩 쌓여, <b>내 소리</b>가 됩니다.</div>
+  <svg class="doodle" viewBox="0 0 200 200" width="180" height="180"
+    style="position:absolute;left:800px;top:280px;transform:rotate(0deg);opacity:1;color:#111;overflow:visible;pointer-events:none">
+    <defs><filter id="wob6" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="6"/>
+  <feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs>
+    <g filter="url(#wob6)" stroke="#111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M130 30 A72 72 0 1 0 170 140 A56 56 0 1 1 130 30 Z" fill="none"/>
+    <path d="M40 40 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6 l14 -6 Z" fill="none"/></g></svg><svg class="doodle" viewBox="0 0 200 200" width="80" height="80"
+    style="position:absolute;left:900px;top:500px;transform:rotate(12deg);opacity:1;color:#111;overflow:visible;pointer-events:none">
+    <defs><filter id="wob7" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/>
+  <feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs>
+    <g filter="url(#wob7)" stroke="#111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M100 20 L112 86 L180 100 L112 114 L100 180 L88 114 L20 100 L88 86 Z" fill="none"/></g></svg>
+  <div class="ft"><span>작은 숫자</span><span>05 / 07</span></div>
+</section><section class="c" data-name="06">
+  <div class="mh"><span>ENOCH MUSIC ACADEMY</span><span>SMALL NUMBERS</span></div>
+  <div class="blob" style="background:#F1E8CB"></div>
+  <div class="kick">PER LESSON</div>
+  <div class="num long"><b>22,500</b><span>원</span></div>
+  <div class="eq">한 번의 레슨</div>
+  <div class="title">한 달 9만 원,<br>네 번의 30분.</div>
+  <div class="body">그 30분은 처음부터 끝까지<br><b>내 소리만 듣는 1:1 시간</b>이에요.</div>
+  <svg class="doodle" viewBox="0 0 200 200" width="170" height="170"
+    style="position:absolute;left:800px;top:1010px;transform:rotate(-8deg);opacity:1;color:#111;overflow:visible;pointer-events:none">
+    <defs><filter id="wob8" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="8"/>
+  <feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs>
+    <g filter="url(#wob8)" stroke="#111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="60" width="172" height="90" fill="none"/>
+    <path d="M38 60 V150 M62 60 V150 M86 60 V150 M110 60 V150 M134 60 V150 M158 60 V150" fill="none"/>
+    <path d="M30 60 h14 v52 h-14 z M54 60 h14 v52 h-14 z M102 60 h14 v52 h-14 z M126 60 h14 v52 h-14 z M150 60 h14 v52 h-14 z" fill="currentColor"/></g></svg>
+  <div class="ft"><span>작은 숫자</span><span>06 / 07</span></div>
+</section><section class="c end" data-name="07">
+  <div class="mh"><span>ENOCH MUSIC ACADEMY</span><span>SMALL NUMBERS</span></div>
+  <div class="ghost">ENOCH</div>
+  <div class="title">크게 마음먹지<br>않아도 됩니다.</div>
+  <div class="body">일주일에 30분이면, 시작하기엔 충분해요.</div>
+  <div class="info">
+    <div><span>LESSON</span><b>주 1회 30분 · 월 4회 · 1:1</b></div>
+    <div><span>TUITION</span><b>월 90,000원</b></div>
+    <div><span>TRIAL</span><b>체험수업 · 네이버 플레이스</b></div>
+    <div><span>CALL</span><b>031 315 3666</b></div>
+  </div>
+  <svg class="doodle" viewBox="0 0 200 200" width="120" height="120"
+    style="position:absolute;left:820px;top:560px;transform:rotate(10deg);opacity:1;color:#F1EDE4;overflow:visible;pointer-events:none">
+    <defs><filter id="wob9" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="9"/>
+  <feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs>
+    <g filter="url(#wob9)" stroke="#F1EDE4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M100 20 L112 86 L180 100 L112 114 L100 180 L88 114 L20 100 L88 86 Z" fill="none"/></g></svg>
+  <div class="ft"><span>에녹실용음악학원 시흥점</span><span>07 / 07</span></div>
+</section></body></html>
