@@ -1,0 +1,134 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>릴스 — 딱 하나만 바꿨을 뿐인데 No.01</title>
+<!-- 카드뉴스 「딱 하나만 바꿨을 뿐인데 No.01」의 모션 버전. 1080×1920, 20초 (2026-12-10 원장님).
+     장면: 훅(배터리가 60분 동안 닳음) → 딱 하나만 바꿨어요(60 → 20·20·20) → 20분×3 충전 → 그랬더니 01·02·03 → 저장용 → 마무리(취미반 30분)
+     node render.mjs reel.html 20 reel.mp4 -->
+<link rel="stylesheet" href="../../templates/card.css">
+<style>
+@font-face{font-family:Pretendard;src:url(../../templates/fonts/Pretendard-Light.woff2);font-weight:300}
+@font-face{font-family:Pretendard;src:url(../../templates/fonts/Pretendard-Regular.woff2);font-weight:400}
+@font-face{font-family:Pretendard;src:url(../../templates/fonts/Pretendard-Medium.woff2);font-weight:500}
+@font-face{font-family:Pretendard;src:url(../../templates/fonts/Pretendard-SemiBold.woff2);font-weight:600}
+@font-face{font-family:Pretendard;src:url(../../templates/fonts/Pretendard-Bold.woff2);font-weight:700}
+@font-face{font-family:Pretendard;src:url(../../templates/fonts/Pretendard-Bold.woff2);font-weight:800}
+html,body{background:#555}
+#R{position:relative;width:1080px;height:1920px;overflow:hidden;background:#F1EDE4;color:#111;font-family:var(--ko);word-break:keep-all}
+.sc{position:absolute;inset:0;opacity:0}
+.sc>*{position:absolute}
+.hd{left:80px;right:80px;top:150px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:22px;letter-spacing:2.6px;padding-bottom:16px;border-bottom:1.5px solid currentColor}
+.big{left:80px;right:80px;font-size:104px;font-weight:800;letter-spacing:-4.5px;line-height:1.12}
+.mid{left:80px;right:80px;font-size:60px;font-weight:800;letter-spacing:-2.2px;line-height:1.28}
+.sm{left:84px;right:84px;font-size:36px;font-weight:400;color:#55524D;letter-spacing:-.5px;line-height:1.55}
+.mono{font-family:var(--mono)}
+.dark{background:#111;color:#F1EDE4}
+.dark .sm{color:#C9C4BB}
+.blob{border-radius:48% 52% 46% 54% / 55% 45% 55% 45%}
+</style></head><body>
+<div id="R">
+ <!-- S1 훅 -->
+ <div class="sc" id="s1">
+  <div class="hd"><span>ENOCH MUSIC ACADEMY</span><span>ONE SMALL CHANGE No.01</span></div>
+  <div class="blob" id="s1b" style="left:150px;top:360px;width:780px;height:700px;background:#EEDFD8"></div>
+  <svg id="bat1" style="left:180px;top:520px" width="720" height="380" viewBox="0 0 720 380"></svg>
+  <div class="mono" id="clock" style="left:80px;top:950px;font-size:44px;letter-spacing:4px">00:00</div>
+  <div class="big" id="q1" style="top:1070px">한 시간 연습했는데,</div>
+  <div class="big" id="q2" style="top:1190px">왜 남는 게 없을까?</div>
+ </div>
+ <!-- S2 바꿨어요 -->
+ <div class="sc" id="s2">
+  <div class="hd"><span>ENOCH MUSIC ACADEMY</span><span>THE CHANGE</span></div>
+  <div class="big" id="c1" style="top:320px;font-size:120px">딱 하나만<br>바꿨어요.</div>
+  <div id="n60" style="left:0;right:0;top:760px;text-align:center;font-family:var(--en);font-weight:700;font-size:420px;letter-spacing:-20px;line-height:1">60</div>
+  <div id="n20" style="left:0;right:0;top:820px;display:flex;justify-content:center;gap:40px;font-family:var(--en);font-weight:700;font-size:250px;letter-spacing:-12px;line-height:1"><span>20</span><span>20</span><span>20</span></div>
+  <div class="mid" id="c2" style="top:1200px;text-align:center">한 시간을, 20분씩 세 번으로.</div>
+ </div>
+ <!-- S3 20분×3 -->
+ <div class="sc" id="s3">
+  <div class="hd"><span>ENOCH MUSIC ACADEMY</span><span>20 MIN × 3</span></div>
+  <div class="blob" style="left:60px;top:300px;width:960px;height:900px;background:#DCE2D3"></div>
+  <div id="row3" style="left:0;right:0;top:420px;display:flex;flex-direction:column;align-items:center;gap:40px"></div>
+  <div class="mid" style="top:1300px">시간을 늘린 게 아니라,<br>나누기만 했어요.</div>
+  <div class="sm" style="top:1490px">20분 하고, 5분 쉬고. 그걸 세 번.</div>
+ </div>
+ <!-- S4 그랬더니 -->
+ <div class="sc" id="s4">
+  <div class="hd"><span>ENOCH MUSIC ACADEMY</span><span>WHAT CHANGED</span></div>
+  <div class="big" style="top:290px">그랬더니,</div>
+  <div id="pts" style="left:80px;right:80px;top:500px;border-top:2.5px solid #111"></div>
+ </div>
+ <!-- S5 저장용 -->
+ <div class="sc dark" id="s5">
+  <div class="hd" style="border-color:rgba(241,237,228,.7)"><span>ENOCH MUSIC ACADEMY</span><span>SAVE · TRY THIS</span></div>
+  <div class="big" style="top:290px;font-size:96px">이렇게<br>나눠 보세요</div>
+  <div id="steps" style="left:80px;right:80px;top:640px;border-top:1.5px solid rgba(241,237,228,.35)"></div>
+  <div class="sm" style="top:1420px">정답은 아니에요. 나에게 맞는 나누기를 찾는 게 먼저.</div>
+ </div>
+ <!-- S6 마무리 -->
+ <div class="sc dark" id="s6">
+  <div class="hd" style="border-color:rgba(241,237,228,.7)"><span>ENOCH MUSIC ACADEMY</span><span>ONE SMALL CHANGE</span></div>
+  <div style="left:74px;top:300px;font-family:var(--en);font-size:250px;font-weight:700;letter-spacing:-8px;color:#2A2825">ENOCH</div>
+  <div class="big" style="top:620px;font-size:92px">오래 하는 것보다,<br>나눠서 하는 것.</div>
+  <div class="sm" style="top:880px">에녹의 30분 취미 레슨도 같은 생각에서 시작했어요.<br>길게 한 번보다, 일주일에 30분씩 꾸준히.</div>
+  <div id="info" style="left:80px;right:80px;top:1100px;border-top:1.5px solid rgba(241,237,228,.4)"></div>
+ </div>
+</div>
+<script>
+const P={sage:"#DCE2D3",blush:"#EEDFD8",butter:"#F1E8CB"};
+const cl=u=>Math.max(0,Math.min(1,u)), ez=u=>1-Math.pow(1-cl(u),3), $=id=>document.getElementById(id);
+const fade=(t,a,b,d=.12)=>Math.min(cl((t-a)/d), b==null?1:cl((b-t)/d));
+const col=l=>l>.66?P.sage:l>.33?P.butter:"#E9A99F";
+function batSVG(level,w,stroke="#111"){
+ const h=w*.5,pad=w*.05,iw=w-pad*2-4;
+ return `<rect x="4" y="4" width="${w-8}" height="${h-8}" rx="${h*.16}" stroke="${stroke}" stroke-width="8" fill="none"/>
+ <rect x="${w}" y="${h*.32}" width="${w*.07}" height="${h*.36}" rx="6" fill="${stroke}"/>
+ <rect x="${pad+2}" y="${pad+2}" width="${Math.max(iw*level,8)}" height="${h-pad*2-4}" rx="${h*.08}" fill="${col(level)}" stroke="${stroke}" stroke-width="3"/>`;
+}
+const bolt=(s,c="#111")=>`<svg width="${s}" height="${s}" viewBox="0 0 100 100"><path d="M58 6 L22 56 L48 56 L40 94 L78 40 L52 40 Z" fill="${P.butter}" stroke="${c}" stroke-width="6" stroke-linejoin="round"/></svg>`;
+// S3 행
+$('row3').innerHTML=[0,1,2].map(i=>`<div style="display:flex;align-items:center;gap:28px"><span class="mono" style="font-size:30px;letter-spacing:3px;width:150px">${['첫','두 번째','세 번째'][i]}<br>20분</span><svg id="b3_${i}" width="470" height="240" viewBox="0 0 500 250"></svg><span id="bl_${i}" style="opacity:0">${bolt(96)}</span></div>`).join('');
+// S4 포인트
+const PTS=[["01","집중","끝이 보이니까, 20분은 덜 흩어져요."],["02","귀","쉬고 돌아오면, 방금 놓친 소리가 새로 들려요."],["03","시작","\"한 시간\"은 미루게 되는데, \"20분만\"은 바로 앉게 돼요."]];
+$('pts').innerHTML=PTS.map(([n,h,t],i)=>`<div id="p${i}" style="display:grid;grid-template-columns:300px 1fr;align-items:center;padding:42px 0;border-bottom:2px solid #111;opacity:0">
+<span style="font-family:var(--en);font-weight:800;font-size:170px;letter-spacing:-8px;line-height:.85">${n}</span>
+<div><div style="font-size:54px;font-weight:800;letter-spacing:-1.5px">${h}</div><div style="margin-top:10px;font-size:36px;font-weight:300;color:#55524D;line-height:1.5">${t}</div></div></div>`).join('');
+// S5 단계
+const ST=[["첫 20분","오늘 할 한 마디만."],["두 번째 20분","그 마디를 천천히, 다시."],["세 번째 20분","처음부터 끝까지, 녹음하면서."]];
+$('steps').innerHTML=ST.map(([h,t],i)=>`<div id="st${i}" style="padding:40px 0;border-bottom:1px solid rgba(241,237,228,.25);opacity:0"><div style="font-family:var(--mono);font-size:26px;letter-spacing:3px;color:#9A958C">STEP 0${i+1} · ${h}</div><div style="margin-top:12px;font-size:52px;font-weight:700;letter-spacing:-1.5px">${t}</div></div>`).join('');
+$('info').innerHTML=[["LESSON","취미반 · 주 1회 30분 · 월 4회 · 1:1"],["TUITION","월 90,000원"],["TRIAL","체험수업 · 네이버 플레이스"],["CALL","031 315 3666"]].map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:22px 0;border-bottom:1px solid rgba(241,237,228,.18);font-size:34px"><span class="mono" style="font-size:22px;letter-spacing:2px;color:#9A958C;padding-top:8px">${k}</span><b>${v}</b></div>`).join('');
+
+const S=[0,2.8,5.8,10.4,14.6,17.4,20];
+function setT(t){
+ ['s1','s2','s3','s4','s5','s6'].forEach((id,i)=>$(id).style.opacity=fade(t,i?S[i]:-1,i<5?S[i+1]:null));
+ // S1: 배터리 0→60분 동안 닳음 (2.2초 압축) + 흔들림
+ const k=cl(t/2.2), lv=1-0.92*k;
+ const shake=k>.8?Math.sin(t*90)*6*(k-.8)/.2:0;
+ $('bat1').innerHTML=batSVG(lv,650);
+ $('bat1').style.transform=`translateX(${shake}px) rotate(${-6+shake*.3}deg)`;
+ const m=Math.round(60*k); $('clock').textContent=`${String(m).padStart(2,'0')}:00 · ${m<60?'연습 중':'LOW'}`;
+ $('s1b').style.background=col(lv)==="#E9A99F"?"#EEDFD8":col(lv);
+ $('q1').style.opacity=1; $('q2').style.opacity=t<.5?.2:1;
+ $('q2').style.transform=`scale(${t<.5?1:1+0.04*Math.max(0,1-(t-.5)/.25)})`;$('q2').style.transformOrigin='left';
+ // S2: 60이 20·20·20으로 갈라짐
+ const l2=t-S[1], sp=ez((l2-.9)/.5);
+ $('c1').style.transform=`translateY(${(1-ez(l2/.3))*60}px)`;
+ $('n60').style.opacity=1-sp; $('n60').style.transform=`scale(${1+sp*.3})`;
+ $('n20').style.opacity=sp; [...$('n20').children].forEach((c,i)=>c.style.transform=`translateX(${(1-sp)*(1-i)*-160}px)`);
+ $('c2').style.opacity=ez((l2-1.4)/.3);
+ // S3: 세 배터리 — 20분 쓰면 40%까지, 번개(+5분)로 다시 가득
+ const l3=t-S[2];
+ [0,1,2].forEach(i=>{
+  const st=i*1.35, a=cl((l3-st)/.8), b=cl((l3-st-.8)/.4);
+  const lv=a<1?1-.6*a:.4+.6*b;
+  $('b3_'+i).innerHTML=batSVG(l3<st?1:lv,470);
+  $('bl_'+i).style.opacity=l3>st+.75?1:0;
+  $('bl_'+i).style.transform=`scale(${l3>st+.75?1+.25*Math.max(0,1-(l3-st-.75)/.3):0})`;
+ });
+ // S4
+ const l4=t-S[3];
+ PTS.forEach((_,i)=>{const q=ez((l4-.3-i*1.15)/.3); $('p'+i).style.opacity=q; $('p'+i).style.transform=`translateX(${(1-q)*80}px)`;});
+ // S5
+ const l5=t-S[4];
+ ST.forEach((_,i)=>{const q=ez((l5-.3-i*.6)/.3); $('st'+i).style.opacity=q; $('st'+i).style.transform=`translateY(${(1-q)*40}px)`;});
+}
+window.setT=setT; setT(0);
+</script>
+</body></html>
