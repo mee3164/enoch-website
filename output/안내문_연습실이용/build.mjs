@@ -60,7 +60,7 @@ h1{position:absolute;left:104px;top:236px;margin:0;font-size:124px;font-weight:8
 <h1>연습실 이용 안내</h1>
 <div class="lead">편하게 연습할 수 있도록, 아래 여섯 가지를 함께 지켜 주세요.</div>
 <div class="grid">${RULES.map(([k, t, d], i) => `<div class="r"><div class="rn">${String(i + 1).padStart(2, "0")}</div>${icon(k)}<div class="rt">${t}</div><div class="rd">${d}</div></div>`).join("")}</div>
-<div class="end"><p>모두가 함께 쓰는 공간입니다.<br>배려와 협조 부탁드려요.</p><div class="c"><b>CONTACT</b>문의 · 긴급 안내: 관리실</div></div>
+<div class="end"><p>모두가 함께 쓰는 공간입니다.<br>배려와 협조 부탁드려요.</p><div class="c"><b>CONTACT</b>문의 · 긴급 안내: 사무실</div></div>
 <div class="ft"><span>에녹실용음악학원 시흥점</span><span style="font-family:var(--ko);letter-spacing:0;font-size:20px">나만의 진짜 소리를 찾는 곳.</span></div>
 </div></body></html>`;
 fs.writeFileSync(path.join(dir, "poster.html"), html);
