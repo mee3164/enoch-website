@@ -24,39 +24,43 @@ const html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>
 <link rel="stylesheet" href="../../templates/card.css"><style>${FONTS}
 html,body{margin:0;background:#555}
 .pg{position:relative;width:1240px;height:1754px;background:#F1EDE4;color:${INK};font-family:var(--ko);word-break:keep-all;overflow:hidden}
-.mh,.ft{position:absolute;left:110px;right:110px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:19px;letter-spacing:2.6px}
-.mh{top:86px;padding-bottom:16px;border-bottom:1.5px solid ${INK}}
-.ft{bottom:86px;padding-top:16px;border-top:1.5px solid ${INK}}
-.ft span:first-child{font-family:var(--ko);letter-spacing:0;font-size:20px}
-.kick{position:absolute;left:110px;top:180px;font-family:var(--mono);font-size:22px;letter-spacing:5px;color:#6E6A64}
-h1{position:absolute;left:104px;top:218px;margin:0;font-size:124px;font-weight:800;letter-spacing:-5px;line-height:1.1}
-.lead{position:absolute;left:110px;top:384px;font-size:27px;font-weight:300;color:#55524D}
-.grid{position:absolute;left:110px;right:110px;top:476px;display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid ${INK}}
-.r{position:relative;height:322px;padding:34px 0 0;border-bottom:1px solid #BDB7AC}
+.top{position:absolute;left:0;right:0;top:0;height:500px;background:#DCE2D3}
+.mh{position:absolute;left:110px;right:110px;top:76px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:19px;letter-spacing:2.6px;padding-bottom:16px;border-bottom:1.5px solid ${INK}}
+.en{position:absolute;left:100px;top:150px;font-family:var(--en);font-size:176px;font-weight:700;letter-spacing:-6px;transform-origin:left top;line-height:.86;white-space:nowrap}
+h1{position:absolute;left:108px;top:320px;margin:0;font-size:68px;font-weight:800;letter-spacing:-2.4px;line-height:1.1}
+.lead{position:absolute;left:110px;top:420px;font-size:24px;font-weight:400;color:#4A4842}
+.tag{position:absolute;right:110px;top:338px;text-align:right;font-family:var(--mono);font-size:18px;letter-spacing:3px;line-height:1.7;color:#4A4842}
+.grid{position:absolute;left:110px;right:110px;top:540px;display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid ${INK}}
+.r{position:relative;height:304px;padding:30px 0 0;border-bottom:1px solid #BDB7AC}
 .r:nth-child(odd){padding-right:44px;border-right:1px solid #BDB7AC}
 .r:nth-child(even){padding-left:44px}
-.rn{font-family:var(--mono);font-size:20px;letter-spacing:3px;color:#8A8A8A}
-.ic{position:absolute;top:30px;right:20px;height:100px;mix-blend-mode:multiply}
+.rn{font-family:var(--en);font-size:58px;font-weight:700;letter-spacing:-2px;line-height:1}
+.ic{position:absolute;top:28px;right:20px;height:100px;mix-blend-mode:multiply}
 .r:nth-child(odd) .ic{right:50px}
-.rt{margin-top:96px;font-size:40px;font-weight:700;letter-spacing:-1.2px}
-.rd{margin-top:18px;font-size:23px;line-height:1.62;font-weight:400;color:#5E5A54}
-.end{position:absolute;left:110px;right:110px;top:1512px;display:flex;justify-content:space-between;align-items:flex-end}
+.rt{margin-top:46px;font-size:38px;font-weight:700;letter-spacing:-1.2px}
+.rd{margin-top:16px;font-size:22px;line-height:1.62;font-weight:400;color:#5E5A54}
+.end{position:absolute;left:110px;right:110px;top:1510px;display:flex;justify-content:space-between;align-items:flex-end}
 .end p{margin:0;font-size:30px;font-weight:600;letter-spacing:-.8px;line-height:1.45}
-.end .c{text-align:right;font-size:20px;color:#5E5A54;line-height:1.7}
+.end .c{text-align:right;font-size:21px;color:#5E5A54;line-height:1.7}
 .end .c b{font-family:var(--mono);font-weight:400;letter-spacing:3px;font-size:17px;color:#8A8A8A;display:block}
+.band{position:absolute;left:0;right:0;bottom:0;height:84px;background:${INK};color:#F1EDE4;display:flex;align-items:center;white-space:nowrap;overflow:hidden;font-family:var(--mono);font-size:20px;letter-spacing:3px}
+.band span{margin-left:-60px}
+.band i{font-style:normal;font-family:var(--ko);letter-spacing:0;font-size:21px}
 </style></head><body><div class="pg">
+<div class="top"></div>
 <div class="mh"><span>ENOCH MUSIC ACADEMY</span><span>PRACTICE ROOM GUIDE</span></div>
-<div class="kick">HOUSE RULES</div>
+<div class="en">HOUSE RULES</div>
 <h1>연습실 이용 안내</h1>
+<div class="tag">6 RULES<br>FOR EVERYONE</div>
 <div class="lead">편하게 연습할 수 있도록, 아래 여섯 가지를 함께 지켜 주세요.</div>
 <div class="grid">${RULES.map(([k, t, d], i) => `<div class="r"><div class="rn">${String(i + 1).padStart(2, "0")}</div>${icon(k)}<div class="rt">${t}</div><div class="rd">${d}</div></div>`).join("")}</div>
 <div class="end"><p>모두가 함께 쓰는 공간입니다.<br>배려와 협조 부탁드려요.</p><div class="c"><b>CONTACT</b>문의 · 긴급 안내: 사무실</div></div>
-<div class="ft"><span>에녹실용음악학원 시흥점</span><span style="font-family:var(--ko);letter-spacing:0;font-size:20px">나만의 진짜 소리를 찾는 곳.</span></div>
+<div class="band"><span>ENOCH MUSIC ACADEMY &nbsp;—&nbsp; <i>에녹실용음악학원 시흥점</i> &nbsp;—&nbsp; PRACTICE ROOM &nbsp;—&nbsp; <i>나만의 진짜 소리를 찾는 곳.</i> &nbsp;—&nbsp; ENOCH MUSIC ACADEMY &nbsp;—&nbsp; <i>에녹실용음악학원 시흥점</i> &nbsp;—&nbsp; PRACTICE ROOM &nbsp;—&nbsp; <i>나만의 진짜 소리를 찾는 곳.</i> &nbsp;—&nbsp; ENOCH MUSIC ACADEMY &nbsp;—&nbsp; <i>에녹실용음악학원 시흥점</i> &nbsp;—&nbsp; PRACTICE ROOM &nbsp;—&nbsp; <i>나만의 진짜 소리를 찾는 곳.</i> &nbsp;—&nbsp; ENOCH MUSIC ACADEMY &nbsp;—&nbsp; <i>에녹실용음악학원 시흥점</i> &nbsp;—&nbsp; PRACTICE ROOM &nbsp;—&nbsp; <i>나만의 진짜 소리를 찾는 곳.</i> &nbsp;—&nbsp; </span></div>
 </div></body></html>`;
 fs.writeFileSync(path.join(dir, "poster.html"), html);
 const { chromium } = createRequire(path.join(dir, "../../package.json"))("playwright");
 const b = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const p = await b.newPage({ viewport: { width: 1240, height: 1754 }, deviceScaleFactor: 2 });
-await p.goto(pathToFileURL(path.join(dir, "poster.html")).href); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
+await p.goto(pathToFileURL(path.join(dir, "poster.html")).href); await p.evaluate(() => document.fonts.ready); await p.evaluate(() => { const e = document.querySelector('.en'); if (e) e.style.fontSize = (176 * Math.min(1, 1030 / e.scrollWidth)) + "px"; }); await p.waitForTimeout(300);
 await (await p.$(".pg")).screenshot({ path: path.join(dir, "poster.png") });
 await b.close(); console.log("poster.png");
