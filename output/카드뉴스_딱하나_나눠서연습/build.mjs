@@ -110,7 +110,7 @@ html += `<section class="c dark" data-name="06">${mh}
 <div class="title" style="top:500px;font-size:72px">오래 하는 것보다,<br>나눠서 하는 것.</div>
 <div class="body" style="top:720px">에녹의 30분 취미 레슨도 같은 생각에서 시작했어요.<br>길게 한 번보다, <b>일주일에 30분씩 꾸준히.</b></div>
 <div style="left:96px;right:96px;top:930px;border-top:1.5px solid rgba(241,237,228,.4)">
-${[["LESSON", "취미반 · 주 1회 30분 · 월 4회 · 1:1"], ["TUITION", "월 90,000원"], ["TRIAL", "체험수업 · 네이버 플레이스"], ["CALL", "031 315 3666"]].map(([k, v]) => `<div style="display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid rgba(241,237,228,.18);font-size:27px"><span style="font-family:var(--mono);font-size:19px;letter-spacing:2px;color:#9A958C;padding-top:5px">${k}</span><b>${v}</b></div>`).join("")}
+${[["LESSON", "취미반 · 주 1회 30분 · 월 4회 · 1:1"], ["TRIAL", "체험수업 · 네이버 플레이스"], ["CALL", "031 315 3666"]].map(([k, v]) => `<div style="display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid rgba(241,237,228,.18);font-size:27px"><span style="font-family:var(--mono);font-size:19px;letter-spacing:2px;color:#9A958C;padding-top:5px">${k}</span><b>${v}</b></div>`).join("")}
 </div>
 <div style="left:820px;top:520px">${bolt(110, "#F1EDE4")}</div>
 ${ft(6, "에녹실용음악학원 시흥점")}</section></body></html>`;

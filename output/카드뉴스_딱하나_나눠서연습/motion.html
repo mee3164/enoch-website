@@ -106,7 +106,7 @@ const ST=[["첫 20분","오늘 할 한 마디만."],["두 번째 20분","그 마
 $('steps').innerHTML=ST.map(([h,t],i)=>`<div id="st${i}" style="display:grid;grid-template-columns:330px 1fr;align-items:center;padding:36px 0;border-bottom:1px solid rgba(241,237,228,.25)">
 <div style="display:flex;align-items:center;gap:18px"><span id="sb${i}"></span><span style="font-size:30px;font-weight:700">${h}</span></div>
 <div style="font-size:32px;font-weight:400;line-height:1.5">${t}</div></div>`).join('');
-$('info').innerHTML=[["LESSON","취미반 · 주 1회 30분 · 월 4회 · 1:1"],["TUITION","월 90,000원"],["TRIAL","체험수업 · 네이버 플레이스"],["CALL","031 315 3666"]].map(([k,v],i)=>`<div id="in${i}" style="display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid rgba(241,237,228,.18);font-size:27px"><span class="mono" style="font-size:19px;letter-spacing:2px;color:#9A958C;padding-top:5px">${k}</span><b>${v}</b></div>`).join('');
+$('info').innerHTML=[["LESSON","취미반 · 주 1회 30분 · 월 4회 · 1:1"],["TRIAL","체험수업 · 네이버 플레이스"],["CALL","031 315 3666"]].map(([k,v],i)=>`<div id="in${i}" style="display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid rgba(241,237,228,.18);font-size:27px"><span class="mono" style="font-size:19px;letter-spacing:2px;color:#9A958C;padding-top:5px">${k}</span><b>${v}</b></div>`).join('');
 
 const CARD=+(location.hash.slice(1)||1);
 document.getElementById('c'+CARD).classList.add('on');
@@ -137,7 +137,7 @@ function setT(t){
  if(CARD===5){ST.forEach((_,i)=>{const q=ez((t-.2-i*.7)/.35); $('st'+i).style.opacity=q; $('st'+i).style.transform=`translateY(${(1-q)*30}px)`;
   const f=cl((t-.2-i*.7-.2)/.6); $('sb'+i).innerHTML=bat(f,120,"#F1EDE4");});}
  if(CARD===6){ const q=ez(t/.5); $('t6').style.opacity=q; $('t6').style.transform=`translateY(${(1-q)*30}px)`;
-  [0,1,2,3].forEach(i=>{$('in'+i).style.opacity=ez((t-.6-i*.25)/.3)});
+  [0,1,2].forEach(i=>{$("in"+i).style.opacity=ez((t-.6-i*.25)/.3)});
   $('bolt6').innerHTML=bolt(110,"#F1EDE4",1+.12*Math.sin(t*6)); }
 }
 window.setT=setT; setT(0);
