@@ -235,5 +235,24 @@
       "장혜진 · 손무현 사사",
       "前 다수 실용음악학원 보컬 강사"
     ]
+  },
+  {
+    "id": "anchaemin",
+    "nameKo": "안채민",
+    "nameEn": "AN CHAE MIN",
+    "subject": "Vocal · Singer-Songwriter · MIDI",
+    "photo": "images/강사/안채민_01.jpg",
+    "focus": [
+      0.66,
+      0.5
+    ],
+    "zoom": 1.5,
+    "career": [
+      "호원대학교 실용음악학부 싱어송라이터 전공",
+      "RIIZE ‘Il’ Trailer : Silent Walker 보컬 참여",
+      "NCT DREAM 「Construct a new dreamscape」 SFX 참여",
+      "Louis Vuitton × VOGUE SFX 참여",
+      "Tocobo 「in my sunera」 SFX 참여"
+    ]
   }
 ]
