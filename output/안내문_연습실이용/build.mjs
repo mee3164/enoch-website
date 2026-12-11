@@ -4,22 +4,12 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
 const dir = path.dirname(fileURLToPath(import.meta.url));
-const SAGE = "#DCE2D3", INK = "#111";
+const INK = "#111";
 const FONTS = [["Light", 300], ["Regular", 400], ["Medium", 500], ["SemiBold", 600], ["Bold", 700], ["Bold", 800]]
   .map(([w, n]) => `@font-face{font-family:Pretendard;src:url(../../templates/fonts/Pretendard-${w}.woff2);font-weight:${n}}`).join("\n");
 
-// 손그림 결의 선 아이콘 (사물만). 뒤에 세이지 원 하나.
-const S = `fill="none" stroke="${INK}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"`;
-const no = `<circle cx="60" cy="60" r="44" ${S}/><path d="M29 91 L91 29" ${S}/>`;
-const ICON = {
-  door: `<path d="M38 100 V22 Q38 18 42 18 H78 Q82 18 82 22 V100" ${S}/><path d="M28 100 H92" ${S}/><circle cx="72" cy="62" r="3" fill="${INK}"/>`,
-  broom: `<path d="M78 16 L56 62" ${S}/><path d="M42 58 Q56 52 70 66 L60 98 Q44 100 30 90 Z" ${S}/><path d="M42 72 L38 92 M52 72 L50 96 M62 76 L60 96" ${S}/>`,
-  cup: `<path d="M44 40 H76 L72 86 Q71 90 67 90 H53 Q49 90 48 86 Z" ${S}/><path d="M42 40 H78 M62 40 L68 22" ${S}/>${no}`,
-  guitar: `<path d="M74 20 L84 30 M79 25 L56 48" ${S}/><path d="M56 48 Q64 58 56 64 Q66 76 54 88 Q40 100 28 88 Q18 76 30 64 Q34 54 46 56 Q48 46 56 48 Z" ${S}/><circle cx="44" cy="72" r="5" ${S}/>`,
-  bulb: `<path d="M60 18 Q84 18 84 44 Q84 58 72 68 V80 H48 V68 Q36 58 36 44 Q36 18 60 18 Z" ${S}/><path d="M50 90 H70 M53 99 H67" ${S}/><path d="M54 56 L60 46 L66 56" ${S}/>`,
-  smoke: `<rect x="26" y="56" width="60" height="12" rx="2" ${S}/><path d="M76 56 V68" ${S}/><path d="M92 50 Q86 42 92 34 Q98 26 92 18" ${S}/>${no}`,
-};
-const icon = (k) => `<div class="ic"><svg viewBox="0 0 120 120" width="136" height="136"><circle cx="64" cy="64" r="40" fill="${SAGE}" stroke="none"/>${ICON[k]}</svg></div>`;
+// 아이콘: 원래 안내문 그림을 잘라 흑백으로 (icons/*.png, 원본 src_original.png)
+const icon = (k) => `<img class="ic" src="icons/${k}.png">`;
 
 const RULES = [
   ["door", "외부인 출입 제한", "사전 연락 없는 외부인 출입은 받지 않습니다.<br>방문이 필요하면 사무실에 먼저 연락해 주세요."],
@@ -38,19 +28,19 @@ html,body{margin:0;background:#555}
 .mh{top:86px;padding-bottom:16px;border-bottom:1.5px solid ${INK}}
 .ft{bottom:86px;padding-top:16px;border-top:1.5px solid ${INK}}
 .ft span:first-child{font-family:var(--ko);letter-spacing:0;font-size:20px}
-.kick{position:absolute;left:110px;top:196px;font-family:var(--mono);font-size:22px;letter-spacing:5px;color:#6E6A64}
-h1{position:absolute;left:104px;top:236px;margin:0;font-size:124px;font-weight:800;letter-spacing:-5px;line-height:1.1}
-.lead{position:absolute;left:110px;top:410px;font-size:27px;font-weight:300;color:#55524D}
-.grid{position:absolute;left:110px;right:110px;top:500px;display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid ${INK}}
-.r{position:relative;height:300px;padding:38px 0 0;border-bottom:1px solid #BDB7AC}
+.kick{position:absolute;left:110px;top:180px;font-family:var(--mono);font-size:22px;letter-spacing:5px;color:#6E6A64}
+h1{position:absolute;left:104px;top:218px;margin:0;font-size:124px;font-weight:800;letter-spacing:-5px;line-height:1.1}
+.lead{position:absolute;left:110px;top:384px;font-size:27px;font-weight:300;color:#55524D}
+.grid{position:absolute;left:110px;right:110px;top:476px;display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid ${INK}}
+.r{position:relative;height:322px;padding:34px 0 0;border-bottom:1px solid #BDB7AC}
 .r:nth-child(odd){padding-right:44px;border-right:1px solid #BDB7AC}
 .r:nth-child(even){padding-left:44px}
 .rn{font-family:var(--mono);font-size:20px;letter-spacing:3px;color:#8A8A8A}
-.ic{position:absolute;top:26px;right:30px}
-.r:nth-child(odd) .ic{right:60px}
-.rt{margin-top:64px;font-size:40px;font-weight:700;letter-spacing:-1.2px}
+.ic{position:absolute;top:30px;right:20px;height:100px;mix-blend-mode:multiply}
+.r:nth-child(odd) .ic{right:50px}
+.rt{margin-top:96px;font-size:40px;font-weight:700;letter-spacing:-1.2px}
 .rd{margin-top:18px;font-size:23px;line-height:1.62;font-weight:400;color:#5E5A54}
-.end{position:absolute;left:110px;right:110px;top:1452px;display:flex;justify-content:space-between;align-items:flex-end}
+.end{position:absolute;left:110px;right:110px;top:1512px;display:flex;justify-content:space-between;align-items:flex-end}
 .end p{margin:0;font-size:30px;font-weight:600;letter-spacing:-.8px;line-height:1.45}
 .end .c{text-align:right;font-size:20px;color:#5E5A54;line-height:1.7}
 .end .c b{font-family:var(--mono);font-weight:400;letter-spacing:3px;font-size:17px;color:#8A8A8A;display:block}
