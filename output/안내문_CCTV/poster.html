@@ -5,37 +5,47 @@
 @font-face{font-family:Pretendard;src:url(../../templates/fonts/Pretendard-Bold.woff2);font-weight:700}
 @font-face{font-family:Pretendard;src:url(../../templates/fonts/Pretendard-Bold.woff2);font-weight:800}
 html,body{margin:0;background:#555}
-.pg{position:relative;width:1240px;height:1754px;background:#111;color:#F1EDE4;font-family:var(--ko);word-break:keep-all;overflow:hidden}
-.mh{position:absolute;left:110px;right:110px;top:86px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:19px;letter-spacing:2.6px;padding-bottom:16px;border-bottom:1.5px solid #F1EDE4}
-.rec{position:absolute;left:110px;top:196px;display:flex;align-items:center;gap:16px;font-family:var(--mono);font-size:24px;letter-spacing:5px}
-.rec b{width:22px;height:22px;border-radius:50%;background:#F1EDE4;display:block}
-.cam{position:absolute;right:96px;top:170px}
-.h{position:absolute;left:96px;top:430px;font-family:var(--en);font-weight:700;font-size:420px;letter-spacing:-22px;line-height:.82}
-.cc{position:absolute;left:100px;top:790px;font-family:var(--en);font-weight:700;font-size:250px;letter-spacing:-10px;line-height:.82}
-.ko{position:absolute;left:110px;top:1040px;font-size:92px;font-weight:800;letter-spacing:-3px}
-.sub{position:absolute;left:110px;top:1176px;font-size:27px;font-weight:300;color:#C9C4BB;line-height:1.6}
-.info{position:absolute;left:110px;right:110px;top:1330px;border-top:1.5px solid #F1EDE4}
-.row{display:grid;grid-template-columns:200px 1fr;padding:18px 0;border-bottom:1px solid rgba(241,237,228,.2);font-size:24px}
-.row span:first-child{font-family:var(--mono);font-size:18px;letter-spacing:3px;color:#8C877F;padding-top:4px}
-.band{position:absolute;left:0;right:0;bottom:0;height:84px;background:#F1EDE4;color:#111;display:flex;align-items:center;white-space:nowrap;overflow:hidden;font-family:var(--mono);font-size:20px;letter-spacing:3px}
+.pg{position:relative;width:1240px;height:1754px;background:#DDE37C;color:#111;font-family:var(--ko);word-break:keep-all;overflow:hidden}
+.pg:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(17,17,17,.045) 0 2px,transparent 2px 6px)}
+.cn{position:absolute;width:86px;height:86px;border:0 solid #111}
+.cn.tl{left:60px;top:60px;border-left-width:6px;border-top-width:6px}
+.cn.tr{right:60px;top:60px;border-right-width:6px;border-top-width:6px}
+.cn.bl{left:60px;bottom:144px;border-left-width:6px;border-bottom-width:6px}
+.cn.br{right:60px;bottom:144px;border-right-width:6px;border-bottom-width:6px}
+.osd{position:absolute;font-family:var(--mono);font-size:24px;letter-spacing:4px;display:flex;align-items:center;gap:14px}
+.osd b{width:24px;height:24px;border-radius:50%;background:#111;display:block}
+.cross{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;opacity:.5}
+.cross:before,.cross:after{content:"";position:absolute;background:#111}
+.cross:before{left:29px;top:0;width:2px;height:60px}.cross:after{top:29px;left:0;height:2px;width:60px}
+.h{position:absolute;left:84px;top:250px;font-family:var(--en);font-weight:700;font-size:500px;letter-spacing:-30px;line-height:.8}
+.cc{position:absolute;left:96px;top:690px;font-family:var(--en);font-weight:700;font-size:290px;letter-spacing:-12px;line-height:.8;color:transparent;-webkit-text-stroke:5px #111}
+.cam{position:absolute;right:120px;top:744px;transform:rotate(-8deg)}
+.tag{position:absolute;left:110px;top:1000px;background:#111;color:#DDE37C;font-size:84px;font-weight:800;letter-spacing:-3px;padding:10px 30px 16px;transform:rotate(-2deg)}
+.sub{position:absolute;left:112px;top:1170px;font-size:28px;font-weight:600;line-height:1.6}
+.info{position:absolute;left:112px;right:112px;top:1280px;border-top:3px solid #111}
+.row{display:grid;grid-template-columns:190px 1fr;padding:17px 0;border-bottom:1.5px solid rgba(17,17,17,.35);font-size:25px;font-weight:600}
+.row span:first-child{font-family:var(--mono);font-weight:400;font-size:18px;letter-spacing:3px;padding-top:5px}
+.band{position:absolute;left:0;right:0;bottom:0;height:84px;background:#111;color:#DDE37C;display:flex;align-items:center;white-space:nowrap;overflow:hidden;font-family:var(--mono);font-size:20px;letter-spacing:3px}
 .band span{margin-left:-40px}.band i{font-style:normal;font-family:var(--ko);letter-spacing:0;font-size:21px}
 </style></head><body><div class="pg">
-<div class="mh"><span>ENOCH MUSIC ACADEMY</span><span>NOTICE</span></div>
-<div class="rec"><b></b>REC</div>
-<div class="cam"><svg viewBox="0 0 300 200" width="360" height="240">
-<path d="M40 20 V70 M20 20 H60" fill="none" stroke="#F1EDE4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 70 L70 92" fill="none" stroke="#F1EDE4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M70 70 L230 70 Q244 70 244 84 L244 124 Q244 138 230 138 L70 138 Z" fill="none" stroke="#F1EDE4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M244 88 L282 76 L282 132 L244 120" fill="none" stroke="#F1EDE4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="262" cy="104" r="7" fill="none" stroke="#F1EDE4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M92 92 H170 M92 112 H140" fill="none" stroke="#F1EDE4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><circle cx="208" cy="104" r="8" fill="#F1EDE4"/>
-</svg></div>
+<i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
+<div class="osd" style="left:110px;top:110px"><b></b>REC</div>
+<div class="osd" style="right:110px;top:110px">CAM 01 · ENOCH</div>
 <div class="h">24H</div>
 <div class="cc">CCTV</div>
-<div class="ko">촬영 중입니다</div>
+<div class="cam"><svg viewBox="0 0 300 200" width="250" height="167">
+<path d="M40 20 V70 M20 20 H60" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 70 L70 92" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M70 70 L230 70 L244 84 L244 124 L230 138 L70 138 Z" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M244 88 L282 76 L282 132 L244 120" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="262" cy="104" r="7" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="208" cy="104" r="9" fill="#111"/></svg></div>
+<div class="tag">촬영 중입니다</div>
 <div class="sub">안전한 연습 환경을 위해 24시간 녹화하고 있어요.</div>
 <div class="info">
 <div class="row"><span>PURPOSE</span><span>시설 안전 · 화재 및 도난 예방</span></div>
 <div class="row"><span>HOURS</span><span>24시간 연속 촬영</span></div>
 <div class="row"><span>CONTACT</span><span>에녹실용음악학원 시흥점 · 031 315 3666</span></div>
 </div>
-<div class="band"><span>24H CCTV &nbsp;—&nbsp; <i>촬영 중</i> &nbsp;—&nbsp; ENOCH MUSIC ACADEMY &nbsp;—&nbsp; <i>에녹실용음악학원 시흥점</i> &nbsp;—&nbsp; 24H CCTV &nbsp;—&nbsp; <i>촬영 중</i> &nbsp;—&nbsp; ENOCH MUSIC ACADEMY &nbsp;—&nbsp; <i>에녹실용음악학원 시흥점</i> &nbsp;—&nbsp; 24H CCTV &nbsp;—&nbsp; <i>촬영 중</i> &nbsp;—&nbsp; ENOCH MUSIC ACADEMY &nbsp;—&nbsp; <i>에녹실용음악학원 시흥점</i> &nbsp;—&nbsp; 24H CCTV &nbsp;—&nbsp; <i>촬영 중</i> &nbsp;—&nbsp; ENOCH MUSIC ACADEMY &nbsp;—&nbsp; <i>에녹실용음악학원 시흥점</i> &nbsp;—&nbsp; </span></div>
+<div class="osd" style="left:110px;bottom:180px;font-size:21px">● 00:00:00 — 24:00:00</div>
+<div class="osd" style="right:110px;bottom:180px;font-size:21px">ENOCH MUSIC ACADEMY</div>
+<div class="band"><span>24H CCTV &nbsp;●&nbsp; <i>촬영 중</i> &nbsp;●&nbsp; ENOCH MUSIC ACADEMY &nbsp;●&nbsp; <i>에녹실용음악학원 시흥점</i> &nbsp;●&nbsp; 24H CCTV &nbsp;●&nbsp; <i>촬영 중</i> &nbsp;●&nbsp; ENOCH MUSIC ACADEMY &nbsp;●&nbsp; <i>에녹실용음악학원 시흥점</i> &nbsp;●&nbsp; 24H CCTV &nbsp;●&nbsp; <i>촬영 중</i> &nbsp;●&nbsp; ENOCH MUSIC ACADEMY &nbsp;●&nbsp; <i>에녹실용음악학원 시흥점</i> &nbsp;●&nbsp; 24H CCTV &nbsp;●&nbsp; <i>촬영 중</i> &nbsp;●&nbsp; ENOCH MUSIC ACADEMY &nbsp;●&nbsp; <i>에녹실용음악학원 시흥점</i> &nbsp;●&nbsp; </span></div>
 </div></body></html>
