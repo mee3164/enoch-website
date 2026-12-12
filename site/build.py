@@ -64,7 +64,8 @@ subjects = ['Vocal', 'Guitar', 'Drum', 'Bass', 'Piano', 'MIDI', 'Composition']
 SLUG = {x: x.lower() for x in subjects}
 sec_lesson = f'''<section id="lesson" class="sec">
 {label('02', 'LESSON')}
-<h2>모든 과정,<br>1:1 레슨입니다.</h2>
+<h2>1:1 레슨과<br>단체 수업.</h2>
+<p class="lead">모든 과정에 1:1 개인 레슨이 있고, 합주 · 화성학 · 미디작곡은 단체 수업으로도 배웁니다.</p>
 <ul class="subjects">{''.join(f'<li><a href="{SLUG[s]}/"><span class="en">{s}</span><span class="ko">{SUBJ_KO[s]} →</span></a></li>' for s in subjects)}</ul>
 <div class="courses">
   <div><h3>입시</h3><p>시험장에서도 연습한 만큼 연주할 수 있도록, 주기적으로 모의고사를 진행합니다.</p></div>
@@ -90,7 +91,7 @@ def teacher(t):
 sec_teachers = f'''<section id="teachers" class="sec">
 {label('04', 'TEACHERS')}
 <h2>함께 가르치는 사람들</h2>
-<p class="lead">20명이 넘는 파트별 강사가 1:1로 수업합니다.</p>
+<p class="lead">대학 출강 경력의 전공 강사진부터 현역 프로 연주자까지, 20명이 넘는 파트별 강사가 함께합니다.</p>
 <div class="filter" role="tablist">{''.join(f'<button data-f="{f}"{" class=on" if f=="ALL" else ""}>{l}</button>' for f, l in FILTERS)}</div>
 <div class="rail tgrid">{''.join(teacher(t) for t in T)}</div>
 </section>'''
@@ -98,8 +99,14 @@ sec_teachers = f'''<section id="teachers" class="sec">
 spaces = ''.join(f'<figure><img src="{img(s, n, 900, 1.25)}" alt="{c}" loading="lazy" width="900" height="1125"><figcaption>{c}</figcaption></figure>' for s, n, c in SPACES)
 sec_space = f'''<section id="space" class="sec">
 {label('06', 'SPACE')}
-<h2>분위기에<br>가장 신경 썼어요.</h2>
-<p class="lead">수강생은 운영시간 안에 연습실을 자유롭게 이용할 수 있습니다.</p>
+<h2>처음부터 전공까지,<br>한 곳에서.</h2>
+<p class="lead">수강생의 나이와 수준, 목표에 따라 공간을 나눴습니다. 입문 취미반부터 전공 강사진의 수업까지, 에녹 안에서 이어서 경험할 수 있어요.</p>
+<div class="courses campus">
+  <div><p class="ptag">HOBBY CAMPUS</p><h3>취미관 · 70평</h3><p>누구나 기초부터 시작하는 공간입니다. 처음이어도 편하게 소리 낼 수 있는 분위기에 가장 신경 썼어요.</p></div>
+  <div><p class="ptag">ACADEMY CAMPUS</p><h3>입시관 · 130평</h3><p>실용음악 예술고등학교와 예술대학 진학을 준비하는 전공 입시 공간. 1:1 개인 레슨과 함께 합주, 화성학, 미디작곡 단체 수업을 운영합니다.</p></div>
+  <div><p class="ptag">PRACTICE ROOMS</p><h3>연습실 25개 · 무료</h3><p>에녹 수강생이라면 학원 안 연습실 25개를 무료로 이용할 수 있습니다.</p></div>
+  <div><p class="ptag">PRIVATE STUDIO</p><h3>입시반 전용 스튜디오 4곳</h3><p>연습에 더 깊이 집중할 수 있도록, 전공과 성별에 따라 개인 연습실을 나눈 전용 스튜디오를 따로 운영해요.</p></div>
+</div>
 <div class="rail">{spaces}</div>
 </section>'''
 
@@ -129,12 +136,12 @@ sec_price = f'''<section id="price" class="sec">
 </section>'''
 
 FAQ = [
-    ('처음 배우는데 괜찮을까요?', '모든 과정이 1:1이라 한 사람의 속도에 맞춰 시작합니다. 같은 곡도 사람마다 다르게 가르치고, 기본은 건너뛰지 않아요.'),
+    ('처음 배우는데 괜찮을까요?', '누구나 기초부터 시작하는 취미관이 따로 있어요. 1:1 레슨은 한 사람의 속도에 맞춰 시작합니다. 같은 곡도 사람마다 다르게 가르치고, 기본은 건너뛰지 않아요.'),
     ('체험수업은 어떻게 예약하나요?', '네이버 플레이스에서 체험수업을 예약할 수 있습니다.'),
     ('상담은 어떻게 하나요?', '방문 상담은 네이버 톡톡 · 카카오톡 채널 · 전화(' + B['phone'] + ')로 예약할 수 있어요.'),
     ('30분 수업, 너무 짧지 않나요?', '30분 수업은 취미반 과정이에요. 1:1 레슨의 30분은 처음부터 끝까지 내 소리만 듣는 시간입니다. 무엇을 어떻게 연습할지, 다음 일주일의 방향이 정해져요.'),
-    ('연습실을 쓸 수 있나요?', '수강생은 운영시간 안에 연습실을 자유롭게 이용할 수 있습니다.'),
-    ('입시도 준비할 수 있나요?', '입시 · 취미 · 성인 · 전문 과정이 있고, 모두 1:1입니다. 시험장에서도 연습한 만큼 연주할 수 있도록, 주기적으로 모의고사를 진행합니다.'),
+    ('연습실을 쓸 수 있나요?', '에녹 수강생은 학원 안 연습실 25개를 무료로 이용할 수 있습니다. 입시반은 전공과 성별에 따라 개인 연습실을 나눈 전용 스튜디오 4곳도 함께 써요.'),
+    ('입시도 준비할 수 있나요?', '130평 규모의 입시관에서 1:1 개인 레슨과 합주 · 화성학 · 미디작곡 단체 수업을 함께 진행합니다. 시험장에서도 연습한 만큼 연주할 수 있도록, 주기적으로 모의고사를 진행합니다.'),
     ('어디에 있나요?', B['address'] + '. ' + B['directions'] + '.'),
     ('운영시간은요?', '평일 13:00–22:00, 토요일 10:00–18:00, 일요일 휴무입니다.'),
 ]
@@ -187,7 +194,7 @@ ld = {
     "@context": "https://schema.org",
     "@type": "MusicSchool",
     "name": B['name'], "alternateName": [B['nameEn'], "에녹실용음악학원"],
-    "description": "경기도 시흥시 대야역 인근 실용음악학원. 보컬·기타·드럼·베이스·피아노·미디·작곡, 입시·취미·성인·전문 과정 모두 1:1 레슨.",
+    "description": "경기도 시흥시 대야역 인근 실용음악학원. 보컬·기타·드럼·베이스·피아노·미디·작곡, 입시·취미·성인·전문 과정, 1:1 레슨과 단체 수업. 취미관 70평 · 입시관 130평, 연습실 25개 무료.",
     "slogan": B['signature'],
     "telephone": "+82-31-315-3666",
     "address": {"@type": "PostalAddress", "streetAddress": "은행로 157 2층", "addressLocality": "시흥시",
@@ -196,7 +203,7 @@ ld = {
         {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "13:00", "closes": "22:00"},
         {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "18:00"}],
     "areaServed": ["시흥시", "대야동", "은행동"],
-    "hasOfferCatalog": {"@type": "OfferCatalog", "name": "1:1 레슨",
+    "hasOfferCatalog": {"@type": "OfferCatalog", "name": "1:1 레슨 · 단체 수업",
         "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": f"{SUBJ_KO[s]} 1:1 레슨"}} for s in subjects]
         + [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": f"실용음악 {c} 과정"}} for c in ('입시', '취미', '성인', '전문')]},
     "employee": [{"@type": "Person", "name": t['nameKo'], "alternateName": t['nameEn'].title(),
@@ -209,8 +216,8 @@ if same: ld["sameAs"] = same
 ld_faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
 
-TITLE = '에녹실용음악학원 시흥점 | 시흥 대야역 실용음악학원 · 보컬 기타 드럼 베이스 피아노 미디 작곡 1:1'
-DESC = '경기도 시흥시 은행로 157 2층, 대야역 인근 실용음악학원. 보컬·기타·드럼·베이스·피아노·미디·작곡, 입시·취미·성인·전문 과정 모두 1:1 레슨. 나만의 진짜 소리를 찾는 곳.'
+TITLE = '에녹실용음악학원 시흥점 | 시흥 대야역 실용음악학원 · 보컬 기타 드럼 베이스 피아노 미디 작곡 · 취미관 입시관'
+DESC = '경기도 시흥시 은행로 157 2층, 대야역 인근 실용음악학원. 보컬·기타·드럼·베이스·피아노·미디·작곡, 취미관 70평 · 입시관 130평, 1:1 레슨과 단체 수업, 연습실 25개 무료. 나만의 진짜 소리를 찾는 곳.'
 
 CSS = '''
 @font-face{font-family:P;src:url(fonts/Pretendard-Light.woff2) format("woff2");font-weight:300;font-display:swap}
@@ -259,6 +266,7 @@ h2{font-size:30px;line-height:1.3;font-weight:700;letter-spacing:-.02em;margin-b
 .courses div{background:var(--sage);padding:18px}
 .courses h3{font-size:17px;margin-bottom:4px}
 .courses p{font-size:14px;color:#3d4238;font-weight:400}
+.campus{margin:18px 0 24px}.campus div{background:var(--iv2,#E9E4D9)}.campus .ptag{margin:0 0 8px;font-size:11px}
 .rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
 .teacher{flex:0 0 82%;scroll-snap-align:start;border-top:1px solid var(--bk);padding-top:14px}
@@ -394,7 +402,7 @@ page = f'''<!doctype html>
 <p class="sig-en">{e(B['signatureEn'])}</p>
 <p class="name"><span>{e(B['name'])}</span><span>시흥 · 대야역</span></p>
 <div class="hcta"><a class="pri" href="{e(C.get('naverPlace') or C['naverMap'])}" target="_blank" rel="noopener">체험수업 예약</a><a class="sec2" href="#price">레슨비 보기</a></div>
-<ul class="facts"><li><b>1:1</b><span>모든 과정</span></li><li><b>20+</b><span>파트별 강사</span></li><li><b>자유</b><span>운영시간 내 연습실</span></li><li><b>10분</b><span>대야역 도보 10–15분</span></li></ul>
+<ul class="facts"><li><b>200평</b><span>취미관 · 입시관</span></li><li><b>20+</b><span>파트별 강사</span></li><li><b>25</b><span>무료 연습실</span></li><li><b>10분</b><span>대야역 도보 10–15분</span></li></ul>
 </section>
 <div class="ticker"><span>{TICK} — {TICK} — </span></div>
 {sec_principle}
