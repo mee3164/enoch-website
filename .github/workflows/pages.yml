@@ -1,4 +1,4 @@
-# site/dist/ 를 GitHub Pages로 공개 → https://mee3164.github.io/enoch-website/
+# site/dist/ 를 GitHub Pages로 공개 → https://enoch-music.com/ (GitHub Pages 사용자 도메인, 가비아 DNS)
 # 처음 한 번: 저장소 Settings → Pages → Source를 "GitHub Actions"로 바꾼다.
 name: Deploy site
 on:
