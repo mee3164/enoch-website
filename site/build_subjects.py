@@ -42,7 +42,7 @@ COURSES = ('<div class="courses">'
            '<div><h3>전문</h3><p>무대와 작업을 준비하는 사람을 위한 과정입니다.</p></div></div>')
 TRIAL_URL = e(C.get('naverPlace') or C['naverMap'])
 FACTS = ('<ul class="facts"><li><b>200평</b><span>취미관 · 입시관</span></li><li><b>20+</b><span>파트별 강사</span></li>'
-         '<li><b>25</b><span>무료 연습실</span></li><li><b>10분</b><span>대야역 도보 10–15분</span></li></ul>')
+         '<li><b>25</b><span>연습실 (40분↑ 무료)</span></li><li><b>10분</b><span>대야역 도보 10–15분</span></li></ul>')
 PRINC = ''.join(f'<li><span class="no">0{i+1}</span><p class="ko">{k}</p><p class="en">{en}</p></li>' for i, (k, en) in enumerate(principles))
 
 for subj in subjects:
@@ -53,7 +53,7 @@ for subj in subjects:
     ts = [t for t in T if any(k in t['subject'] for k in keys)]
     switch = ''.join(f'<a href="../{SLUG[x]}/"' + (' class="on"' if x == subj else '') + f'>{SUBJ_KO[x]}</a>' for x in subjects)
     title = f'시흥 {ko}학원 · 대야역 {ko} 레슨 | 에녹실용음악학원 시흥점 1:1'
-    desc = f'경기도 시흥시 은행로 157 2층, 대야역 인근 에녹실용음악학원 {ko} 1:1 레슨. 취미관 · 입시관 분리 운영, 연습실 25개 무료, 레슨비 공개.'
+    desc = f'경기도 시흥시 은행로 157 2층, 대야역 인근 에녹실용음악학원 {ko} 1:1 레슨. 취미관 · 입시관 분리 운영, 40분 수업부터 연습실 무료, 레슨비 공개.'
     url = f'{SITE_URL}{slug}/' if SITE_URL else ''
     ld_s = {"@context": "https://schema.org", "@type": "Service", "name": f"{ko} 1:1 레슨", "serviceType": f"{ko} 레슨",
             "provider": {"@type": "MusicSchool", "name": B['name'], "telephone": "+82-31-315-3666",
