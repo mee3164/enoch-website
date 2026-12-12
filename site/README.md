@@ -26,4 +26,4 @@ python3 site/build.py      # → site/dist/ (index.html · img/ · fonts/) — P
 ## 검색·AI용
 - `<title>`·description에 지역(시흥·대야역)·과목·1:1을 넣었다.
 - schema.org `MusicSchool` 구조화 데이터: 주소·전화·운영시간·과목·강사.
-- 공개 후: Google Search Console · 네이버 서치어드바이저에 등록, 구글 비즈니스 프로필 웹사이트 칸에 주소 입력.
+- 공개 후: Google Search Console · 네이버 서치어드바이저에 등록 — 소유 확인 코드(HTML 태그의 content 값)를 `site/data/contact.json`의 `googleVerify` · `naverVerify`에 넣고 다시 빌드, 구글 비즈니스 프로필 웹사이트 칸에 주소 입력.
