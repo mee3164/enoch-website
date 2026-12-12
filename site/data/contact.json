@@ -1,6 +1,8 @@
 {
   "_note": "상담 버튼 링크. 비어 있으면 버튼은 보이되 '준비 중'으로 표시된다.",
   "siteUrl": "https://enoch-music.com/",
+  "googleVerify": "",
+  "naverVerify": "",
   "kakao": "https://pf.kakao.com/_wpDYj/chat",
   "naverTalk": "https://talk.naver.com/ct/w4v8p7",
   "naverMap": "https://map.naver.com/p/search/에녹실용음악학원",

@@ -363,6 +363,7 @@ footer .small{font-size:12px;color:#999;line-height:1.8;border-top:1px solid #33
 '''
 
 TICK = ' — '.join(['ENOCH MUSIC ACADEMY', 'FIND YOUR OWN TRUE SOUND', '나만의 진짜 소리를 찾는 곳'] * 4)
+VERIFY = ''.join(f'<meta name="{n}" content="{e(C[k])}">\n' for k, n in (('googleVerify', 'google-site-verification'), ('naverVerify', 'naver-site-verification')) if C.get(k))
 page = f'''<!doctype html>
 <html lang="ko">
 <head>
@@ -370,7 +371,7 @@ page = f'''<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(TITLE)}</title>
 <meta name="description" content="{e(DESC)}">
-<meta name="theme-color" content="#111111">
+{VERIFY}<meta name="theme-color" content="#111111">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(B['name'])}">
 <meta property="og:description" content="{e(DESC)}">
