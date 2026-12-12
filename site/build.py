@@ -418,6 +418,9 @@ SUBURLS = ''.join('<url><loc>' + SITE_URL + SLUG[x] + '/</loc></url>' for x in s
 if SITE_URL:
     open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n')
     open(os.path.join(DIST, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE_URL}</loc></url>{SUBURLS}</urlset>\n')
+if C.get('naverVerify'):  # 네이버 서치어드바이저 'HTML 파일' 확인 방식용 파일
+    fn = f"naver{C['naverVerify']}.html"
+    open(os.path.join(DIST, fn), 'w').write(f'naver-site-verification: {fn}')
 print('site/dist/index.html', f'teachers {len(T)}')
 
 # ── 미리보기용 (claude.ai 링크): 문서 껍데기를 뺀 같은 페이지 → dist/artifact.html ──
