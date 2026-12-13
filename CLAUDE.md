@@ -162,7 +162,7 @@
 - 레이아웃 종류와 문구 필드: `templates/SLIDES_SCHEMA.md`
 - 확정본과 나란히 비교: `node scripts/compare.mjs output/<주제 폴더>` → `output/<주제 폴더>/compare/`
 - 피드 미리보기: `node scripts/grid_preview.mjs <출력.png> <올릴 폴더> ... <이미 올린 폴더>` — 인스타 프로필처럼 3칸(3:4로 잘린 모양)으로 붙여 결을 확인한다. 왼쪽 위가 최신. 수강생 사진이 든 미리보기는 저장소에 올리지 않는다.
-- 모바일 홈페이지: `site/` (`python3 site/build.py` → `site/dist/`, 주소 https://enoch-music.com). 강사 추가·상담 링크는 `site/README.md`. 합격자 페이지 `results/`는 `site/data/results.json`(최근) + `results_archive.json`(연도별 명단, 이름 가운데 ○)에서 만든다. 합격 통지서 캡처는 홈페이지에 넣지 않는다. 입시 페이지 `admission/`(`site/build_admission.py`)은 같은 명단에서 전공별 합격 학교를 자동으로 뽑는다. AI 안내 파일 `llms.txt`(`site/build_llms.py`)도 빌드 때 자동으로 만든다 (2026-12-13)
+- 모바일 홈페이지: `site/` (`python3 site/build.py` → `site/dist/`, 주소 https://enoch-music.com). 강사 추가·상담 링크는 `site/README.md`. 합격자 페이지 `results/`는 `site/data/results.json`(최근) + `results_archive.json`(연도별 명단, 이름 가운데 ○)에서 만든다. 합격 통지서 캡처는 홈페이지에 넣지 않는다. 입시 페이지 `admission/`(`site/build_admission.py`)은 같은 명단에서 전공별 합격 학교를 자동으로 뽑는다. AI 안내 파일 `llms.txt`(`site/build_llms.py`)도 빌드 때 자동으로 만든다. 수강생 후기 `reviews/`는 `site/data/reviews.json`(네이버 플레이스 리뷰, 작성자 아이디 없이 · 원장님 언급 · 최상급 · 타 학원 비교 문장은 …로 줄임)에서 만든다 (2026-12-13)
 
 ## 10. 기준 디자인 (확정본)
 

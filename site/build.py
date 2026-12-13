@@ -420,7 +420,7 @@ page = f'''<!doctype html>
 </body>
 </html>'''
 open(os.path.join(DIST, 'index.html'), 'w').write(page)
-SUBURLS = ''.join('<url><loc>' + SITE_URL + SLUG[x] + '/</loc></url>' for x in subjects) + '<url><loc>' + SITE_URL + 'results/</loc></url>' + '<url><loc>' + SITE_URL + 'admission/</loc></url>'
+SUBURLS = ''.join('<url><loc>' + SITE_URL + SLUG[x] + '/</loc></url>' for x in subjects) + '<url><loc>' + SITE_URL + 'results/</loc></url>' + '<url><loc>' + SITE_URL + 'admission/</loc></url>' + '<url><loc>' + SITE_URL + 'reviews/</loc></url>'
 if SITE_URL:
     open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n\n# AI 안내: {SITE_URL}llms.txt\n')
     open(os.path.join(DIST, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE_URL}</loc></url>{SUBURLS}</urlset>\n')
@@ -447,6 +447,9 @@ exec(open(os.path.join(HERE, 'build_results.py'), encoding='utf-8').read())
 
 # 입시 페이지
 exec(open(os.path.join(HERE, 'build_admission.py'), encoding='utf-8').read())
+
+# 수강생 후기 페이지
+exec(open(os.path.join(HERE, 'build_reviews.py'), encoding='utf-8').read())
 
 # AI 안내 파일 (llms.txt)
 exec(open(os.path.join(HERE, 'build_llms.py'), encoding='utf-8').read())
