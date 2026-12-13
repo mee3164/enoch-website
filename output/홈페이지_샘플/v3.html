@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>에녹실용음악학원 시흥점 — 클릭형 샘플</title>
+<style>
+@font-face{font-family:P;src:url(../../templates/fonts/Pretendard-Light.woff2);font-weight:300}
+@font-face{font-family:P;src:url(../../templates/fonts/Pretendard-Regular.woff2);font-weight:400}
+@font-face{font-family:P;src:url(../../templates/fonts/Pretendard-SemiBold.woff2);font-weight:600}
+@font-face{font-family:P;src:url(../../templates/fonts/Pretendard-Bold.woff2);font-weight:700}
+:root{--iv:#F1EDE4;--bk:#0E0E0E;--gy:#8A8A8A;--ln:#cfc8bb;--sage:#DCE2D3;--lime:#DDE37C;--mono:"IBM Plex Mono","DejaVu Sans Mono",monospace;--en:"Helvetica Neue",Helvetica,Arial,P,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:var(--bk)}
+body{color:var(--iv);font-family:P,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+/* ── 첫 화면 (스크롤 없음, 한 화면) ── */
+.home{position:fixed;inset:0;overflow:hidden}
+.home .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 32%;opacity:0;transform:scale(1.12);filter:brightness(.6) contrast(1.05);animation:light 2.4s .6s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes light{to{opacity:1;transform:scale(1)}}
+.home:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 26%,rgba(0,0,0,.1) 46%,rgba(0,0,0,.9) 82%)}
+.top{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:20px;font-family:var(--mono);font-size:11px;letter-spacing:.2em}
+.mb{font-family:var(--mono);font-size:11px;letter-spacing:.2em;padding:9px 14px;border:1px solid rgba(241,237,228,.6);background:none;color:var(--iv);cursor:pointer}
+.mid{position:absolute;left:20px;right:20px;bottom:calc(58px + 172px);z-index:3}
+.now{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;border:1px solid rgba(241,237,228,.35);padding:6px 11px;background:rgba(0,0,0,.35)}
+.now:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime);animation:bl 1.4s infinite}@keyframes bl{50%{opacity:.2}}
+.mid h1{font-family:var(--en);font-weight:700;font-size:min(25vw,200px);letter-spacing:-.05em;line-height:.84;margin:14px 0 10px}
+.mid .s{font-size:19px;font-weight:600;letter-spacing:-.02em}
+.mid .proof{margin-top:8px;font-size:12px;line-height:1.6;color:#d8d2c7}
+.mid .proof b{color:var(--lime);font-weight:600}
+.fade{opacity:0;transform:translateY(18px);animation:up 1s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.f1{animation-delay:1.6s}.f2{animation-delay:1.9s}.f3{animation-delay:2.2s}.f4{animation-delay:2.5s}.f5{animation-delay:2.8s}
+/* 학교 이름 띠 */
+.tick{position:absolute;left:0;right:0;bottom:172px;z-index:3;border-top:1px solid rgba(241,237,228,.25);border-bottom:1px solid rgba(241,237,228,.25);padding:10px 0;white-space:nowrap;overflow:hidden;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#cfc9be}
+.tick span{display:inline-block;padding-left:100%;animation:flow 38s linear infinite}
+@keyframes flow{to{transform:translateX(-100%)}}
+/* 첫 화면 하단: 에녹 새 소식 */
+.news{position:absolute;left:0;right:0;bottom:0;height:172px;z-index:3;padding:14px 0 0}
+.news .h{display:flex;justify-content:space-between;padding:0 20px 10px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:#a9a397}
+.news .h b{color:var(--iv);font-family:P;font-size:13px;letter-spacing:0}
+.nr{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 14px;scrollbar-width:none}
+.nc{flex:0 0 72%;scroll-snap-align:start;background:rgba(241,237,228,.08);border:1px solid rgba(241,237,228,.22);backdrop-filter:blur(10px);padding:13px 14px;cursor:pointer}
+.nc i{font-style:normal;font-size:10px;font-weight:700;padding:2px 7px;background:var(--lime);color:#111}
+.nc i.s{background:var(--sage)}
+.nc b{display:block;margin-top:9px;font-size:15px;line-height:1.35;letter-spacing:-.02em}
+.nc small{display:block;margin-top:6px;font-family:var(--mono);font-size:10px;color:#a9a397;letter-spacing:.1em}
+/* ── 전체 메뉴 (누르면 열림) ── */
+.menu{position:fixed;inset:0;z-index:20;background:var(--bk);padding:20px;display:flex;flex-direction:column;clip-path:circle(0 at calc(100% - 44px) 32px);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+.menu.on{clip-path:circle(150% at calc(100% - 44px) 32px)}
+.menu .top{position:static;padding:0 0 18px;border-bottom:1px solid #2a2a2a}
+.ml{flex:1;display:flex;flex-direction:column;justify-content:center}
+.mt{display:grid;grid-template-columns:36px 1fr auto;align-items:baseline;padding:12px 0;border-bottom:1px solid #222;opacity:0;transform:translateX(-14px);transition:.5s}
+.menu.on .mt{opacity:1;transform:none}
+.menu.on .mt:nth-child(2){transition-delay:.05s}.menu.on .mt:nth-child(3){transition-delay:.1s}.menu.on .mt:nth-child(4){transition-delay:.15s}.menu.on .mt:nth-child(5){transition-delay:.2s}.menu.on .mt:nth-child(6){transition-delay:.25s}.menu.on .mt:nth-child(7){transition-delay:.3s}
+.mt span{font-family:var(--mono);font-size:11px;color:#777}
+.mt b{font-size:32px;letter-spacing:-.03em;font-weight:700}
+.mt i{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:#777}
+.mt:hover b{color:var(--lime)}
+.menu .foot{font-size:12px;color:#888;line-height:1.7;padding-top:14px;border-top:1px solid #2a2a2a}
+/* ── 각 화면 (누르면 아래에서 올라옴) ── */
+.panel{position:fixed;inset:0;z-index:30;background:var(--iv);color:#111;overflow-y:auto;transform:translateY(100%);transition:transform .7s cubic-bezier(.7,0,.2,1)}
+.panel.on{transform:none}
+.ph{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;padding:18px 20px;background:rgba(241,237,228,.94);backdrop-filter:blur(8px);border-bottom:1px solid #111;font-family:var(--mono);font-size:11px;letter-spacing:.18em}
+.pimg{height:46vh;overflow:hidden}.pimg img{width:100%;height:100%;object-fit:cover}
+.pin{padding:34px 20px 80px;max-width:1100px;margin:0 auto}
+.pin h2{font-size:32px;line-height:1.25;letter-spacing:-.03em;margin-bottom:22px}
+.lead{font-size:15px;line-height:1.75;color:#3d3a35;margin:18px 0}
+.facts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #111}
+.facts div{padding:16px 0;border-bottom:1px solid var(--ln)}.facts div:nth-child(even){border-left:1px solid var(--ln);padding-left:14px}
+.facts b{display:block;font-family:var(--en);font-size:30px;letter-spacing:-.03em}.facts span{font-size:12px;color:#55524D}
+.go{display:inline-block;margin-top:14px;font-weight:700;border-bottom:2px solid #111;padding-bottom:3px}
+.ks{list-style:none;border-top:1px solid #111}.ks li{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--ln);font-size:17px;font-weight:600}.ks i{font-style:normal;font-size:12px;background:#111;color:var(--iv);padding:3px 8px}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
+.tc img{aspect-ratio:4/5;object-fit:cover;width:100%;filter:grayscale(1) contrast(1.05);transition:filter .4s}.tc:hover img{filter:none}
+.tc figcaption{margin-top:8px}.tc b{font-size:16px}.tc span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--gy);margin-top:2px}.tc i{display:block;font-style:normal;font-size:12px;color:#55524D;margin-top:4px;line-height:1.45}
+.pg{margin-top:20px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--gy);padding-bottom:8px;border-bottom:1px solid #111}
+.pr{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln);font-size:15px}.pr small{display:block;font-size:12px;color:var(--gy)}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sg img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.rq{padding:18px 0;border-bottom:1px solid var(--ln);font-size:16px;line-height:1.7}.rq cite{display:block;margin-top:8px;font-style:normal;font-family:var(--mono);font-size:11px;color:var(--gy)}
+@media (min-width:900px){
+ .top{padding:26px 48px}.mid{left:48px;right:48px;max-width:960px}.news .h{padding:0 48px 10px}.nr{padding:0 48px 14px}.nc{flex-basis:28%}
+ .menu{padding:26px 48px}.ml{max-width:900px}.mt b{font-size:56px}
+ .ph{padding:22px 48px}.pimg{height:56vh}.pin{padding:64px 48px 100px}.pin h2{font-size:52px}
+ .tg{grid-template-columns:repeat(5,1fr)}.sg{grid-template-columns:repeat(4,1fr)}.facts{grid-template-columns:repeat(4,1fr)}.facts div:nth-child(n){border-left:1px solid var(--ln);padding-left:14px}.facts div:first-child{border-left:0;padding-left:0}
+}
+</style></head>
+<body>
+<main class="home">
+ <img class="bg" src="../../images/공간/메인_기타보컬_02.jpg" alt="에녹실용음악학원 시흥점">
+ <div class="top"><span>ENOCH MUSIC ACADEMY</span><button class="mb" id="mo">MENU ＋</button></div>
+ <div class="mid">
+  <span class="now fade f1">NOW · 2027 입시반 · 겨울 신규 상담 진행 중</span>
+  <h1 class="fade f2">ENOCH</h1>
+  <p class="s fade f3">나만의 진짜 소리를 찾는 곳.</p>
+  <p class="proof fade f4"><b>서울예대 · 동아방송예대 최종 합격</b> · 호원대 5년 연속 합격 · 입시관 130평</p>
+ </div>
+ <div class="tick fade f5"><span>서울예술대학교 · 동아방송예술대학교 · 호원대학교 · 경희대학교 · 한양대학교 · 홍익대학교 · 서경대학교 · 백석예술대학교 · 여주대학교 · 서울실용음악고 · 서울공연예술고 · 한림연예예술고 · 서울예술대학교 · 동아방송예술대학교 · 호원대학교 · 경희대학교 · 한양대학교 · 홍익대학교 · 서경대학교 · 백석예술대학교 · 여주대학교 · 서울실용음악고 · 서울공연예술고 · 한림연예예술고</span></div>
+ <div class="news fade f5">
+  <div class="h"><b>에녹 새 소식</b><span>← 넘겨 보기</span></div>
+  <div class="nr">
+   <a class="nc" href="#results"><i>합격</i><b>2027 국제예술대 수시 1차 최종 합격</b><small>2026.11</small></a>
+   <a class="nc" href="#results"><i>합격</i><b>2027 서울실용음악고 베이스 합격</b><small>2026.11</small></a>
+   <a class="nc" href="#teachers"><i class="s">강사</i><b>안채민 선생님 · 보컬 · 싱어송라이터</b><small>NEW TEACHER</small></a>
+   <a class="nc" href="#reviews"><i class="s">후기</i><b>수강생 후기 22개를 모았습니다</b><small>REVIEWS</small></a>
+  </div>
+ </div>
+</main>
+
+<nav class="menu" id="menu">
+ <div class="top"><span>ENOCH MUSIC ACADEMY</span><button class="mb" id="mc">CLOSE ×</button></div>
+ <div class="ml"><a class="mt" href="#admission"><span>01</span><b>입시</b><i>ADMISSION</i></a><a class="mt" href="#results"><span>02</span><b>합격 실적</b><i>RESULTS</i></a><a class="mt" href="#teachers"><span>03</span><b>강사진</b><i>TEACHERS</i></a><a class="mt" href="#price"><span>04</span><b>레슨비</b><i>TUITION</i></a><a class="mt" href="#space"><span>05</span><b>공간</b><i>SPACE</i></a><a class="mt" href="#reviews"><span>06</span><b>후기</b><i>REVIEWS</i></a><a class="mt" href="#visit"><span>07</span><b>오시는 길</b><i>VISIT</i></a></div>
+ <p class="foot">경기도 시흥시 은행로 157 2층 · 031 315 3666<br>평일 13:00–22:00 · 토 10:00–18:00</p>
+</nav>
+
+<section class="panel" id="p-admission" data-k="admission"><header class="ph"><a href="#" class="back">← HOME</a><b>ADMISSION</b></header><div class="pimg"><img src="../../images/공간/드럼스튜디오_01.jpg" alt=""></div><div class="pin"><h2>입시를 위한 공간을,<br>따로 둡니다.</h2><div class="facts"><div><b>130평</b><span>입시관 · 취미관과 분리</span></div><div><b>4곳</b><span>전공 · 성별 전용 스튜디오</span></div><div><b>1:1</b><span>전공 레슨 + 합주 · 화성학 · 미디</span></div><div><b>모의고사</b><span>주기적으로 진행</span></div></div>
+<p class="lead">실용음악 예술고등학교와 예술대학 진학을 준비하는 공간입니다. 시험장에서도 연습한 만큼 연주할 수 있도록, 주기적으로 모의고사를 진행합니다.</p><a class="go" href="#results">합격 실적 보기 →</a></div></section><section class="panel" id="p-results" data-k="results"><header class="ph"><a href="#" class="back">← HOME</a><b>RESULTS 2022–2027</b></header><div class="pin"><h2>많이 찾는 학교에서,<br>해마다 이름이 나옵니다.</h2><ul class="ks"><li>서울예술대학교<i>최종 합격</i></li><li>동아방송예술대학교<i>최종 합격</i></li><li>호원대학교<i>5년 연속 합격</i></li><li>경희대학교<i>최종 합격</i></li><li>한양대학교<i>1단계 4년 연속</i></li><li>홍익대학교<i>1단계 4년 연속</i></li><li>서경대학교<i>1단계 4년 연속</i></li><li>백석예술대학교<i>4년 연속 합격</i></li><li>여주대학교<i>4년 연속 합격</i></li></ul><a class="go" href="#">연도별 명단 전체 →</a></div></section><section class="panel" id="p-teachers" data-k="teachers"><header class="ph"><a href="#" class="back">← HOME</a><b>TEACHERS</b></header><div class="pin"><h2>20명이 넘는<br>파트별 강사진.</h2><div class="tg"><figure class="tc"><img src="../../site/dist/img/t-kimilhyo.jpg" alt="김일효"><figcaption><b>김일효</b><span>Vocal</span><i>불후의 명곡 · 유희열의 스케치북 코러스 세션 참여 다수</i></figcaption></figure><figure class="tc"><img src="../../site/dist/img/t-leesooin.jpg" alt="이수인"><figcaption><b>이수인</b><span>Vocal</span><i>호원대 실용음악과 보컬 전공</i></figcaption></figure><figure class="tc"><img src="../../site/dist/img/t-sonjuhui.jpg" alt="손주희"><figcaption><b>손주희</b><span>Vocal</span><i>호원대학교 실용음악학과 졸업</i></figcaption></figure><figure class="tc"><img src="../../site/dist/img/t-leejieun.jpg" alt="이지은"><figcaption><b>이지은</b><span>Vocal</span><i>한양여자대학교 실용음악과 보컬 전공</i></figcaption></figure><figure class="tc"><img src="../../site/dist/img/t-anchaemin.jpg" alt="안채민"><figcaption><b>안채민</b><span>Vocal · Singer-Songwriter · MIDI</span><i>호원대학교 실용음악학부 싱어송라이터 전공</i></figcaption></figure><figure class="tc"><img src="../../site/dist/img/t-kimgunyu.jpg" alt="김건유"><figcaption><b>김건유</b><span>Guitar</span><i>한양대학교 실용음악과</i></figcaption></figure><figure class="tc"><img src="../../site/dist/img/t-moonyulim.jpg" alt="문유림"><figcaption><b>문유림</b><span>Guitar</span><i>팀 으마카세 편곡 · 기타 세션</i></figcaption></figure><figure class="tc"><img src="../../site/dist/img/t-leeseungjin.jpg" alt="이승진"><figcaption><b>이승진</b><span>Guitar · 화성학</span><i>한양대학교 일반대학원 실용음악학과 예술석사</i></figcaption></figure><figure class="tc"><img src="../../site/dist/img/t-hansanghee.jpg" alt="한상희"><figcaption><b>한상희</b><span>Drum</span><i>경희대 대학원 실용음악과 출강 (전)</i></figcaption></figure><figure class="tc"><img src="../../site/dist/img/t-kimjinkyung.jpg" alt="김진경"><figcaption><b>김진경</b><span>Bass</span><i>옥상달빛 정규 3집 「40」 6트랙 · 「찾아주세요」 녹음</i></figcaption></figure><figure class="tc"><img src="../../site/dist/img/t-kimhyeokjae.jpg" alt="김혁재"><figcaption><b>김혁재</b><span>Bass</span><i>명지전문대 실용음악과 졸업</i></figcaption></figure><figure class="tc"><img src="../../site/dist/img/t-songeunha.jpg" alt="송은하"><figcaption><b>송은하</b><span>Piano · 작곡 · 화성학</span><i>서울예술대학교 실용음악과 작곡 전공 졸업</i></figcaption></figure><figure class="tc"><img src="../../site/dist/img/t-kimminjeong.jpg" alt="김민정"><figcaption><b>김민정</b><span>Jazz Piano</span><i>단국대학교 뉴뮤직 재즈피아노 학사</i></figcaption></figure><figure class="tc"><img src="../../site/dist/img/t-kimgunwoo.jpg" alt="김건우"><figcaption><b>김건우</b><span>MIDI</span><i>네이버 웹툰 〈이츠마인〉 삽입곡</i></figcaption></figure><figure class="tc"><img src="../../site/dist/img/t-kimminju.jpg" alt="김민주"><figcaption><b>김민주</b><span>작곡 · Singer-Songwriter</span><i>서울예술대학교 실용음악과 졸업</i></figcaption></figure></div></div></section><section class="panel" id="p-price" data-k="price"><header class="ph"><a href="#" class="back">← HOME</a><b>TUITION</b></header><div class="pin"><h2>레슨비를<br>숨기지 않습니다.</h2><p class="lead">월 4회 기준.</p><div class="pt"><p class="pg">연습실</p><div class="pr"><span>전공별 전용(입시) 개인 연습실 상담<small></small></span><b>무료</b></div><div class="pr"><span>연습실 25개 이용<small>매일 1시간</small></span><b>무료</b></div><p class="pg">취미 · 성인</p><div class="pr"><span>기초 입문<small>30분 레슨</small></span><b>90,000원</b></div><div class="pr"><span>취미 50분<small>주니어반</small></span><b>140,000원</b></div><div class="pr"><span>취미 50분<small>학생반</small></span><b>150,000원</b></div><div class="pr"><span>취미 50분<small>성인반</small></span><b>160,000원</b></div><div class="pr"><span>성인반 LV2<small></small></span><b>180,000원</b></div><p class="pg">전문 · 미디작곡</p><div class="pr"><span>전문반 · 오디션 50분<small></small></span><b>200,000원</b></div><div class="pr"><span>미디작곡<small>비트메이킹 · 탑라인</small></span><b>200,000원</b></div><p class="pg">입시</p><div class="pr"><span>입시반 LV1<small>예고</small></span><b>220,000원</b></div><div class="pr"><span>입시반 LV2<small></small></span><b>250,000원</b></div><div class="pr"><span>입시반 LV3<small>파이널</small></span><b>280,000원</b></div><div class="pr"><span>입시반 LV4<small></small></span><b>300,000원</b></div></div></div></section><section class="panel" id="p-space" data-k="space"><header class="ph"><a href="#" class="back">← HOME</a><b>SPACE</b></header><div class="pin"><h2>처음부터 전공까지,<br>한 곳에서.</h2><div class="sg"><img src="../../images/공간/녹음부스_01.jpg" alt=""><img src="../../images/공간/메인_기타보컬_01.jpg" alt=""><img src="../../images/공간/기타피아노_01.jpg" alt=""><img src="../../images/공간/복도_02.jpg" alt=""></div><p class="lead">취미관 70평 · 입시관 130평. 연습실 25개는 수강생이면 매일 1시간 무료.</p></div></section><section class="panel" id="p-reviews" data-k="reviews"><header class="ph"><a href="#" class="back">← HOME</a><b>REVIEWS</b></header><div class="pin"><h2>수강생이 직접<br>남긴 말.</h2><div class="rvs"><blockquote class="rq">보컬입시반 수강하고 있는 학생입니다. 연습실 이용부터 다양한 수업들을 계속해서 체험하고 있는데 너무 유익한 것 같아 강추드립니다!!<cite>황○재08 · 입시반</cite></blockquote><blockquote class="rq">드럼을 취미로 하다가 입시를 하기 위해 시흥에서 학원을 찾다가 에녹실용음악학원을 선배님께 듣고 왔는데 상담도 자세히 해주시고 학원 시설도 좋아서 학원을 바로 옮겨서 입시하는 중입니다. 드럼 선생님이 저의 입시에 관하여 굉장히 진심이셔서 선생님과 함께 드럼을 치며 성장할…<cite>wjd**** · 입시반</cite></blockquote><blockquote class="rq">학원이 예쁘고 카페같아요. … 이야기도 잘 들어주시고 제게 필요한 수업을 잘 추천해주셨어요. 상담을 자세하게 해주셔서 강사님도 맞춤으로 잘 매칭해주신 것 같아요!!! 1:1로 50분 정도? 조금 넘게 수업하는데 재밌고 좋았습니다!!!<cite>ddeundinee · 취미반</cite></blockquote><blockquote class="rq">드럼 학원 찾다가 … 여기로 왔는데 건물 겉 모습이랑 너무 달라서 놀랐습니다!? 일단 상담이 너무 친절하시고 시설 깨끗하고 분위기가 좋아요! 정해주신 드럼쌤도 너무 잘맞고 암튼 진짜 올해 가장 잘한 일인 거 같아요!!!<cite>스러플 · 취미반</cite></blockquote><blockquote class="rq">첫상담.. 너무 편안하고 쉽게 설명해주셔서 걱정과 설렘을 안고 방문했는데 감사했어요. 뭔가 무조건 오케이학원이 아니라 학생 한명한명 신경써주실것 같은 믿음? 그런맘이 생기는 상담이여서 … 믿고 맡겨보렵니다. 학원실내는 포근하고 깨끗했어요.<cite>현○나 · 수강생</cite></blockquote><blockquote class="rq">선생님이랑 음악 얘기 편하게 하고 모르는 것도 물어볼 수 있었고 악기나 이펙터의 사용 팁들을 배울 수 있어 좋았습니다. 학업 사정 때문에 길게 다니지 못해서 아쉽습니다<cite>kku**** · 수강생</cite></blockquote></div></div></section><section class="panel" id="p-visit" data-k="visit"><header class="ph"><a href="#" class="back">← HOME</a><b>VISIT</b></header><div class="pin"><h2>대야역 도보 10분.</h2><div class="pt"><div class="pr"><span>주소</span><b>경기도 시흥시 은행로 157 2층</b></div><div class="pr"><span>전화</span><b>031 315 3666</b></div><div class="pr"><span>운영</span><b>평일 13–22시 · 토 10–18시</b></div><div class="pr"><span>오시는 길</span><b>성원아파트 정류장 앞</b></div></div><a class="go" href="#">체험수업 예약 →</a></div></section>
+
+<script>
+const menu=document.getElementById('menu');
+document.getElementById('mo').onclick=()=>menu.classList.add('on');
+document.getElementById('mc').onclick=()=>menu.classList.remove('on');
+function route(){const k=location.hash.slice(1);document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.dataset.k===k));if(k)setTimeout(()=>menu.classList.remove('on'),150)}
+addEventListener('hashchange',route);route();
+</script>
+</body></html>
