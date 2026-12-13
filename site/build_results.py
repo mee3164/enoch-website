@@ -1,6 +1,6 @@
 # 합격자 페이지 → dist/results/index.html
 # build.py 마지막에서 exec로 실행된다 (build.py · build_subjects.py의 변수 · 함수를 그대로 씀).
-# 데이터: data/results.json(최근 학년도, 학교·전공만) + data/results_archive.json(연도별 명단, 이름 가운데 글자 ○)
+# 데이터: data/results_archive.json(연도별 명단, 이름 가운데 글자 ○). 첫 페이지 요약은 data/results.json
 ARC = json.load(open(os.path.join(HERE, 'data/results_archive.json'), encoding='utf-8'))
 
 
@@ -14,14 +14,7 @@ def stage_tag(st):
     return ''
 
 
-# 연도 묶음: 최근(results.json)은 학교·전공 단위, 명단(archive)은 학교 → 전공 → 이름
-YEARS = []
-for y in RES['years']:
-    YEARS.append({'year': y['year'], 'rows': [{'school': i['school'], 'major': i['dept'], 'names': [], 'stage': i['stage'],
-                                                'note': i['note']} for i in y['items']]})
-for y in ARC['years']:
-    YEARS.append({'year': y['year'], 'rows': y['items']})
-YEARS.sort(key=lambda y: y['year'], reverse=True)
+YEARS = sorted(({'year': y['year'], 'rows': y['items']} for y in ARC['years']), key=lambda y: y['year'], reverse=True)
 
 
 def count(rows):
