@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>에녹실용음악학원 시흥점 — 사이트형 샘플</title>
+<style>
+@font-face{font-family:P;src:url(../../templates/fonts/Pretendard-Light.woff2);font-weight:300}
+@font-face{font-family:P;src:url(../../templates/fonts/Pretendard-Regular.woff2);font-weight:400}
+@font-face{font-family:P;src:url(../../templates/fonts/Pretendard-SemiBold.woff2);font-weight:600}
+@font-face{font-family:P;src:url(../../templates/fonts/Pretendard-Bold.woff2);font-weight:700}
+:root{--iv:#F1EDE4;--bk:#111;--gy:#8A8A8A;--ln:#cfc8bb;--sage:#DCE2D3;--lime:#DDE37C;--mono:"IBM Plex Mono","DejaVu Sans Mono",monospace;--en:"Helvetica Neue",Helvetica,Arial,P,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{overflow-x:hidden;background:var(--iv);color:var(--bk);font-family:P,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+/* 상단 바: 첫 화면 위에서는 투명, 내려가면 아이보리 */
+.nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;color:var(--iv);transition:background .3s,color .3s}
+.nav.solid{background:rgba(241,237,228,.94);color:var(--bk);backdrop-filter:blur(8px);border-bottom:1px solid var(--bk)}
+.nav b{font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.2em}
+.nav a.c{font-size:13px;font-weight:600;padding:8px 14px;border:1px solid currentColor}
+/* 1. 꽉 찬 첫 화면 */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;color:var(--iv)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 40%;transform:scale(1.06);animation:zoom 9s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.15) 55%,rgba(0,0,0,.78) 100%)}
+.hero .in{position:absolute;left:20px;right:20px;bottom:44px;z-index:2}
+.now{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;background:rgba(17,17,17,.55);padding:7px 12px;border:1px solid rgba(241,237,228,.35)}
+.now:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.2}}
+.hero h1{font-family:var(--en);font-weight:700;font-size:min(24vw,190px);letter-spacing:-.05em;line-height:.85;margin:18px 0 12px}
+.hero p.s{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.hero p.e{font-size:14px;font-weight:300;opacity:.8;margin-top:4px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
+.btns a{text-align:center;padding:15px 8px;font-size:15px;font-weight:700}
+.btns .p{background:var(--lime);color:var(--bk)}.btns .o{border:1px solid var(--iv)}
+.cue{position:absolute;right:20px;bottom:16px;z-index:2;font-family:var(--mono);font-size:10px;letter-spacing:.2em;opacity:.7;writing-mode:vertical-rl}
+/* 2. 숫자 띠 */
+.nums{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--bk)}
+.nums div{padding:26px 20px;border-top:1px solid var(--bk)}
+.nums div:nth-child(odd){border-right:1px solid var(--bk)}
+.nums b{display:block;font-family:var(--en);font-size:44px;letter-spacing:-.04em;line-height:1}
+.nums span{display:block;margin-top:8px;font-size:13px;color:#55524D}
+/* 3·5. 좌우로 엇갈리는 배치 */
+.split{display:grid}
+.split .ph{position:relative;aspect-ratio:4/5;overflow:hidden}
+.split .ph img{width:100%;height:100%;object-fit:cover}
+.split .tx{padding:40px 20px 48px}
+.k{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--gy)}
+.split h2{font-size:30px;line-height:1.28;letter-spacing:-.03em;margin:12px 0 14px}
+.split p.l{font-size:15px;line-height:1.75;color:#3d3a35}
+.schools{list-style:none;margin-top:22px;border-top:1px solid var(--bk)}
+.schools li{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--ln);font-size:16px;font-weight:600}
+.schools i{font-style:normal;font-size:12px;font-weight:600;background:var(--bk);color:var(--iv);padding:2px 8px}
+.more{display:inline-block;margin-top:22px;font-weight:700;border-bottom:2px solid var(--bk);padding-bottom:3px}
+.dark{background:var(--bk);color:var(--iv)}.dark .k{color:#9a948a}.dark p.l{color:#cfc9be}.dark .more{border-color:var(--iv)}
+/* 4. 꽉 찬 사진 + 후기 */
+.band{position:relative;height:78svh;min-height:480px;overflow:hidden;color:var(--iv)}
+.band img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover}
+.band:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.band q{position:absolute;left:20px;right:20px;bottom:56px;z-index:2;quotes:none;font-size:26px;font-weight:600;line-height:1.45;letter-spacing:-.02em}
+.band q:before{content:"“";display:block;font-family:var(--en);font-size:80px;line-height:.6;color:var(--lime)}
+.band small{display:block;margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;font-weight:400;opacity:.75}
+/* 6. 새 소식 */
+.news{padding:56px 0 48px}
+.news .hd{padding:0 20px;display:flex;justify-content:space-between;align-items:end}
+.news h2{font-size:30px;letter-spacing:-.03em;margin-top:10px}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 20px 8px;scrollbar-width:none}
+.card{flex:0 0 80%;scroll-snap-align:start;background:#fff;padding:22px 20px;min-height:200px;display:flex;flex-direction:column;border:1px solid var(--bk)}
+.card .t{align-self:flex-start;font-size:11px;font-weight:700;padding:3px 9px;background:var(--bk);color:var(--iv)}
+.card .t.s{background:var(--sage);color:var(--bk)}
+.card h3{font-size:19px;line-height:1.4;letter-spacing:-.02em;margin:16px 0 8px}
+.card p{font-size:13px;color:#55524D;line-height:1.6;flex:1}
+.card .m{margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.12em}
+/* 7. 마무리 */
+.end{padding:64px 20px 120px;text-align:center;overflow:hidden}
+.end .g{font-family:var(--en);font-weight:700;font-size:min(30vw,240px);letter-spacing:-.05em;line-height:.85;color:#222}
+.end h2{font-size:26px;margin:22px 0 8px}
+.end p{font-size:13px;color:#9a948a;line-height:1.8}
+.end .btns{max-width:520px;margin:26px auto 0}
+/* 스크롤하면 떠오르며 나타나기 */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.rv.on{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media (min-width:900px){
+ .nav{padding:22px 48px}
+ .hero .in{left:48px;right:48px;bottom:64px;max-width:900px}
+ .btns{max-width:520px}
+ .nums{grid-template-columns:repeat(4,1fr)}
+ .nums div{border-right:1px solid var(--bk);padding:40px 48px}.nums div:last-child{border-right:0}
+ .nums b{font-size:72px}
+ .split{grid-template-columns:1.15fr 1fr;align-items:stretch}
+ .split.rev .ph{order:2}
+ .split .ph{aspect-ratio:auto;min-height:720px}
+ .split .tx{padding:96px 72px;align-self:center}
+ .split h2{font-size:48px}
+ .band q{left:48px;right:auto;max-width:760px;bottom:80px;font-size:40px}
+ .news .hd{padding:0 48px}.rail{padding:28px 48px 8px}.card{flex-basis:31%}
+}
+</style></head>
+<body>
+<nav class="nav" id="nav"><b>ENOCH MUSIC ACADEMY</b><a class="c" href="#end">상담</a></nav>
+
+<section class="hero">
+ <img src="../../images/공간/메인_기타보컬_02.jpg" alt="에녹실용음악학원 시흥점 기타 · 보컬 레슨">
+ <div class="in">
+  <span class="now">NOW · 2027 입시반 · 겨울 신규 상담 진행 중</span>
+  <h1>ENOCH</h1>
+  <p class="s">나만의 진짜 소리를 찾는 곳.</p>
+  <p class="e">시흥 · 대야역 실용음악학원 — 취미관과 입시관을 나눠 운영합니다</p>
+  <div class="btns"><a class="p" href="#end">상담 신청</a><a class="o" href="#adm">입시 과정 보기</a></div>
+ </div>
+ <span class="cue">SCROLL ↓</span>
+</section>
+
+<section class="nums">
+ <div class="rv"><b data-n="200" data-u="평">0</b><span>취미관 70 · 입시관 130</span></div>
+ <div class="rv d1"><b data-n="5" data-u="년">0</b><span>호원대 연속 합격 (2022–2026)</span></div>
+ <div class="rv d2"><b data-n="25" data-u="">0</b><span>연습실 · 매일 1시간 무료</span></div>
+ <div class="rv d3"><b data-n="20" data-u="+">0</b><span>파트별 강사</span></div>
+</section>
+
+<section class="split dark" id="adm">
+ <div class="ph"><img src="../../images/공간/드럼스튜디오_01.jpg" alt="입시관 드럼 스튜디오"></div>
+ <div class="tx">
+  <p class="k rv">ACADEMY CAMPUS · 입시관</p>
+  <h2 class="rv d1">많이 찾는 학교에서,<br>해마다 이름이 나옵니다.</h2>
+  <p class="l rv d2">130평 입시관과 전공 · 성별로 나눈 전용 스튜디오 4곳. 시험장에서도 연습한 만큼 연주할 수 있도록, 주기적으로 모의고사를 진행합니다.</p>
+  <ul class="schools rv d3">
+   <li>서울예술대학교<i>최종 합격</i></li>
+   <li>동아방송예술대학교<i>최종 합격</i></li>
+   <li>호원대학교<i>5년 연속</i></li>
+   <li>경희대학교<i>최종 합격</i></li>
+   <li>한양대 · 홍익대 · 서경대<i>1단계 4년 연속</i></li>
+  </ul>
+  <a class="more" href="#">합격자 명단 전체 보기 →</a>
+ </div>
+</section>
+
+<section class="band">
+ <img id="px" src="../../images/공간/녹음부스_01.jpg" alt="녹음 부스">
+ <q class="rv">입시 관련해서 정보가 많고, 그 정보를 아낌없이 제공해 주셔서 입시 대비가 탄탄하게 됐습니다<small>WJD**** · 드럼 입시반 · 네이버 플레이스 후기</small></q>
+</section>
+
+<section class="split rev">
+ <div class="ph"><img src="../../images/공간/기타피아노_01.jpg" alt="취미관 레슨실"></div>
+ <div class="tx">
+  <p class="k rv">HOBBY CAMPUS · 취미관</p>
+  <h2 class="rv d1">처음이어도<br>괜찮습니다.</h2>
+  <p class="l rv d2">누구나 기초부터 시작하는 70평 취미관. 보컬 · 기타 · 드럼 · 베이스 · 피아노 · 미디 · 작곡, 모두 1:1로 한 사람의 속도에 맞춥니다.</p>
+  <a class="more rv d3" href="#">체험수업 예약 →</a>
+ </div>
+</section>
+
+<section class="news">
+ <div class="hd"><div><p class="k">NEWS</p><h2>에녹 새 소식</h2></div><span class="k">← 넘겨 보기</span></div>
+ <div class="rail">
+  <a class="card" href="#"><span class="t">합격</span><h3>2027 국제예술대학교<br>수시 1차 최종 합격</h3><p>음악과 실용음악 · 공연예술과 스튜디오작곡, 두 명이 최종 합격했습니다.</p><span class="m">2026.11 · MORE →</span></a>
+  <a class="card" href="#"><span class="t">합격</span><h3>2027 서울실용음악고등학교<br>베이스 합격</h3><p>예고 입시반 베이스 전공 합격 소식입니다.</p><span class="m">2026.11 · MORE →</span></a>
+  <a class="card" href="#"><span class="t s">강사</span><h3>안채민 선생님<br>보컬 · 싱어송라이터 · 미디</h3><p>호원대 싱어송라이터 전공, RIIZE 트레일러 보컬 참여.</p><span class="m">TEACHER · MORE →</span></a>
+  <a class="card" href="#"><span class="t s">후기</span><h3>수강생 후기 22개</h3><p>“처음이어도 괜찮았어요” — 취미 · 입시반 후기를 모았습니다.</p><span class="m">REVIEWS · MORE →</span></a>
+ </div>
+</section>
+
+<section class="end dark" id="end">
+ <p class="g">ENOCH</p>
+ <h2>나만의 진짜 소리를 찾는 곳.</h2>
+ <p>에녹실용음악학원 시흥점 · 경기도 시흥시 은행로 157 2층<br>031 315 3666 · 평일 13:00–22:00 / 토 10:00–18:00</p>
+ <div class="btns"><a class="p" href="#">체험수업 예약</a><a class="o" href="#">카카오톡 상담</a></div>
+</section>
+
+<script>
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>{nav.classList.toggle('solid',scrollY>innerHeight*.8);const px=document.getElementById('px');const r=px.parentElement.getBoundingClientRect();px.style.transform=`translateY(${(r.top/innerHeight)*-40}px)`},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('on');e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+function count(el){const n=+el.dataset.n,u=el.dataset.u;let t0=null;const step=t=>{t0??=t;const k=Math.min((t-t0)/1200,1);el.textContent=Math.round(n*(1-Math.pow(1-k,3)))+u;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+</script>
+</body></html>
