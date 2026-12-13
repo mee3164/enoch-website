@@ -9,7 +9,7 @@ ROOT = os.path.dirname(HERE)
 DIST = os.path.join(HERE, 'dist')
 B = json.load(open(os.path.join(ROOT, 'templates/brand.json')))
 T = json.load(open(os.path.join(HERE, 'data/teachers.json')))
-# 강사 순서: 서울예대 → 호원대 → 한양대 출신 · 경력이 먼저 (2026-12-13 원장님). 같은 순위 안에서는 teachers.json 순서
+# 강사 순서: 과목별(보컬 · 기타 · 드럼 · 베이스 · 피아노 · 미디 · 작곡)로 묶고, 과목 안에서 서울예대 → 호원대 → 한양대 출신 · 경력이 먼저 (2026-12-13 원장님). 같은 순위 안에서는 teachers.json 순서
 import re as _re0
 def _trank(t):
     c = ' '.join(t['career'])
@@ -17,7 +17,14 @@ def _trank(t):
         if _re0.search(rx, c.replace('한양여자대학교', '')):
             return i
     return 9
-T = sorted(T, key=_trank)
+_SORDER = ['Vocal', 'Guitar', 'Drum', 'Bass', 'Piano', 'MIDI', '작곡']
+def _tsubj(t):
+    sj = t['subject']
+    for i, k in enumerate(_SORDER):
+        if sj.startswith(k) or (k == 'Piano' and sj.startswith('Jazz Piano')):
+            return i
+    return len(_SORDER)
+T = sorted(T, key=lambda t: (_tsubj(t), _trank(t)))  # 과목별로 묶고, 과목 안에서 서울예대 → 호원대 → 한양대
 C = json.load(open(os.path.join(HERE, 'data/contact.json')))
 RES = json.load(open(os.path.join(HERE, 'data/results.json')))
 PRICE = json.load(open(os.path.join(HERE, 'data/prices.json')))
