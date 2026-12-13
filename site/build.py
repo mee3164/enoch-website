@@ -119,6 +119,7 @@ sec_result = f'''<section id="result" class="sec">
 <p class="lead">합격 통지서에 적힌 그대로 옮깁니다. 1단계 합격과 최종 합격은 나눠 적어요.</p>
 <div class="years">{''.join(res_year(y) for y in RES['years'])}</div>
 <p class="note">시험장에서도 연습한 만큼 연주할 수 있도록, 주기적으로 모의고사를 진행합니다.</p>
+<div class="hcta"><a class="pri" href="results/">연도별 합격자 명단 전체 보기 →</a></div>
 </section>'''
 
 def prow(r):
@@ -422,7 +423,7 @@ page = f'''<!doctype html>
 </body>
 </html>'''
 open(os.path.join(DIST, 'index.html'), 'w').write(page)
-SUBURLS = ''.join('<url><loc>' + SITE_URL + SLUG[x] + '/</loc></url>' for x in subjects)
+SUBURLS = ''.join('<url><loc>' + SITE_URL + SLUG[x] + '/</loc></url>' for x in subjects) + '<url><loc>' + SITE_URL + 'results/</loc></url>'
 if SITE_URL:
     open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n')
     open(os.path.join(DIST, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE_URL}</loc></url>{SUBURLS}</urlset>\n')
@@ -443,3 +444,6 @@ open(os.path.join(DIST, 'artifact.html'), 'w').write(head + body)
 
 # 과목별 페이지
 exec(open(os.path.join(HERE, 'build_subjects.py'), encoding='utf-8').read())
+
+# 합격자 페이지
+exec(open(os.path.join(HERE, 'build_results.py'), encoding='utf-8').read())
