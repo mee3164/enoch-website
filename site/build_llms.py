@@ -16,7 +16,7 @@ def y_summary(y):
     return s
 
 
-price_lines = '\n'.join(f"- {r['name']}{(' (' + r['extra'] + ')') if r['extra'] else ''}: {r['price']}" for r in PRICE['private'] + PRICE['group'])
+price_lines = '\n'.join(f"- {r['name']}{(' (' + r['extra'] + ')') if r['extra'] else ''}: {r['price']}" for g in PRICE['groups'] for r in g['rows'])
 subj_lines = ', '.join(f'{SUBJ_KO[s]}({s})' for s in subjects)
 llms = f"""# {B['name']} ({B['nameEn']})
 
@@ -33,7 +33,7 @@ llms = f"""# {B['name']} ({B['nameEn']})
 - 과목: {subj_lines}
 - 과정: 입시 · 취미 · 성인 · 전문. 모든 과정 1:1 개인 레슨 + 합주 · 화성학 · 미디작곡 단체 수업
 - 규모: 강사 20명 이상, 취미관 70평 · 입시관 130평 (캠퍼스 분리 운영)
-- 연습실: 학원 안 연습실 25개 (40분 이상 레슨 수강생은 무료). 입시반은 전공 · 성별로 나눈 전용 스튜디오 4곳
+- 연습실: 학원 안 연습실 25개, 수강생은 매일 1시간 무료. 입시반은 전공 · 성별로 나눈 전용 스튜디오 4곳 (전공별 전용 개인 연습실 상담 무료)
 - 입시: 시험장에서도 연습한 만큼 연주할 수 있도록, 주기적으로 모의고사를 진행합니다
 - 체험수업: 네이버 플레이스에서 예약 / 방문 상담: 네이버 톡톡 · 카카오톡 채널 · 전화
 
