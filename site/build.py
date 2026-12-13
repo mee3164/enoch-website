@@ -119,7 +119,7 @@ sec_result = f'''<section id="result" class="sec">
 <p class="lead">합격 통지서에 적힌 그대로 옮깁니다. 1단계 합격과 최종 합격은 나눠 적어요.</p>
 <div class="years">{''.join(res_year(y) for y in RES['years'])}</div>
 <p class="note">시험장에서도 연습한 만큼 연주할 수 있도록, 주기적으로 모의고사를 진행합니다.</p>
-<div class="hcta"><a class="pri" href="results/">연도별 합격자 명단 전체 보기 →</a></div>
+<div class="hcta" style="grid-template-columns:1fr"><a class="pri" href="results/">연도별 합격자 명단 전체 보기 →</a></div>
 </section>'''
 
 def prow(r):

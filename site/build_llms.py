@@ -42,6 +42,9 @@ llms = f"""# {B['name']} ({B['nameEn']})
 ## 레슨비 ({PRICE['basis']})
 {price_lines}
 
+## 주요 학교 합격
+{chr(10).join(f'- {k["name"]}: {k["head"]} ({k["detail"]})' for k in KEYS)}
+
 ## 합격 실적 (학원 게시 명단 기준, 이름 비공개)
 {chr(10).join(y_summary(y) for y in YEARS)}
 
@@ -62,4 +65,10 @@ html_r = open(rp, encoding='utf-8').read()
 if '"ItemList"' not in html_r:
     html_r = html_r.replace('<style>', f'<script type="application/ld+json">{json.dumps(ld_res, ensure_ascii=False)}</script>\n<style>', 1)
     open(rp, 'w', encoding='utf-8').write(html_r)
+# 첫 페이지 합격 장에도 주요 학교 하이라이트
+ip = os.path.join(DIST, 'index.html')
+h = open(ip, encoding='utf-8').read()
+if 'class="keys"' not in h:
+    h = h.replace('<div class="years">', KEY_HTML + '<div class="years">', 1).replace('</style>', KEY_CSS + '.keys{margin-bottom:22px}</style>', 1)
+    open(ip, 'w', encoding='utf-8').write(h)
 print('llms.txt', len(llms), 'chars')

@@ -103,7 +103,7 @@ ld_a = [
 a_faq_html = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in A_FAQ)
 a_body = f"""<div class="wrap">
 <header><a href="../">ENOCH MUSIC ACADEMY</a><a href="#contact">상담 →</a></header>
-<nav class="switch"><a href="#campus">입시관</a><a href="#majors">전공별 합격</a><a href="#schools">합격 학교</a><a href="#faq">자주 묻는 질문</a><a href="../results/">연도별 명단</a></nav>
+<nav class="switch"><a href="#keys">주요 합격</a><a href="#campus">입시관</a><a href="#majors">전공별 합격</a><a href="#schools">합격 학교</a><a href="#faq">자주 묻는 질문</a><a href="../results/">연도별 명단</a></nav>
 <main>
 <section class="sub-hero">
 <p class="crumb"><a href="../">HOME</a> / ADMISSION</p>
@@ -112,6 +112,11 @@ a_body = f"""<div class="wrap">
 <p class="lead">취미관과 따로 운영하는 130평 입시관. 실용음악 예술고등학교와 예술대학 진학을 준비하는 공간입니다.</p>
 <ul class="afacts"><li><b>130평</b><span>입시관</span></li><li><b>4곳</b><span>입시반 전용 스튜디오</span></li><li><b>{len(UNI_ALL)}곳</b><span>합격 대학교 ({YEAR_SPAN})</span></li><li><b>{len(HIGH_ALL)}곳</b><span>합격 예술고등학교</span></li></ul>
 <div class="hcta"><a class="pri" href="#contact">입시 상담 예약</a><a class="sec2" href="../results/">합격자 명단 보기</a></div>
+</section>
+<section id="keys" class="sec">{label('', 'KEY SCHOOLS')}<h2>많이 찾는 학교에서,<br>해마다 이름이 나옵니다.</h2>
+<p class="lead">서울예술대 · 동아방송예술대 최종 합격, 호원대 5년 연속 합격(2022–2026). 홍익대 · 한양대 · 서경대 · 경희대에서도 1단계와 최종 합격이 이어졌습니다.</p>
+{KEY_HTML}
+<div class="hcta one"><a class="sec2" href="../results/">학교별 명단 보기 →</a></div>
 </section>
 <section id="campus" class="sec">{label('01', 'ACADEMY CAMPUS')}<h2>입시를 위한 공간을,<br>따로 둡니다.</h2>
 <div class="courses campus">
