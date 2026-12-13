@@ -68,7 +68,7 @@ sec_lesson = f'''<section id="lesson" class="sec">
 <p class="lead">모든 과정에 1:1 개인 레슨이 있고, 합주 · 화성학 · 미디작곡은 단체 수업으로도 배웁니다.</p>
 <ul class="subjects">{''.join(f'<li><a href="{SLUG[s]}/"><span class="en">{s}</span><span class="ko">{SUBJ_KO[s]} →</span></a></li>' for s in subjects)}</ul>
 <div class="courses">
-  <div><h3>입시</h3><p>시험장에서도 연습한 만큼 연주할 수 있도록, 주기적으로 모의고사를 진행합니다.</p></div>
+  <div><h3>입시</h3><p>시험장에서도 연습한 만큼 연주할 수 있도록, 주기적으로 모의고사를 진행합니다. <a href="admission/">입시 과정 보기 →</a></p></div>
   <div><h3>취미</h3><p>처음 악기를 잡는 날부터, 좋아하는 곡을 내 소리로 연주하는 날까지.</p></div>
   <div><h3>성인</h3><p>퇴근 후, 주말에도. 각자의 시간과 속도에 맞춰 수업합니다.</p></div>
   <div><h3>전문</h3><p>무대와 작업을 준비하는 사람을 위한 과정입니다.</p></div>
@@ -394,7 +394,7 @@ page = f'''<!doctype html>
 <body>
 <div class="wrap">
 <header><a href="#top">ENOCH MUSIC ACADEMY</a><a href="#contact">상담 →</a></header>
-<nav class="toc"><a href="#about">ABOUT</a><a href="#lesson">LESSON</a><a href="#result">RESULTS</a><a href="#teachers">TEACHERS</a><a href="#price">TUITION</a><a href="#space">SPACE</a><a href="#faq">FAQ</a><a href="#visit">VISIT</a><a href="#contact">CONTACT</a></nav>
+<nav class="toc"><a href="#about">ABOUT</a><a href="#lesson">LESSON</a><a href="admission/">ADMISSION</a><a href="#result">RESULTS</a><a href="#teachers">TEACHERS</a><a href="#price">TUITION</a><a href="#space">SPACE</a><a href="#faq">FAQ</a><a href="#visit">VISIT</a><a href="#contact">CONTACT</a></nav>
 <main id="top">
 <section class="hero">
 <img src="{HERO}" alt="에녹실용음악학원 시흥점 ENOCH 로고 월" width="1080" height="1296">
@@ -423,7 +423,7 @@ page = f'''<!doctype html>
 </body>
 </html>'''
 open(os.path.join(DIST, 'index.html'), 'w').write(page)
-SUBURLS = ''.join('<url><loc>' + SITE_URL + SLUG[x] + '/</loc></url>' for x in subjects) + '<url><loc>' + SITE_URL + 'results/</loc></url>'
+SUBURLS = ''.join('<url><loc>' + SITE_URL + SLUG[x] + '/</loc></url>' for x in subjects) + '<url><loc>' + SITE_URL + 'results/</loc></url>' + '<url><loc>' + SITE_URL + 'admission/</loc></url>'
 if SITE_URL:
     open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n')
     open(os.path.join(DIST, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE_URL}</loc></url>{SUBURLS}</urlset>\n')
@@ -447,3 +447,6 @@ exec(open(os.path.join(HERE, 'build_subjects.py'), encoding='utf-8').read())
 
 # 합격자 페이지
 exec(open(os.path.join(HERE, 'build_results.py'), encoding='utf-8').read())
+
+# 입시 페이지
+exec(open(os.path.join(HERE, 'build_admission.py'), encoding='utf-8').read())
