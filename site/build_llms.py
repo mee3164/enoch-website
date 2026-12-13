@@ -25,6 +25,11 @@ llms = f"""# {B['name']} ({B['nameEn']})
 ## 주요 학교 합격 (입시생이 많이 찾는 실용음악 학교)
 {chr(10).join(f'- {k["name"]}: {k["head"]} ({k["detail"]})' for k in KEYS)}
 
+## 수강생 후기 (네이버 플레이스 방문자 리뷰 {len(REVS)}개 기준)
+- 자주 나온 말: {', '.join(f'{t}({n})' for t, n in TAGS[:8])}
+{chr(10).join('- "' + (r['text'] if len(r['text']) < 140 else r['text'][:137] + '…') + '" — ' + (rev_meta(r) or '수강생') for r in REVS if len(r['text']) > 40)}
+- 전체 후기: [수강생 후기]({U}reviews/) · [네이버 플레이스]({REV_PLACE})
+
 ## 기본 정보
 - 주소: {B['address']}
 - 전화: {B['phone']}
@@ -51,6 +56,7 @@ llms = f"""# {B['name']} ({B['nameEn']})
 ## 페이지
 - [홈]({U}): 학원 소개, 강사, 레슨비, 공간, 자주 묻는 질문, 오시는 길
 - [실용음악 입시]({U}admission/): 입시관, 전용 스튜디오, 전공별 합격 학교, 입시 자주 묻는 질문
+- [수강생 후기]({U}reviews/): 네이버 플레이스 방문자 리뷰 모음 (입시반 · 취미 · 성인)
 - [합격자 명단]({U}results/): {YEAR_SPAN}학년도 연도별 · 학교별 · 전공별 합격 명단
 {chr(10).join(f'- [{SUBJ_KO[s]} 레슨]({U}{SLUG[s]}/)' for s in subjects)}
 """
