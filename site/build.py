@@ -39,7 +39,10 @@ def img(src, name, w, ratio=None, gray=False, focus=(0.5, 0.35), zoom=1.0):
     return out
 
 HERO = img('images/공간/메인_기타보컬_01.jpg', 'hero', 1080, 1.0, focus=(0.6, 0.5))  # 메인 사진 (2026-12-13 원장님 지정)
-SPACES = [('images/공간/복도_02.jpg', 'space-hall', '복도'),
+SPACES = [('images/공간/기타보컬_02.jpg', 'space-guitar-vocal', '기타 · 보컬 레슨'),
+          ('images/공간/드럼스튜디오_01.jpg', 'space-drum-studio', '드럼 스튜디오'),
+          ('images/공간/녹음부스_01.jpg', 'space-recording', '녹음 부스'),
+          ('images/공간/복도_02.jpg', 'space-hall', '복도'),
           ('images/공간/피아노룸_01.jpg', 'space-piano', '피아노 레슨실'),
           ('images/공간/드럼룸_02.jpg', 'space-drum', '드럼 레슨실'),
           ('images/공간/보컬부스_03.jpg', 'space-vocal', '보컬 부스'),
