@@ -66,6 +66,8 @@ A_FAQ = [
 ]
 
 A_CSS = R_CSS + """
+.ahero{display:block;width:100%;height:auto;margin:18px 0 6px}
+@media (min-width:900px){.ahero{max-height:560px;object-fit:cover}}
 .sub-hero .en{font-size:min(15vw,140px)}
 .hcta.one{grid-template-columns:1fr}
 .afacts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--bk);margin-top:26px}
@@ -106,6 +108,7 @@ a_body = f"""<div class="wrap">
 <main>
 <section class="sub-hero">
 <p class="crumb"><a href="../">HOME</a> / ADMISSION</p>
+<img class="ahero" src="{ADM_HERO}" alt="에녹실용음악학원 시흥점 입시관 드럼 스튜디오" width="1080" height="972">
 <p class="en">ADMISSION</p>
 <h1>시흥에서 실용음악 입시를,<br>한 곳에서.</h1>
 <p class="lead">취미관과 따로 운영하는 130평 입시관. 실용음악 예술고등학교와 예술대학 진학을 준비하는 공간입니다.</p>
