@@ -38,7 +38,7 @@ def img(src, name, w, ratio=None, gray=False, focus=(0.5, 0.35), zoom=1.0):
     im.save(os.path.join(DIST, out), quality=82, optimize=True, progressive=True)
     return out
 
-HERO = img('images/공간/로고월_01.jpg', 'hero', 1080, 1.2, gray=True)
+HERO = img('images/공간/메인_기타보컬_01.jpg', 'hero', 1080, 1.0, focus=(0.6, 0.5))  # 메인 사진 (2026-12-13 원장님 지정)
 SPACES = [('images/공간/복도_02.jpg', 'space-hall', '복도'),
           ('images/공간/피아노룸_01.jpg', 'space-piano', '피아노 레슨실'),
           ('images/공간/드럼룸_02.jpg', 'space-drum', '드럼 레슨실'),
