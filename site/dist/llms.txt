@@ -78,7 +78,11 @@
 - 2022학년도: 합격 43건 — 국제예술대학교, 명지전문대학, 백석대학교, 백석문화대학교, 백석예술대학교, 백제예술대학교, 서경대학교, 서서울생활과학고등학교, 신안산대학교, 안양예술고등학교, 여주대학교, 인천재능대학교, 정화예술대학교, 호원대학교 / 1단계 합격: 중앙대학교, 홍익대학교
 
 ## 페이지
-- [홈](https://enoch-music.com/): 학원 소개, 강사, 레슨비, 공간, 자주 묻는 질문, 오시는 길
+- [홈](https://enoch-music.com/): 학원 소개, 새 소식, 자주 묻는 질문
+- [강사진](https://enoch-music.com/teachers/): 과목별 강사 약력
+- [레슨 · 레슨비](https://enoch-music.com/lesson/): 과정, 1:1 · 단체 수업, 레슨비 전체
+- [공간](https://enoch-music.com/space/): 취미관 · 입시관 · 연습실
+- [오시는 길](https://enoch-music.com/visit/): 주소, 운영시간, 자주 묻는 질문, 상담
 - [실용음악 입시](https://enoch-music.com/admission/): 입시관, 전용 스튜디오, 전공별 합격 학교, 입시 자주 묻는 질문
 - [수강생 후기](https://enoch-music.com/reviews/): 네이버 플레이스 방문자 리뷰 모음 (입시반 · 취미 · 성인)
 - [합격자 명단](https://enoch-music.com/results/): 2022–2027학년도 연도별 · 학교별 · 전공별 합격 명단
