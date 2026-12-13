@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>에녹실용음악학원 시흥점 — 클릭형 샘플</title>
+<style>
+@font-face{font-family:P;src:url(../../templates/fonts/Pretendard-Light.woff2);font-weight:300}
+@font-face{font-family:P;src:url(../../templates/fonts/Pretendard-Regular.woff2);font-weight:400}
+@font-face{font-family:P;src:url(../../templates/fonts/Pretendard-SemiBold.woff2);font-weight:600}
+@font-face{font-family:P;src:url(../../templates/fonts/Pretendard-Bold.woff2);font-weight:700}
+:root{--iv:#F1EDE4;--bk:#0E0E0E;--gy:#8A8A8A;--ln:#cfc8bb;--sage:#DCE2D3;--lime:#DDE37C;--mono:"IBM Plex Mono","DejaVu Sans Mono",monospace;--en:"Helvetica Neue",Helvetica,Arial,P,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:var(--bk)}
+body{color:var(--iv);font-family:P,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+/* ── 첫 화면 (스크롤 없음, 한 화면) ── */
+.home{position:fixed;inset:0;overflow:hidden}
+.home .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 32%;opacity:0;transform:scale(1.12);filter:brightness(.6) contrast(1.05);animation:light 2.4s .6s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes light{to{opacity:1;transform:scale(1)}}
+.home:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 26%,rgba(0,0,0,.1) 46%,rgba(0,0,0,.9) 82%)}
+.top{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:20px;font-family:var(--mono);font-size:11px;letter-spacing:.2em}
+.mb{font-family:var(--mono);font-size:11px;letter-spacing:.2em;padding:9px 14px;border:1px solid rgba(241,237,228,.6);background:none;color:var(--iv);cursor:pointer}
+.mid{position:absolute;left:20px;right:20px;bottom:calc(58px + 172px);z-index:3}
+.now{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;border:1px solid rgba(241,237,228,.35);padding:6px 11px;background:rgba(0,0,0,.35)}
+.now:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime);animation:bl 1.4s infinite}@keyframes bl{50%{opacity:.2}}
+.mid h1{font-family:var(--en);font-weight:700;font-size:min(25vw,200px);letter-spacing:-.05em;line-height:.84;margin:14px 0 10px}
+.mid .s{font-size:19px;font-weight:600;letter-spacing:-.02em}
+.mid .proof{margin-top:8px;font-size:12px;line-height:1.6;color:#d8d2c7}
+.mid .proof b{color:var(--lime);font-weight:600}
+.fade{opacity:0;transform:translateY(18px);animation:up 1s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.f1{animation-delay:1.6s}.f2{animation-delay:1.9s}.f3{animation-delay:2.2s}.f4{animation-delay:2.5s}.f5{animation-delay:2.8s}
+/* 학교 이름 띠 */
+.tick{position:absolute;left:0;right:0;bottom:172px;z-index:3;border-top:1px solid rgba(241,237,228,.25);border-bottom:1px solid rgba(241,237,228,.25);padding:10px 0;white-space:nowrap;overflow:hidden;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#cfc9be}
+.tick span{display:inline-block;padding-left:100%;animation:flow 38s linear infinite}
+@keyframes flow{to{transform:translateX(-100%)}}
+/* 첫 화면 하단: 에녹 새 소식 */
+.news{position:absolute;left:0;right:0;bottom:0;height:172px;z-index:3;padding:14px 0 0}
+.news .h{display:flex;justify-content:space-between;padding:0 20px 10px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:#a9a397}
+.news .h b{color:var(--iv);font-family:P;font-size:13px;letter-spacing:0}
+.nr{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 14px;scrollbar-width:none}
+.nc{flex:0 0 72%;scroll-snap-align:start;background:rgba(241,237,228,.08);border:1px solid rgba(241,237,228,.22);backdrop-filter:blur(10px);padding:13px 14px;cursor:pointer}
+.nc i{font-style:normal;font-size:10px;font-weight:700;padding:2px 7px;background:var(--lime);color:#111}
+.nc i.s{background:var(--sage)}
+.nc b{display:block;margin-top:9px;font-size:15px;line-height:1.35;letter-spacing:-.02em}
+.nc small{display:block;margin-top:6px;font-family:var(--mono);font-size:10px;color:#a9a397;letter-spacing:.1em}
+/* ── 전체 메뉴 (누르면 열림) ── */
+.menu{position:fixed;inset:0;z-index:20;background:var(--bk);padding:20px;display:flex;flex-direction:column;clip-path:circle(0 at calc(100% - 44px) 32px);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+.menu.on{clip-path:circle(150% at calc(100% - 44px) 32px)}
+.menu .top{position:static;padding:0 0 18px;border-bottom:1px solid #2a2a2a}
+.ml{flex:1;display:flex;flex-direction:column;justify-content:center}
+.mt{display:grid;grid-template-columns:36px 1fr auto;align-items:baseline;padding:12px 0;border-bottom:1px solid #222;opacity:0;transform:translateX(-14px);transition:.5s}
+.menu.on .mt{opacity:1;transform:none}
+.menu.on .mt:nth-child(2){transition-delay:.05s}.menu.on .mt:nth-child(3){transition-delay:.1s}.menu.on .mt:nth-child(4){transition-delay:.15s}.menu.on .mt:nth-child(5){transition-delay:.2s}.menu.on .mt:nth-child(6){transition-delay:.25s}.menu.on .mt:nth-child(7){transition-delay:.3s}
+.mt span{font-family:var(--mono);font-size:11px;color:#777}
+.mt b{font-size:32px;letter-spacing:-.03em;font-weight:700}
+.mt i{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:#777}
+.mt:hover b{color:var(--lime)}
+.menu .foot{font-size:12px;color:#888;line-height:1.7;padding-top:14px;border-top:1px solid #2a2a2a}
+/* ── 각 화면 (누르면 아래에서 올라옴) ── */
+.panel{position:fixed;inset:0;z-index:30;background:var(--iv);color:#111;overflow-y:auto;transform:translateY(100%);transition:transform .7s cubic-bezier(.7,0,.2,1)}
+.panel.on{transform:none}
+.ph{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;padding:18px 20px;background:rgba(241,237,228,.94);backdrop-filter:blur(8px);border-bottom:1px solid #111;font-family:var(--mono);font-size:11px;letter-spacing:.18em}
+.pimg{height:46vh;overflow:hidden}.pimg img{width:100%;height:100%;object-fit:cover}
+.pin{padding:34px 20px 80px;max-width:1100px;margin:0 auto}
+.pin h2{font-size:32px;line-height:1.25;letter-spacing:-.03em;margin-bottom:22px}
+.lead{font-size:15px;line-height:1.75;color:#3d3a35;margin:18px 0}
+.facts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #111}
+.facts div{padding:16px 0;border-bottom:1px solid var(--ln)}.facts div:nth-child(even){border-left:1px solid var(--ln);padding-left:14px}
+.facts b{display:block;font-family:var(--en);font-size:30px;letter-spacing:-.03em}.facts span{font-size:12px;color:#55524D}
+.go{display:inline-block;margin-top:14px;font-weight:700;border-bottom:2px solid #111;padding-bottom:3px}
+.ks{list-style:none;border-top:1px solid #111}.ks li{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--ln);font-size:17px;font-weight:600}.ks i{font-style:normal;font-size:12px;background:#111;color:var(--iv);padding:3px 8px}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
+.tc img{aspect-ratio:4/5;object-fit:cover;width:100%;filter:grayscale(1) contrast(1.05);transition:filter .4s}.tc:hover img{filter:none}
+.tc figcaption{margin-top:8px}.tc b{font-size:16px}.tc span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--gy);margin-top:2px}.tc i{display:block;font-style:normal;font-size:12px;color:#55524D;margin-top:4px;line-height:1.45}
+.pg{margin-top:20px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--gy);padding-bottom:8px;border-bottom:1px solid #111}
+.pr{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln);font-size:15px}.pr small{display:block;font-size:12px;color:var(--gy)}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sg img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.rq{padding:18px 0;border-bottom:1px solid var(--ln);font-size:16px;line-height:1.7}.rq cite{display:block;margin-top:8px;font-style:normal;font-family:var(--mono);font-size:11px;color:var(--gy)}
+@media (min-width:900px){
+ .top{padding:26px 48px}.mid{left:48px;right:48px;max-width:960px}.news .h{padding:0 48px 10px}.nr{padding:0 48px 14px}.nc{flex-basis:28%}
+ .menu{padding:26px 48px}.ml{max-width:900px}.mt b{font-size:56px}
+ .ph{padding:22px 48px}.pimg{height:56vh}.pin{padding:64px 48px 100px}.pin h2{font-size:52px}
+ .tg{grid-template-columns:repeat(5,1fr)}.sg{grid-template-columns:repeat(4,1fr)}.facts{grid-template-columns:repeat(4,1fr)}.facts div:nth-child(n){border-left:1px solid var(--ln);padding-left:14px}.facts div:first-child{border-left:0;padding-left:0}
+}
+</style></head>
+<body>
+<main class="home">
+ <img class="bg" src="../../images/공간/메인_기타보컬_02.jpg" alt="에녹실용음악학원 시흥점">
+ <div class="top"><span>ENOCH MUSIC ACADEMY</span><button class="mb" id="mo">MENU ＋</button></div>
+ <div class="mid">
+  <span class="now fade f1">NOW · 2027 입시반 · 겨울 신규 상담 진행 중</span>
+  <h1 class="fade f2">ENOCH</h1>
+  <p class="s fade f3">나만의 진짜 소리를 찾는 곳.</p>
+  <p class="proof fade f4"><b>서울예대 · 동아방송예대 최종 합격</b> · 호원대 5년 연속 합격 · 입시관 130평</p>
+ </div>
+ <div class="tick fade f5"><span>{{TICK}} · {{TICK}}</span></div>
+ <div class="news fade f5">
+  <div class="h"><b>에녹 새 소식</b><span>← 넘겨 보기</span></div>
+  <div class="nr">
+   <a class="nc" href="#results"><i>합격</i><b>2027 국제예술대 수시 1차 최종 합격</b><small>2026.11</small></a>
+   <a class="nc" href="#results"><i>합격</i><b>2027 서울실용음악고 베이스 합격</b><small>2026.11</small></a>
+   <a class="nc" href="#teachers"><i class="s">강사</i><b>안채민 선생님 · 보컬 · 싱어송라이터</b><small>NEW TEACHER</small></a>
+   <a class="nc" href="#reviews"><i class="s">후기</i><b>수강생 후기 22개를 모았습니다</b><small>REVIEWS</small></a>
+  </div>
+ </div>
+</main>
+
+<nav class="menu" id="menu">
+ <div class="top"><span>ENOCH MUSIC ACADEMY</span><button class="mb" id="mc">CLOSE ×</button></div>
+ <div class="ml">{{MENU}}</div>
+ <p class="foot">경기도 시흥시 은행로 157 2층 · 031 315 3666<br>평일 13:00–22:00 · 토 10:00–18:00</p>
+</nav>
+
+{{PANELS}}
+
+<script>
+const menu=document.getElementById('menu');
+document.getElementById('mo').onclick=()=>menu.classList.add('on');
+document.getElementById('mc').onclick=()=>menu.classList.remove('on');
+function route(){const k=location.hash.slice(1);document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.dataset.k===k));if(k)setTimeout(()=>menu.classList.remove('on'),150)}
+addEventListener('hashchange',route);route();
+</script>
+</body></html>
