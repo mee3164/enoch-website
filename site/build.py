@@ -9,6 +9,15 @@ ROOT = os.path.dirname(HERE)
 DIST = os.path.join(HERE, 'dist')
 B = json.load(open(os.path.join(ROOT, 'templates/brand.json')))
 T = json.load(open(os.path.join(HERE, 'data/teachers.json')))
+# 강사 순서: 서울예대 → 호원대 → 한양대 출신 · 경력이 먼저 (2026-12-13 원장님). 같은 순위 안에서는 teachers.json 순서
+import re as _re0
+def _trank(t):
+    c = ' '.join(t['career'])
+    for i, rx in enumerate((r'서울예술대|서울예대', r'호원대', r'한양대(?!.*여자)|한양대학교(?!여자)')):
+        if _re0.search(rx, c.replace('한양여자대학교', '')):
+            return i
+    return 9
+T = sorted(T, key=_trank)
 C = json.load(open(os.path.join(HERE, 'data/contact.json')))
 RES = json.load(open(os.path.join(HERE, 'data/results.json')))
 PRICE = json.load(open(os.path.join(HERE, 'data/prices.json')))
