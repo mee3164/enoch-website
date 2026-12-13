@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
 Sitemap: https://enoch-music.com/sitemap.xml
+
+# AI 안내: https://enoch-music.com/llms.txt
