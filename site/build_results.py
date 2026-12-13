@@ -14,7 +14,7 @@ def stage_tag(st):
     return ''
 
 
-YEARS = sorted(({'year': y['year'], 'rows': y['items']} for y in ARC['years']), key=lambda y: y['year'], reverse=True)
+YEARS = sorted(({'year': y['year'], 'rows': y['items'], 'proofs': y.get('proofs')} for y in ARC['years']), key=lambda y: y['year'], reverse=True)
 
 
 def count(rows):
@@ -51,12 +51,35 @@ def group_html(title, rows):
             f'<div class="schs">{"".join(school_block(s, by[s]) for s in order)}</div></div>')
 
 
+from PIL import Image as _PI
+os.makedirs(os.path.join(DIST, 'img'), exist_ok=True)
+
+
+def proof_img(src):
+    name = 'proof-' + __import__('hashlib').md5(src.encode()).hexdigest()[:10] + '.jpg'
+    im = _PI.open(os.path.join(ROOT, src)).convert('RGB')
+    im.thumbnail((720, 1000))
+    im.save(os.path.join(DIST, 'img', name), quality=82)
+    return 'img/' + name, im.size
+
+
+def proofs_html(y):
+    ps = y.get('proofs') or []
+    if not ps:
+        return ''
+    figs = ''
+    for p in ps:
+        u, (w, h) = proof_img(p['file'])
+        figs += f'<figure><img src="{u}" alt="{e(p["caption"])} 합격 통지서" loading="lazy" width="{w}" height="{h}"><figcaption>{e(p["caption"])}</figcaption></figure>'
+    return f'<div class="proofs"><p class="gt">통지서 · PROOF<span>이름 · 수험번호 가림</span></p><div class="pf">{figs}</div></div>'
+
+
 def year_html(y):
     uni = [r for r in y['rows'] if not is_high(r['school'])]
     high = [r for r in y['rows'] if is_high(r['school'])]
     return (f'<section class="sec yr" id="y{y["year"]}"><div class="yh"><p class="yy">{y["year"]}</p>'
             f'<p class="ys">{y["year"]}학년도 · 합격 {count(y["rows"])}건</p></div>'
-            f'{group_html("대학교 · UNIVERSITY", uni)}{group_html("예술고등학교 · HIGH SCHOOL", high)}</section>')
+            f'{proofs_html(y)}{group_html("대학교 · UNIVERSITY", uni)}{group_html("예술고등학교 · HIGH SCHOOL", high)}</section>')
 
 
 R_CSS = SUB_CSS + """
@@ -78,6 +101,7 @@ R_CSS = SUB_CSS + """
 .sch .nm small{margin-left:8px;color:var(--gy);font-size:12px}
 .stg{font-style:normal;font-size:11px;padding:2px 7px;border:1px solid var(--bk);white-space:nowrap}
 .stg.fin{background:var(--bk);color:var(--iv)}
+.proofs{margin-top:22px}.pf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.pf img{width:100%;height:auto;border:1px solid var(--ln);background:#fff}.pf figcaption{font-size:11px;color:var(--gy);margin-top:6px;line-height:1.5}
 .rnote{font-size:12px;color:var(--gy);line-height:1.7;margin-top:18px}
 .yr .yh{scroll-margin-top:110px}
 @media (min-width:900px){
