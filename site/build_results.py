@@ -111,6 +111,72 @@ R_CSS = SUB_CSS + """
 }
 """
 
+
+# 주요 학교 하이라이트 (원장님 지정 순서, 2026-12-13). 문구는 명단에서 자동 계산 — 비교 · 최상급 표현은 쓰지 않는다.
+KEY_SCHOOLS = [('서울예술대학교', r'^서울예술대학교'), ('호원대학교', r'^호원대학교'), ('동아방송예술대학교', r'^동아방송예술대학교'),
+               ('경희대학교', r'^경희대학교'), ('한양대학교', r'^한양대학교'), ('홍익대학교', r'^홍익대학교'), ('서경대학교', r'^서경대학교')]
+
+
+def _span(ys):
+    ys = sorted(int(y) for y in ys)
+    out, i = [], 0
+    while i < len(ys):
+        j = i
+        while j + 1 < len(ys) and ys[j + 1] == ys[j] + 1:
+            j += 1
+        out.append(str(ys[i]) if i == j else f'{ys[i]}–{ys[j]}')
+        i = j + 1
+    return ' · '.join(out)
+
+
+def _run(ys):
+    ys = sorted(int(y) for y in ys)
+    best = cur = 1 if ys else 0
+    for a, b in zip(ys, ys[1:]):
+        cur = cur + 1 if b == a + 1 else 1
+        best = max(best, cur)
+    return best
+
+
+def key_school(name, rx):
+    import re as _r
+    rows = [(y['year'], r) for y in YEARS for r in y['rows'] if _r.search(rx, r['school'])]
+    passy = {y for y, r in rows if r['stage'] != '1단계 합격'}
+    firsty = {y for y, r in rows if r['stage'] == '1단계 합격'} - passy
+    fin = any(r['stage'] == '최종 합격' for _, r in rows)
+    if not rows:
+        return None
+    if _run(passy) >= 3:
+        head = f'{_run(passy)}년 연속 합격'
+    elif fin:
+        head = '최종 합격'
+    elif len(firsty) > len(passy):
+        head = f'1단계 합격 {len(firsty)}회' if _run(firsty) < 3 else f'1단계 합격 {_run(firsty)}년 연속'
+    else:
+        head = '합격'
+    det = []
+    if passy:
+        det.append(f'합격 {_span(passy)}')
+    if firsty:
+        det.append(f'1단계 {_span(firsty)}')
+    return {'name': name, 'head': head, 'detail': ' / '.join(det)}
+
+
+KEYS = [k for k in (key_school(n, rx) for n, rx in KEY_SCHOOLS) if k]
+KEY_HTML = ('<div class="keys">' + ''.join(
+    f'<div class="key"><p class="kn">{e(k["name"])}</p><p class="kh">{e(k["head"])}</p><p class="kd">{e(k["detail"])}</p></div>'
+    for k in KEYS) + '</div>')
+KEY_CSS = """
+.keys{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--bk);margin-top:22px}
+.key{padding:14px 10px 14px 0;border-bottom:1px solid var(--ln)}
+.key:nth-child(even){border-left:1px solid var(--ln);padding-left:12px}
+.kn{font-size:16px;font-weight:700;letter-spacing:-.02em}
+.kh{display:inline-block;margin-top:6px;background:var(--bk);color:var(--iv);font-size:12px;font-weight:600;padding:2px 8px}
+.kd{margin-top:6px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--gy);line-height:1.5}
+@media (min-width:900px){.keys{grid-template-columns:repeat(4,1fr)}.key:nth-child(n){border-left:1px solid var(--ln);padding-left:14px}.key:nth-child(4n+1){border-left:0;padding-left:0}.kn{font-size:19px}}
+"""
+R_CSS += KEY_CSS
+
 yswitch = ''.join(f'<a href="#y{y["year"]}">{y["year"]}</a>' for y in YEARS)
 r_url = (SITE_URL + 'results/') if SITE_URL else ''
 r_title = '합격자 명단 | 에녹실용음악학원 시흥점 · 시흥 대야역 실용음악 입시'
@@ -129,6 +195,8 @@ r_body = f"""<div class="wrap">
 <h1>합격은,<br>준비한 만큼 나옵니다.</h1>
 <p class="lead">예술고등학교부터 실용음악 대학까지. 해마다 나온 합격을, 연도별로 모두 옮겨 둡니다.</p>
 <ul class="rstats"><li><b>{N_TOTAL}+</b><span>합격 (명단 기준)</span></li><li><b>{N_UNIV}</b><span>대학교</span></li><li><b>{N_HIGH}</b><span>예술고등학교</span></li></ul>
+<p class="gt" style="margin-top:28px">주요 학교 · KEY SCHOOLS<span>{YEARS[-1]['year']}–{YEARS[0]['year']}</span></p>
+{KEY_HTML}
 <p class="rnote">1단계 합격과 최종 합격은 나눠 적고, 포스터 · 통지서로 확인된 최종 합격만 검은 표시를 붙였습니다. 이름은 가운데 글자를 가립니다. 한 사람이 여러 학교에 합격하면 학교마다 적어요.</p>
 <div class="hcta"><a class="pri" href="{TRIAL_URL}" target="_blank" rel="noopener">입시 상담 예약</a><a class="sec2" href="../admission/">입시 과정 보기</a></div>
 </section>

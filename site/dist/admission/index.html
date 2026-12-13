@@ -207,6 +207,14 @@ footer .small{font-size:12px;color:#999;line-height:1.8;border-top:1px solid #33
  .yy{font-size:96px}
 }
 
+.keys{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--bk);margin-top:22px}
+.key{padding:14px 10px 14px 0;border-bottom:1px solid var(--ln)}
+.key:nth-child(even){border-left:1px solid var(--ln);padding-left:12px}
+.kn{font-size:16px;font-weight:700;letter-spacing:-.02em}
+.kh{display:inline-block;margin-top:6px;background:var(--bk);color:var(--iv);font-size:12px;font-weight:600;padding:2px 8px}
+.kd{margin-top:6px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--gy);line-height:1.5}
+@media (min-width:900px){.keys{grid-template-columns:repeat(4,1fr)}.key:nth-child(n){border-left:1px solid var(--ln);padding-left:14px}.key:nth-child(4n+1){border-left:0;padding-left:0}.kn{font-size:19px}}
+
 .sub-hero .en{font-size:min(15vw,140px)}
 .hcta.one{grid-template-columns:1fr}
 .afacts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--bk);margin-top:26px}
@@ -230,7 +238,7 @@ footer .small{font-size:12px;color:#999;line-height:1.8;border-top:1px solid #33
 <body>
 <div class="wrap">
 <header><a href="../">ENOCH MUSIC ACADEMY</a><a href="#contact">상담 →</a></header>
-<nav class="switch"><a href="#campus">입시관</a><a href="#majors">전공별 합격</a><a href="#schools">합격 학교</a><a href="#faq">자주 묻는 질문</a><a href="../results/">연도별 명단</a></nav>
+<nav class="switch"><a href="#keys">주요 합격</a><a href="#campus">입시관</a><a href="#majors">전공별 합격</a><a href="#schools">합격 학교</a><a href="#faq">자주 묻는 질문</a><a href="../results/">연도별 명단</a></nav>
 <main>
 <section class="sub-hero">
 <p class="crumb"><a href="../">HOME</a> / ADMISSION</p>
@@ -239,6 +247,11 @@ footer .small{font-size:12px;color:#999;line-height:1.8;border-top:1px solid #33
 <p class="lead">취미관과 따로 운영하는 130평 입시관. 실용음악 예술고등학교와 예술대학 진학을 준비하는 공간입니다.</p>
 <ul class="afacts"><li><b>130평</b><span>입시관</span></li><li><b>4곳</b><span>입시반 전용 스튜디오</span></li><li><b>32곳</b><span>합격 대학교 (2022–2027)</span></li><li><b>6곳</b><span>합격 예술고등학교</span></li></ul>
 <div class="hcta"><a class="pri" href="#contact">입시 상담 예약</a><a class="sec2" href="../results/">합격자 명단 보기</a></div>
+</section>
+<section id="keys" class="sec"><p class="label"><span></span>KEY SCHOOLS</p><h2>많이 찾는 학교에서,<br>해마다 이름이 나옵니다.</h2>
+<p class="lead">서울예술대 · 동아방송예술대 최종 합격, 호원대 5년 연속 합격(2022–2026). 홍익대 · 한양대 · 서경대 · 경희대에서도 1단계와 최종 합격이 이어졌습니다.</p>
+<div class="keys"><div class="key"><p class="kn">서울예술대학교</p><p class="kh">최종 합격</p><p class="kd">합격 2023 / 1단계 2025</p></div><div class="key"><p class="kn">호원대학교</p><p class="kh">5년 연속 합격</p><p class="kd">합격 2022–2026</p></div><div class="key"><p class="kn">동아방송예술대학교</p><p class="kh">최종 합격</p><p class="kd">합격 2023 / 1단계 2024–2026</p></div><div class="key"><p class="kn">경희대학교</p><p class="kh">최종 합격</p><p class="kd">합격 2023 · 2026</p></div><div class="key"><p class="kn">한양대학교</p><p class="kh">1단계 합격 4년 연속</p><p class="kd">1단계 2023–2026</p></div><div class="key"><p class="kn">홍익대학교</p><p class="kh">1단계 합격 4년 연속</p><p class="kd">1단계 2022–2025</p></div><div class="key"><p class="kn">서경대학교</p><p class="kh">1단계 합격 4년 연속</p><p class="kd">합격 2022 / 1단계 2024–2027</p></div></div>
+<div class="hcta one"><a class="sec2" href="../results/">학교별 명단 보기 →</a></div>
 </section>
 <section id="campus" class="sec"><p class="label"><span>01</span>ACADEMY CAMPUS</p><h2>입시를 위한 공간을,<br>따로 둡니다.</h2>
 <div class="courses campus">
