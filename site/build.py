@@ -111,7 +111,7 @@ def teacher(t):
 sec_teachers = f'''<section id="teachers" class="sec">
 {label('04', 'TEACHERS')}
 <h2>함께 가르치는 사람들</h2>
-<p class="lead">대학 출강 경력의 전공 강사진부터 현역 프로 연주자까지, 20명이 넘는 파트별 강사가 함께합니다.</p>
+<p class="lead">지금도 무대와 작업 현장에서 활동하는 현역 아티스트이자, 오랜 시간 학생을 가르쳐 온 강사진. 앨범 · 방송 · 공연 세션부터 대학 출강까지, 20명이 넘는 파트별 강사가 함께합니다.</p>
 <div class="filter" role="tablist">{''.join(f'<button data-f="{f}"{" class=on" if f=="ALL" else ""}>{l}</button>' for f, l in FILTERS)}</div>
 <div class="rail tgrid">{''.join(teacher(t) for t in T)}</div>
 </section>'''
