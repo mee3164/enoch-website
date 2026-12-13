@@ -66,8 +66,8 @@ VT_CSS = """
 @media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
 """
 
-sub_page('teachers', 'TEACHERS', '20명이 넘는<br>파트별 강사진.',
-         '에녹실용음악학원 시흥점 강사진. 보컬 · 기타 · 드럼 · 베이스 · 피아노 · 미디 · 작곡, 과목별 1:1 레슨. 서울예대 · 호원대 · 한양대 출신 강사.',
+sub_page('teachers', 'TEACHERS', '무대 위에서,<br>그리고 레슨실에서.',
+         '현역 아티스트로 활동하며, 오랜 시간 가르쳐 온 노하우를 함께 갖춘 강사진. 서울예대 · 호원대 · 한양대 출신, 보컬 · 기타 · 드럼 · 베이스 · 피아노 · 미디 · 작곡 1:1 레슨.',
          sec_teachers, extra_body=FILTER_JS, hide_first=True)
 sub_page('lesson', 'LESSON', '1:1 레슨과<br>단체 수업, 레슨비.',
          '에녹실용음악학원 시흥점 레슨 과정과 레슨비. 입시 · 취미 · 성인 · 전문 과정, 1:1 레슨과 합주 · 화성학 · 미디작곡 단체 수업. 레슨비 전체 공개.',
