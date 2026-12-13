@@ -27,7 +27,7 @@ llms = f"""# {B['name']} ({B['nameEn']})
 
 ## 수강생 후기 (네이버 플레이스 방문자 리뷰 {len(REVS)}개 기준)
 - 자주 나온 말: {', '.join(f'{t}({n})' for t, n in TAGS[:8])}
-{chr(10).join('- "' + (r['text'] if len(r['text']) < 140 else r['text'][:137] + '…') + '" — ' + (rev_meta(r) or '수강생') for r in REVS if len(r['text']) > 40)}
+{chr(10).join('- "' + (r['text'] if len(r['text']) < 140 else r['text'][:137] + '…') + '" — ' + ' · '.join(x for x in (r.get('author'), rev_meta(r)) if x) or '수강생' for r in REVS if len(r['text']) > 40)}
 - 전체 후기: [수강생 후기]({U}reviews/) · [네이버 플레이스]({REV_PLACE})
 
 ## 기본 정보

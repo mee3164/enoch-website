@@ -18,7 +18,7 @@ def rev_card(r):
     meta = rev_meta(r)
     tags = ''.join(f'<i>{e(t)}</i>' for t in r['tags'][:3])
     return (f'<figure class="rv"><blockquote>{e(r["text"])}</blockquote>'
-            f'<figcaption>{(e(meta) + " · ") if meta else ""}{e(REV["source"])}</figcaption>'
+            f'<figcaption>{(e(r.get("author")) + " · ") if r.get("author") else ""}{(e(meta) + " · ") if meta else ""}{e(REV["source"])}</figcaption>'
             f'{"<p class=rt>" + tags + "</p>" if tags else ""}</figure>')
 
 
@@ -61,7 +61,7 @@ v_body = f"""<div class="wrap">
 <p class="crumb"><a href="../">HOME</a> / REVIEWS</p>
 <p class="en">REVIEWS</p>
 <h1>수강생이 직접<br>남긴 말.</h1>
-<p class="lead">네이버 플레이스 방문자 리뷰에서 옮겼습니다. 작성자 아이디는 지우고, 학원이 고친 문장은 없어요. 일부 긴 문장만 '…'로 줄였습니다.</p>
+<p class="lead">네이버 플레이스 방문자 리뷰에서 옮겼습니다. 작성자 아이디는 네이버에 보이는 그대로 두고, 학원이 고친 문장은 없어요. 일부 긴 문장만 '…'로 줄였습니다.</p>
 <p class="gt" style="margin-top:26px">자주 나온 말 · KEYWORDS<span>후기 {len(REVS)}개 기준</span></p>
 <div class="tagcloud">{tagcloud}</div>
 <div class="hcta"><a class="pri" href="{e(REV_PLACE)}" target="_blank" rel="noopener">네이버 플레이스에서 전체 후기 보기</a><a class="sec2" href="#contact">상담 예약</a></div>
