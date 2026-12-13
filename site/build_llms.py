@@ -1,0 +1,65 @@
+# AI 안내 파일 → dist/llms.txt (llmstxt.org 형식) + 합격자 페이지 구조화 데이터 보강
+# build.py 마지막에서 build_admission.py 다음에 exec로 실행된다. 내용은 brand.json · prices.json · 합격 명단에서 자동으로 만든다.
+U = SITE_URL or '/'
+
+
+def y_summary(y):
+    rows = y['rows']
+    fin = sorted({r['school'] for r in rows if r['stage'] == '최종 합격'})
+    allp = sorted({r['school'] for r in rows if r['stage'] != '1단계 합격'})
+    first = sorted({r['school'] for r in rows if r['stage'] == '1단계 합격'} - set(allp))
+    s = f"- {y['year']}학년도: 합격 {count(rows)}건"
+    if allp:
+        s += ' — ' + ', '.join(allp)
+    if first:
+        s += ' / 1단계 합격: ' + ', '.join(first)
+    return s
+
+
+price_lines = '\n'.join(f"- {r['name']}{(' (' + r['extra'] + ')') if r['extra'] else ''}: {r['price']}" for r in PRICE['private'] + PRICE['group'])
+subj_lines = ', '.join(f'{SUBJ_KO[s]}({s})' for s in subjects)
+llms = f"""# {B['name']} ({B['nameEn']})
+
+> 경기도 시흥시 대야역 인근 실용음악학원. 취미관(70평)과 입시관(130평)을 나눠 운영하며, 실용음악 예술고등학교 · 예술대학 입시와 취미 · 성인 레슨을 합니다. {YEAR_SPAN}학년도 합격 명단에 대학교 {len(UNI_ALL)}곳, 예술고등학교 {len(HIGH_ALL)}곳이 있습니다. 시그니처: "{B['signature']}"
+
+## 기본 정보
+- 주소: {B['address']}
+- 전화: {B['phone']}
+- 운영시간: {B['hours']}
+- 오시는 길: {B['directions']}
+- 과목: {subj_lines}
+- 과정: 입시 · 취미 · 성인 · 전문. 모든 과정 1:1 개인 레슨 + 합주 · 화성학 · 미디작곡 단체 수업
+- 규모: 강사 20명 이상, 취미관 70평 · 입시관 130평 (캠퍼스 분리 운영)
+- 연습실: 학원 안 연습실 25개 (40분 이상 레슨 수강생은 무료). 입시반은 전공 · 성별로 나눈 전용 스튜디오 4곳
+- 입시: 시험장에서도 연습한 만큼 연주할 수 있도록, 주기적으로 모의고사를 진행합니다
+- 체험수업: 네이버 플레이스에서 예약 / 방문 상담: 네이버 톡톡 · 카카오톡 채널 · 전화
+
+## 교육 원칙
+- 진도보다 이해를 먼저 봅니다. (Understanding before progress.)
+- 같은 곡도, 사람마다 다르게 가르칩니다. (The same song, taught differently to each person.)
+- 기본은 건너뛰지 않습니다. (We don't skip the basics.)
+
+## 레슨비 ({PRICE['basis']})
+{price_lines}
+
+## 합격 실적 (학원 게시 명단 기준, 이름 비공개)
+{chr(10).join(y_summary(y) for y in YEARS)}
+
+## 페이지
+- [홈]({U}): 학원 소개, 강사, 레슨비, 공간, 자주 묻는 질문, 오시는 길
+- [실용음악 입시]({U}admission/): 입시관, 전용 스튜디오, 전공별 합격 학교, 입시 자주 묻는 질문
+- [합격자 명단]({U}results/): {YEAR_SPAN}학년도 연도별 · 학교별 · 전공별 합격 명단
+{chr(10).join(f'- [{SUBJ_KO[s]} 레슨]({U}{SLUG[s]}/)' for s in subjects)}
+"""
+open(os.path.join(DIST, 'llms.txt'), 'w', encoding='utf-8').write(llms)
+
+# 합격자 페이지: 연도별 합격 학교를 ItemList 구조화 데이터로 추가
+ld_res = {"@context": "https://schema.org", "@type": "ItemList", "name": f"{B['name']} 연도별 합격 실적 ({YEAR_SPAN})",
+          "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": f"{y['year']}학년도 합격 {count(y['rows'])}건",
+                               "description": y_summary(y)[2:]} for i, y in enumerate(YEARS)]}
+rp = os.path.join(DIST, 'results', 'index.html')
+html_r = open(rp, encoding='utf-8').read()
+if '"ItemList"' not in html_r:
+    html_r = html_r.replace('<style>', f'<script type="application/ld+json">{json.dumps(ld_res, ensure_ascii=False)}</script>\n<style>', 1)
+    open(rp, 'w', encoding='utf-8').write(html_r)
+print('llms.txt', len(llms), 'chars')
