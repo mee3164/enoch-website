@@ -130,7 +130,7 @@ r_body = f"""<div class="wrap">
 <p class="lead">예술고등학교부터 실용음악 대학까지. 해마다 나온 합격을, 연도별로 모두 옮겨 둡니다.</p>
 <ul class="rstats"><li><b>{N_TOTAL}+</b><span>합격 (명단 기준)</span></li><li><b>{N_UNIV}</b><span>대학교</span></li><li><b>{N_HIGH}</b><span>예술고등학교</span></li></ul>
 <p class="rnote">1단계 합격과 최종 합격은 나눠 적고, 포스터 · 통지서로 확인된 최종 합격만 검은 표시를 붙였습니다. 이름은 가운데 글자를 가립니다. 한 사람이 여러 학교에 합격하면 학교마다 적어요.</p>
-<div class="hcta"><a class="pri" href="{TRIAL_URL}" target="_blank" rel="noopener">입시 상담 예약</a><a class="sec2" href="../#space">입시관 보기</a></div>
+<div class="hcta"><a class="pri" href="{TRIAL_URL}" target="_blank" rel="noopener">입시 상담 예약</a><a class="sec2" href="../admission/">입시 과정 보기</a></div>
 </section>
 {''.join(year_html(y) for y in YEARS)}
 {sec_contact.replace(label('09', 'CONTACT'), label('', 'CONTACT'))}
