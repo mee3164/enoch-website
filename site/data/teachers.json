@@ -243,5 +243,23 @@
       "Louis Vuitton × VOGUE SFX 참여",
       "Tocobo 「in my sunera」 SFX 참여"
     ]
+  },
+  {
+    "id": "jominji",
+    "nameKo": "조민지",
+    "nameEn": "JO MIN JI",
+    "subject": "작곡 · Piano · 화성학",
+    "photo": "images/강사/조민지_01.png",
+    "focus": [
+      0.52,
+      0.5
+    ],
+    "zoom": 1.6,
+    "career": [
+      "서울예술대학교 작곡전공 졸업",
+      "실기교사 교원자격증 취득",
+      "cobb 「계단」 작곡",
+      "자작곡 공연"
+    ]
   }
 ]
