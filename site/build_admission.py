@@ -88,8 +88,7 @@ A_CSS = R_CSS + """
 
 a_url = (SITE_URL + 'admission/') if SITE_URL else ''
 a_title = '시흥 실용음악 입시학원 | 에녹실용음악학원 시흥점 입시관 · 예고 · 대학 입시'
-a_desc = (f'시흥 대야역 실용음악 입시. 130평 입시관, 입시반 전용 스튜디오 4곳, 1:1 레슨 + 합주 · 화성학 · 미디작곡 단체 수업, 주기적 모의고사. '
-          f'{YEAR_SPAN}학년도 대학교 {len(UNI_ALL)}곳 · 예술고등학교 {len(HIGH_ALL)}곳 합격.')
+a_desc = ('시흥 대야역 실용음악 입시. 서울예술대 · 동아방송예술대 최종 합격, 호원대 5년 연속 합격, 서경대 · 한양대 · 경희대 · 홍익대 · 백석예술대 · 여주대 합격. 130평 입시관, 입시반 전용 스튜디오 4곳, 주기적 모의고사.')
 ld_a = [
     {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "에녹실용음악학원", "item": SITE_URL or "../"},
@@ -114,7 +113,7 @@ a_body = f"""<div class="wrap">
 <div class="hcta"><a class="pri" href="#contact">입시 상담 예약</a><a class="sec2" href="../results/">합격자 명단 보기</a></div>
 </section>
 <section id="keys" class="sec">{label('', 'KEY SCHOOLS')}<h2>많이 찾는 학교에서,<br>해마다 이름이 나옵니다.</h2>
-<p class="lead">서울예술대 · 동아방송예술대 최종 합격, 호원대 5년 연속 합격(2022–2026). 홍익대 · 한양대 · 서경대 · 경희대에서도 1단계와 최종 합격이 이어졌습니다.</p>
+<p class="lead">서울예술대 · 동아방송예술대 최종 합격, 호원대 5년 연속 합격(2022–2026). 서경대 · 한양대 · 경희대 · 홍익대에서도 1단계와 최종 합격이 이어졌고, 백석예술대 · 여주대는 해마다 합격생이 나옵니다.</p>
 {KEY_HTML}
 <div class="hcta one"><a class="sec2" href="../results/">학교별 명단 보기 →</a></div>
 </section>

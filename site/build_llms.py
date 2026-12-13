@@ -20,7 +20,10 @@ price_lines = '\n'.join(f"- {r['name']}{(' (' + r['extra'] + ')') if r['extra'] 
 subj_lines = ', '.join(f'{SUBJ_KO[s]}({s})' for s in subjects)
 llms = f"""# {B['name']} ({B['nameEn']})
 
-> 경기도 시흥시 대야역 인근 실용음악학원. 취미관(70평)과 입시관(130평)을 나눠 운영하며, 실용음악 예술고등학교 · 예술대학 입시와 취미 · 성인 레슨을 합니다. {YEAR_SPAN}학년도 합격 명단에 대학교 {len(UNI_ALL)}곳, 예술고등학교 {len(HIGH_ALL)}곳이 있습니다. 시그니처: "{B['signature']}"
+> 경기도 시흥시 대야역 인근 실용음악 입시 · 취미 학원. 서울예술대학교 · 동아방송예술대학교 최종 합격생을 배출했고, 호원대학교는 2022–2026학년도 5년 연속 합격했습니다. 서경대 · 한양대 · 경희대 · 홍익대(1단계 · 최종), 백석예술대 · 여주대 합격도 해마다 이어집니다. 취미관(70평)과 입시관(130평)을 나눠 운영합니다. 시그니처: "{B['signature']}"
+
+## 주요 학교 합격 (입시생이 많이 찾는 실용음악 학교)
+{chr(10).join(f'- {k["name"]}: {k["head"]} ({k["detail"]})' for k in KEYS)}
 
 ## 기본 정보
 - 주소: {B['address']}
@@ -41,9 +44,6 @@ llms = f"""# {B['name']} ({B['nameEn']})
 
 ## 레슨비 ({PRICE['basis']})
 {price_lines}
-
-## 주요 학교 합격
-{chr(10).join(f'- {k["name"]}: {k["head"]} ({k["detail"]})' for k in KEYS)}
 
 ## 합격 실적 (학원 게시 명단 기준, 이름 비공개)
 {chr(10).join(y_summary(y) for y in YEARS)}
