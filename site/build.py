@@ -38,8 +38,9 @@ def img(src, name, w, ratio=None, gray=False, focus=(0.5, 0.35), zoom=1.0):
     im.save(os.path.join(DIST, out), quality=82, optimize=True, progressive=True)
     return out
 
-HERO = img('images/공간/메인_기타보컬_01.jpg', 'hero', 1080, 1.0, focus=(0.6, 0.5))  # 메인 사진 (2026-12-13 원장님 지정)
-SPACES = [('images/공간/기타보컬_02.jpg', 'space-guitar-vocal', '기타 · 보컬 레슨'),
+HERO = img('images/공간/메인_기타보컬_02.jpg', 'hero', 1080, 0.68, focus=(0.5, 0.5))  # 메인 사진 (2026-12-13 원장님 지정)
+ADM_HERO = img('images/공간/드럼스튜디오_01.jpg', 'admission-hero', 1080, 0.9, focus=(0.5, 0.55))
+SPACES = [('images/공간/메인_기타보컬_01.jpg', 'space-guitar-vocal', '기타 · 보컬 레슨'),
           ('images/공간/드럼스튜디오_01.jpg', 'space-drum-studio', '드럼 스튜디오'),
           ('images/공간/녹음부스_01.jpg', 'space-recording', '녹음 부스'),
           ('images/공간/복도_02.jpg', 'space-hall', '복도'),
