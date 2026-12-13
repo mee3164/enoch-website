@@ -473,3 +473,6 @@ exec(open(os.path.join(HERE, 'build_reviews.py'), encoding='utf-8').read())
 
 # AI 안내 파일 (llms.txt)
 exec(open(os.path.join(HERE, 'build_llms.py'), encoding='utf-8').read())
+
+# 클릭형 첫 화면 + 메뉴별 페이지 (맨 마지막)
+exec(open(os.path.join(HERE, 'build_home.py'), encoding='utf-8').read())

@@ -181,6 +181,13 @@ footer .small{font-size:12px;color:#999;line-height:1.8;border-top:1px solid #33
  #why>.label,#teach>.label{grid-column:1/-1}#why>h2,#teach>h2{grid-column:1}#why>*:not(.label):not(h2){grid-column:2}
  #teach>.tgrid{grid-column:1/-1}
 }
+
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .45s ease both}
+::view-transition-new(root){animation:vt-in .65s cubic-bezier(.7,0,.2,1) both}
+@keyframes vt-out{to{opacity:.4;transform:scale(.97)}}
+@keyframes vt-in{from{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
 </style>
 </head>
 <body>
