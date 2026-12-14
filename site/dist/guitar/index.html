@@ -304,6 +304,37 @@ footer{padding-bottom:110px}
 }
 @media (min-width:900px) and (max-width:1240px){.v-end .b{margin-left:0}}
 
+.mg{background:var(--iv);color:#111;border-bottom:1px solid #111}
+.mg-bar{display:flex;justify-content:space-between;padding:10px 20px;background:#111;color:var(--iv);font-family:var(--mono);font-size:10px;letter-spacing:.22em}
+.mg-grid{padding:26px 20px 0}
+.mg-crumb{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--gy)}.mg-crumb a{text-decoration:none}
+.mg-en{font-family:"Helvetica Neue",Helvetica,Arial,P,sans-serif;font-weight:700;font-size:min(21vw,150px);letter-spacing:-.055em;line-height:.85;margin:18px 0 6px}
+.mg h1{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.06em;color:#55524d;padding-bottom:18px;border-bottom:1px solid #111}
+.mg-title{font-size:30px;font-weight:700;letter-spacing:-.035em;line-height:1.25;margin-top:22px}
+.mg-lead{font-size:15px;font-weight:300;line-height:1.7;color:#3d3a35;margin-top:10px}
+.mg-spec{display:grid;grid-template-columns:64px 1fr;margin-top:24px;border-top:1px solid #111}
+.mg-spec dt,.mg-spec dd{padding:10px 0;border-bottom:1px solid var(--ln);font-size:14px}
+.mg-spec dt{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--gy);padding-top:12px}
+.mg-btn{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;margin-top:20px}
+.mg-btn a{display:flex;align-items:center;justify-content:center;height:52px;border:1px solid #111;font-weight:700;font-size:15px;text-decoration:none}
+.mg-btn a.pri{background:#111;color:var(--iv)}
+.mg-ph{margin:24px 0 0}
+.mg-ph img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;filter:saturate(.85)}
+.mg-ph figcaption{display:flex;gap:12px;padding:8px 0 0;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--gy)}
+.mg-ph figcaption span{color:#111}
+.mg-toc{list-style:none;display:grid;grid-template-columns:1fr 1fr;margin:28px 20px 0;border-top:1px solid #111}
+.mg-toc li{border-bottom:1px solid var(--ln)}.mg-toc li:nth-child(odd){border-right:1px solid var(--ln)}
+.mg-toc a{display:block;padding:12px 10px;font-size:14px;text-decoration:none}.mg-toc li:nth-child(odd) a{padding-left:0}
+.mg-toc span{font-family:var(--mono);font-size:10px;color:var(--gy);margin-right:8px}
+@media (min-width:900px){
+ .mg-bar{padding:10px 56px}
+ .mg-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"a p" "b p";column-gap:64px;padding:48px 56px 0;max-width:1240px;margin:0 auto;align-items:start}
+ .mg-a{grid-area:a}.mg-b{grid-area:b}.mg-ph{grid-area:p;margin:0}
+ .mg-en{font-size:150px}.mg-title{font-size:44px}
+ .mg-toc{grid-template-columns:repeat(8,1fr);max-width:1128px;margin:48px auto 0}
+ .mg-toc li{border-right:1px solid var(--ln)}.mg-toc li:last-child{border-right:0}.mg-toc a,.mg-toc li:nth-child(odd) a{padding:14px 12px}
+}
+
 @view-transition{navigation:auto}
 ::view-transition-old(root){animation:vt-out .45s ease both}
 ::view-transition-new(root){animation:vt-in .65s cubic-bezier(.7,0,.2,1) both}
@@ -315,18 +346,24 @@ footer{padding-bottom:110px}
 <body>
 <div class="wrap">
 <header><a href="../">← ENOCH MUSIC ACADEMY</a><a href="#location">상담 →</a></header>
-<nav class="switch"><a href="#program">과정</a><a href="#why">수업 방식</a><a href="#faculty">강사진</a><a href="#story">후기 · 합격</a><a href="#facility">공간</a><a href="#location">오시는 길</a></nav>
 <main>
-<section class="v-hero">
-<img class="bg" src="../img/g-hero.webp" alt="에녹실용음악학원 시흥점 기타 레슨실의 일렉 · 어쿠스틱 기타와 앰프" width="1200" height="1800" fetchpriority="high">
-<div class="in">
-<p class="kick">SIHEUNG GUITAR ACADEMY</p>
+<section class="mg">
+<div class="mg-bar"><span>LESSON GUIDE</span><span>02 — GUITAR</span></div>
+<div class="mg-grid">
+<div class="mg-a">
+<p class="mg-crumb"><a href="../">HOME</a> / <a href="../lesson/">LESSON</a> / GUITAR</p>
+<p class="mg-en">GUITAR</p>
 <h1>시흥 기타학원, ENOCH 1:1 기타레슨</h1>
-<p class="disp">코드 하나에서,<br>한 곡까지.</p>
-<p class="sub">취미부터 입시까지,<br>나에게 맞는 방식으로 배우는 1:1 기타 레슨.</p>
-<div class="btns"><a class="pri" href="https://booking.naver.com/booking/6/bizes/387434" target="_blank" rel="noopener">체험수업 예약</a><a href="https://pf.kakao.com/_wpDYj/chat" target="_blank" rel="noopener">기타 상담</a></div>
-<p class="foot"><b>ENOCH MUSIC ACADEMY</b><span>SIHEUNG · EUNHAENG-DONG</span></p>
+<p class="mg-title">코드 하나에서,<br>한 곡까지.</p>
+<p class="mg-lead">처음 기타를 잡는 성인부터 호원대 · 백석예대 합격생까지, 모두 1:1 레슨으로.</p>
 </div>
+<figure class="mg-ph"><img src="../img/g-hero.webp" alt="에녹실용음악학원 시흥점 기타 레슨실의 일렉 · 어쿠스틱 기타와 앰프" width="1200" height="1800" fetchpriority="high" style="object-position:50% 55%"><figcaption><span>FIG. 02</span>ENOCH GUITAR LESSON</figcaption></figure>
+<div class="mg-b">
+<dl class="mg-spec"><dt>대상</dt><dd>입문 · 성인 취미 · 실용음악과 입시 · 전문</dd><dt>수업</dt><dd>1:1 개인 레슨</dd><dt>함께</dt><dd>합주 · 화성학 · 미디작곡 단체 수업</dd><dt>연습실</dt><dd>25개 · 수강생 매일 1시간 무료</dd><dt>강사</dt><dd>기타 강사 3명</dd><dt>합격</dt><dd>호원대 · 백석예술대 최종 합격 외</dd><dt>위치</dt><dd>대야역 도보 10–15분 · 호정빌딩 2층</dd></dl>
+<div class="mg-btn"><a class="pri" href="https://booking.naver.com/booking/6/bizes/387434" target="_blank" rel="noopener">체험수업 예약 →</a><a href="https://pf.kakao.com/_wpDYj/chat" target="_blank" rel="noopener">기타 상담</a></div>
+</div>
+</div>
+<ol class="mg-toc"><li><a href="#intro"><span>01</span>소개</a></li><li><a href="#program"><span>02</span>과정</a></li><li><a href="#why"><span>03</span>수업 방식</a></li><li><a href="#process"><span>04</span>수업 과정</a></li><li><a href="#faculty"><span>05</span>강사진</a></li><li><a href="#story"><span>06</span>후기 · 합격</a></li><li><a href="#facility"><span>07</span>시설</a></li><li><a href="#location"><span>08</span>오시는 길</a></li></ol>
 </section><section class="v-sec" id="intro">
 <p class="v-k"><span>01</span>INTRODUCTION</p>
 <p class="v-eye">시흥 은행동 기타학원 ENOCH</p>

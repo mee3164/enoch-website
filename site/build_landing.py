@@ -22,8 +22,8 @@ LANDINGS = [
         keywords='시흥 보컬학원, 은행동 보컬학원, 시흥 보컬레슨, 시흥 성인 보컬학원, 실용음악 보컬 입시, 대야역 보컬',
         hero=('images/학생/보컬메인_01.jpg', 800, None, (0.5, 0.5)),  # 2026 국제예대 합격생 (원장님 지정, 사진 속 글귀는 잘라냄)
         hero_alt='에녹실용음악학원 시흥점 보컬 수강생이 기타를 치며 노래하는 모습', hero_pos=('54% 0', '50% 20%'),
-        h1='시흥 보컬학원, ENOCH 1:1 보컬레슨', disp='나만의 진짜<br>목소리를 찾는 곳.',
-        sub='취미부터 입시까지,<br>나에게 맞는 방식으로 배우는 1:1 보컬 레슨.',
+        h1='시흥 보컬학원, ENOCH 1:1 보컬레슨', disp='같은 노래도,<br>목소리마다 다르게.',
+        sub='처음 노래를 배우는 성인부터 서울예대 · 동아방송예대 합격생까지, 모두 1:1 레슨으로.', ph_pos='52% 10%',
         intro_h2='노래를 배우는 이유는<br>모두 다릅니다.',
         intro=['누군가는 노래를 더 잘 부르고 싶어서, 누군가는 오랫동안 꿈꿔 온 음악을 시작하기 위해, 누군가는 실용음악과 입시라는 목표를 향해 이곳을 찾습니다.',
                'ENOCH은 정해진 방식에 사람을 맞추기보다, 각자의 목소리와 목표에 맞춰 수업을 설계해요.'],
@@ -64,7 +64,7 @@ LANDINGS = [
         hero=('images/공간/기타존_01.jpg', 1200, 1.5, (0.5, 0.55)),
         hero_alt='에녹실용음악학원 시흥점 기타 레슨실의 일렉 · 어쿠스틱 기타와 앰프', hero_pos=('50% 50%', '50% 60%'),
         h1='시흥 기타학원, ENOCH 1:1 기타레슨', disp='코드 하나에서,<br>한 곡까지.',
-        sub='취미부터 입시까지,<br>나에게 맞는 방식으로 배우는 1:1 기타 레슨.',
+        sub='처음 기타를 잡는 성인부터 호원대 · 백석예대 합격생까지, 모두 1:1 레슨으로.', ph_pos='50% 55%',
         intro_h2='기타를 배우는 이유는<br>모두 다릅니다.',
         intro=['누군가는 좋아하는 노래를 직접 연주해 보고 싶어서, 누군가는 오래 미뤄 둔 악기를 다시 잡기 위해, 누군가는 실용음악과 입시라는 목표를 향해 이곳을 찾습니다.',
                'ENOCH은 정해진 진도에 사람을 맞추기보다, 각자의 손과 목표에 맞춰 수업을 설계해요.'],
@@ -105,7 +105,7 @@ LANDINGS = [
         hero=('images/공간/드럼룸_01.jpg', 1200, 1.5, (0.5, 0.6)),
         hero_alt='에녹실용음악학원 시흥점 드럼 레슨실의 드럼 세트와 마이크', hero_pos=('50% 50%', '50% 60%'),
         h1='시흥 드럼학원, ENOCH 1:1 드럼레슨', disp='곡 전체를<br>움직이는 박.',
-        sub='취미부터 입시까지,<br>나에게 맞는 방식으로 배우는 1:1 드럼 레슨.',
+        sub='처음 스틱을 잡는 성인부터 경희대 합격생까지, 모두 1:1 레슨으로.', ph_pos='50% 60%',
         intro_h2='드럼을 배우는 이유는<br>모두 다릅니다.',
         intro=['누군가는 좋아하는 곡에 맞춰 직접 쳐 보고 싶어서, 누군가는 오래 미뤄 둔 악기를 시작하기 위해, 누군가는 실용음악과 입시라는 목표를 향해 이곳을 찾습니다.',
                'ENOCH은 정해진 진도에 사람을 맞추기보다, 각자의 박과 목표에 맞춰 수업을 설계해요.'],
@@ -292,6 +292,37 @@ footer{padding-bottom:110px}
  .v-end{padding:150px 56px 160px}.v-end>*{max-width:1128px;margin-left:auto;margin-right:auto;display:block}.v-end .b{display:inline-flex;margin-left:calc((100% - 1128px)/2)}
 }
 @media (min-width:900px) and (max-width:1240px){.v-end .b{margin-left:0}}
+
+.mg{background:var(--iv);color:#111;border-bottom:1px solid #111}
+.mg-bar{display:flex;justify-content:space-between;padding:10px 20px;background:#111;color:var(--iv);font-family:var(--mono);font-size:10px;letter-spacing:.22em}
+.mg-grid{padding:26px 20px 0}
+.mg-crumb{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--gy)}.mg-crumb a{text-decoration:none}
+.mg-en{font-family:"Helvetica Neue",Helvetica,Arial,P,sans-serif;font-weight:700;font-size:min(21vw,150px);letter-spacing:-.055em;line-height:.85;margin:18px 0 6px}
+.mg h1{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.06em;color:#55524d;padding-bottom:18px;border-bottom:1px solid #111}
+.mg-title{font-size:30px;font-weight:700;letter-spacing:-.035em;line-height:1.25;margin-top:22px}
+.mg-lead{font-size:15px;font-weight:300;line-height:1.7;color:#3d3a35;margin-top:10px}
+.mg-spec{display:grid;grid-template-columns:64px 1fr;margin-top:24px;border-top:1px solid #111}
+.mg-spec dt,.mg-spec dd{padding:10px 0;border-bottom:1px solid var(--ln);font-size:14px}
+.mg-spec dt{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--gy);padding-top:12px}
+.mg-btn{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;margin-top:20px}
+.mg-btn a{display:flex;align-items:center;justify-content:center;height:52px;border:1px solid #111;font-weight:700;font-size:15px;text-decoration:none}
+.mg-btn a.pri{background:#111;color:var(--iv)}
+.mg-ph{margin:24px 0 0}
+.mg-ph img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;filter:saturate(.85)}
+.mg-ph figcaption{display:flex;gap:12px;padding:8px 0 0;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--gy)}
+.mg-ph figcaption span{color:#111}
+.mg-toc{list-style:none;display:grid;grid-template-columns:1fr 1fr;margin:28px 20px 0;border-top:1px solid #111}
+.mg-toc li{border-bottom:1px solid var(--ln)}.mg-toc li:nth-child(odd){border-right:1px solid var(--ln)}
+.mg-toc a{display:block;padding:12px 10px;font-size:14px;text-decoration:none}.mg-toc li:nth-child(odd) a{padding-left:0}
+.mg-toc span{font-family:var(--mono);font-size:10px;color:var(--gy);margin-right:8px}
+@media (min-width:900px){
+ .mg-bar{padding:10px 56px}
+ .mg-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"a p" "b p";column-gap:64px;padding:48px 56px 0;max-width:1240px;margin:0 auto;align-items:start}
+ .mg-a{grid-area:a}.mg-b{grid-area:b}.mg-ph{grid-area:p;margin:0}
+ .mg-en{font-size:150px}.mg-title{font-size:44px}
+ .mg-toc{grid-template-columns:repeat(8,1fr);max-width:1128px;margin:48px auto 0}
+ .mg-toc li{border-right:1px solid var(--ln)}.mg-toc li:last-child{border-right:0}.mg-toc a,.mg-toc li:nth-child(odd) a{padding:14px 12px}
+}
 """
 
 
@@ -344,16 +375,31 @@ def build_landing(P):
 <p class="v-note">학원이 게시한 합격자 명단에서 {ko} 전공만 옮겼습니다. 1단계 합격과 최종 합격을 나눠 적었어요.</p>
 <p class="v-more"><a href="../results/">연도별 합격자 명단 →</a></p></div>''') if years else '<div></div>'
 
-    secs = f'''<section class="v-hero">
-<img class="bg" src="{HERO_}" alt="{P['hero_alt']}" width="{HERO_SZ[0]}" height="{HERO_SZ[1]}" fetchpriority="high">
-<div class="in">
-<p class="kick">SIHEUNG {en} ACADEMY</p>
+    no = f"{[x['slug'] for x in LANDINGS].index(slug) + 1:02d}"
+    finals = [k for k, t in keys if '최종 합격' in t][:2] or [k for k, _ in keys][:2]
+    spec = [('대상', '입문 · 성인 취미 · 실용음악과 입시 · 전문'), ('수업', '1:1 개인 레슨'), ('함께', '합주 · 화성학 · 미디작곡 단체 수업'),
+            ('연습실', '25개 · 수강생 매일 1시간 무료'), ('강사', f'{ko} 강사 {len(TS)}명' if len(TS) > 1 else f"{TS[0]['nameKo']} 선생님")]
+    if finals:
+        spec.append(('합격', ' · '.join(finals) + (' 최종 합격' if any('최종 합격' in t for _, t in keys) else ' 합격') + ' 외'))
+    spec.append(('위치', '대야역 도보 10–15분 · 호정빌딩 2층'))
+    toc = [('intro', '소개'), ('program', '과정'), ('why', '수업 방식'), ('process', '수업 과정'), ('faculty', '강사진'), ('story', '후기 · 합격'), ('facility', '시설'), ('location', '오시는 길')]
+    secs = f'''<section class="mg">
+<div class="mg-bar"><span>LESSON GUIDE</span><span>{no} — {en}</span></div>
+<div class="mg-grid">
+<div class="mg-a">
+<p class="mg-crumb"><a href="../">HOME</a> / <a href="../lesson/">LESSON</a> / {en}</p>
+<p class="mg-en">{en}</p>
 <h1>{P['h1']}</h1>
-<p class="disp">{P['disp']}</p>
-<p class="sub">{P['sub']}</p>
-<div class="btns"><a class="pri" href="{e(BOOK)}" target="_blank" rel="noopener">체험수업 예약</a><a href="{e(C['kakao'])}" target="_blank" rel="noopener">{ko} 상담</a></div>
-<p class="foot"><b>ENOCH MUSIC ACADEMY</b><span>SIHEUNG · EUNHAENG-DONG</span></p>
+<p class="mg-title">{P['disp']}</p>
+<p class="mg-lead">{P['sub']}</p>
 </div>
+<figure class="mg-ph"><img src="{HERO_}" alt="{P['hero_alt']}" width="{HERO_SZ[0]}" height="{HERO_SZ[1]}" fetchpriority="high" style="object-position:{P.get('ph_pos', '50% 50%')}"><figcaption><span>FIG. {no}</span>ENOCH {en} LESSON</figcaption></figure>
+<div class="mg-b">
+<dl class="mg-spec">{''.join(f'<dt>{k}</dt><dd>{e(v)}</dd>' for k, v in spec)}</dl>
+<div class="mg-btn"><a class="pri" href="{e(BOOK)}" target="_blank" rel="noopener">체험수업 예약 →</a><a href="{e(C['kakao'])}" target="_blank" rel="noopener">{ko} 상담</a></div>
+</div>
+</div>
+<ol class="mg-toc">{''.join(f'<li><a href="#{a_}"><span>0{i + 1}</span>{t_}</a></li>' for i, (a_, t_) in enumerate(toc))}</ol>
 </section><section class="v-sec" id="intro">
 {v_label('01', 'INTRODUCTION')}
 <p class="v-eye">시흥 은행동 {ko}학원 ENOCH</p>
@@ -452,7 +498,6 @@ def build_landing(P):
 <body>
 <div class="wrap">
 <header><a href="../">← ENOCH MUSIC ACADEMY</a><a href="#location">상담 →</a></header>
-<nav class="switch"><a href="#program">과정</a><a href="#why">수업 방식</a><a href="#faculty">강사진</a><a href="#story">후기 · 합격</a><a href="#facility">공간</a><a href="#location">오시는 길</a></nav>
 <main>
 {secs}
 </main>
