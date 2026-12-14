@@ -9,7 +9,10 @@ FILTER_JS = page[page.index("<script>document.querySelectorAll('.filter button')
 
 def fix_links(h):
     return (rel(h).replace('href="admission/"', 'href="../admission/"').replace('href="results/"', 'href="../results/"')
-            .replace('href="reviews/"', 'href="../reviews/"').replace('href="#price"', 'href="../lesson/#price"'))
+            .replace('href="reviews/"', 'href="../reviews/"').replace('href="#price"', 'href="../lesson/#price"')
+            .replace('href="vocal/"', 'href="../vocal/"').replace('href="guitar/"', 'href="../guitar/"').replace('href="drum/"', 'href="../drum/"')
+            .replace('href="bass/"', 'href="../bass/"').replace('href="piano/"', 'href="../piano/"').replace('href="midi/"', 'href="../midi/"')
+            .replace('href="composition/"', 'href="../composition/"'))  # 과목 링크 (2026-12-14 수정: 레슨 페이지에서 깨져 있었음)
 
 
 def sub_page(slug, en, title, desc, inner, extra_head='', extra_body='', hide_first=False):
@@ -54,7 +57,7 @@ def sub_page(slug, en, title, desc, inner, extra_head='', extra_body='', hide_fi
 
 
 MENU = [('admission', '입시', 'ADMISSION'), ('results', '합격 실적', 'RESULTS'), ('teachers', '강사진', 'TEACHERS'),
-        ('lesson', '레슨 · 레슨비', 'LESSON'), ('space', '공간', 'SPACE'), ('reviews', '후기', 'REVIEWS'), ('visit', '오시는 길', 'VISIT')]
+        ('lesson', '레슨 · 레슨비', 'LESSON'), ('vocal', '보컬', 'VOCAL'), ('space', '공간', 'SPACE'), ('reviews', '후기', 'REVIEWS'), ('visit', '오시는 길', 'VISIT')]
 
 # 페이지가 바뀔 때 아래에서 올라오는 화면 전환 (지원 브라우저만)
 VT_CSS = """
@@ -144,6 +147,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .info .k{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--gy)}
 .info h2{font-size:24px;letter-spacing:-.02em;margin:10px 0 12px}
 .info p.l{font-size:14px;line-height:1.75;color:#3d3a35}
+.info .sj{margin-top:14px;font-size:14px;line-height:1.9;color:#3d3a35}.info .sj a{text-decoration:underline;text-underline-offset:3px}
 .info .go{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
 .info .go a{text-align:center;padding:14px 8px;font-size:14px;font-weight:700;border:1px solid #111}
 .info .go a:first-child{background:#111;color:var(--iv)}
@@ -183,6 +187,7 @@ home = f"""{head}<style>{fonts}{HOME_CSS}{VT_CSS}</style>
  <p class="k">ABOUT · 에녹실용음악학원 시흥점</p>
  <h2>시흥 · 대야역 실용음악학원</h2>
  <p class="l">취미관(70평)과 입시관(130평)을 나눠 운영합니다. 보컬 · 기타 · 드럼 · 베이스 · 피아노 · 미디 · 작곡, 모든 과정 1:1 레슨에 합주 · 화성학 · 미디작곡 단체 수업. 서울예술대 · 동아방송예술대 최종 합격, 호원대 5년 연속 합격. 수강생은 연습실 25개를 매일 1시간 무료로 씁니다.</p>
+ <p class="sj">과목별 레슨 · {' · '.join(f'<a href="{SLUG[x]}/">' + ('시흥 보컬 레슨' if x == 'Vocal' else SUBJ_KO[x]) + '</a>' for x in subjects)}</p>
  <div class="go"><a href="{e(C.get('naverPlace') or C['naverMap'])}" target="_blank" rel="noopener">체험수업 예약</a><a href="{e(C['kakao'])}" target="_blank" rel="noopener">카카오톡 상담</a></div>
  <div class="faq">{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)}</div>
  <p class="addr">{e(B['name'])} · {e(B['address'])} · {e(B['phone'])}<br>{e(B['hours'])} · {e(B['directions'])}</p>
