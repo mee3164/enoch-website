@@ -476,3 +476,6 @@ exec(open(os.path.join(HERE, 'build_llms.py'), encoding='utf-8').read())
 
 # 클릭형 첫 화면 + 메뉴별 페이지 (맨 마지막)
 exec(open(os.path.join(HERE, 'build_home.py'), encoding='utf-8').read())
+
+# 보컬 전용 랜딩페이지 (vocal/ 덮어쓰기, 2026-12-14)
+exec(open(os.path.join(HERE, 'build_vocal.py'), encoding='utf-8').read())
