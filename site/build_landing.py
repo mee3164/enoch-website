@@ -808,7 +808,8 @@ def build_landing(P):
         if RV:
             sec += f"\n### {ko} 수강생 후기 (네이버 플레이스)\n{vl}\n"
         l = l.replace('## 기본 정보', sec + '\n## 기본 정보', 1)
-        l = l.replace(f'- [{ko} 레슨]({U}{slug}/)\n', f"- [{ko} 레슨]({U}{slug}/): {P['llm_link']}\n", 1)
+        import re as _re
+        l = _re.sub(r'- \[[^\]]*\]\(' + _re.escape(f'{U}{slug}/') + r'\)\n', lambda _m: f"- [{ko} 레슨]({U}{slug}/): {P['llm_link']}\n", l, count=1)
         open(lp, 'w', encoding='utf-8').write(l)
     return len(TS), len(RV), len(keys)
 
