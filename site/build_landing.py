@@ -11,6 +11,14 @@ WHY_COMMON = [('1:1 PERSONAL LESSON', '모든 수업은 한 사람의 목표와 
               None,  # 과목별 강사진 문장
               ('PRACTICE ENVIRONMENT', '학원 안 연습실 25개, 수강생은 매일 1시간 무료. 입시반은 전공별 전용 스튜디오를 따로 씁니다.'),
               ('MUSIC EDUCATION SYSTEM', '1:1 레슨과 함께 합주 · 화성학 · 미디작곡 단체 수업을 이어서 들을 수 있어요.')]
+FAQ_COMMON = [
+    ('레슨은 한 번에 몇 분인가요?', '기초 입문은 30분, 취미 · 성인 레슨은 50분이에요. 모두 월 4회 기준입니다. 과정별 레슨비는 레슨비 표에 모두 공개해 두었어요.'),
+    ('성인도 배울 수 있나요? 나이 제한이 있나요?', '모든 연령을 대상으로 합니다. 취미 50분 레슨은 주니어반 · 학생반 · 성인반으로 나뉘어 있어요.'),
+    ('레슨 없는 날에도 연습할 수 있나요?', '수강생은 학원 연습실을 매일 1시간 무료로 이용할 수 있습니다. 운영시간 안에 이용해요.'),
+    ('체험수업은 어떻게 예약하나요?', '네이버 플레이스에서 체험수업을 예약할 수 있습니다.'),
+    ('상담은 어떻게 받나요?', '방문 상담은 네이버 톡톡 · 카카오톡 채널 · 전화(031 315 3666)로 예약할 수 있어요.'),
+    ('운영시간은 어떻게 되나요?', '평일 13:00–22:00, 토요일 10:00–18:00, 일요일 휴무입니다.'),
+]
 KEY_FULL = [('서울예술대학교', '서울예술대'), ('동아방송예술대학교', '동아방송예술대'), ('호원대학교', '호원대'), ('서경대학교', '서경대'),
             ('한양대학교', '한양대 · ERICA'), ('경희대학교', '경희대'), ('홍익대학교', '홍익대'), ('백석예술대학교', '백석예술대'), ('여주대학교', '여주대')]
 
@@ -23,7 +31,7 @@ LANDINGS = [
         hero=('images/학생/보컬메인_01.jpg', 800, None, (0.5, 0.5)),  # 2026 국제예대 합격생 (원장님 지정, 사진 속 글귀는 잘라냄)
         hero_alt='에녹실용음악학원 시흥점 보컬 수강생이 기타를 치며 노래하는 모습', hero_pos=('54% 0', '50% 20%'),
         h1='시흥 보컬학원, ENOCH 1:1 보컬레슨', disp='같은 노래도,<br>목소리마다 다르게.',
-        sub='처음 노래를 배우는 성인부터 서울예대 · 동아방송예대 합격생까지, 모두 1:1 레슨으로.', ph_pos='52% 10%',
+        sub='처음 노래를 배우는 성인부터 실용음악과 입시생까지, 모두 1:1 레슨으로.', ph_pos='52% 10%',
         intro_h2='노래를 배우는 이유는<br>모두 다릅니다.',
         intro=['누군가는 노래를 더 잘 부르고 싶어서, 누군가는 오랫동안 꿈꿔 온 음악을 시작하기 위해, 누군가는 실용음악과 입시라는 목표를 향해 이곳을 찾습니다.',
                'ENOCH은 정해진 방식에 사람을 맞추기보다, 각자의 목소리와 목표에 맞춰 수업을 설계해요.'],
@@ -53,6 +61,9 @@ LANDINGS = [
                 ('images/공간/메인_기타보컬_01.jpg', 'lesson', '보컬 레슨', (0.5, 0.4)),
                 ('images/공간/복도_01.jpg', 'hall', '연습실 복도', (0.5, 0.5))],
         end='당신의 목소리에도<br>고유한 가능성이 있습니다.',
+        faq=[('노래를 처음 시작하는데 괜찮을까요?', '괜찮습니다. 누구나 기초부터 시작하는 취미관이 따로 있고, 1:1 레슨이라 지금 내 실력에서 내 속도로 시작해요.'),
+             ('음정이 불안하고 박자를 잘 못 맞춰도 배울 수 있나요?', '네. 1:1 레슨에서 지금의 발성 · 음정 · 리듬을 함께 살펴보고, 그에 맞춰 수업을 이어 갑니다.'),
+             ('실용음악과 보컬 입시도 준비할 수 있나요?', '네. 보컬 전공 1:1 레슨과 함께 합주 · 화성학 · 미디작곡 단체 수업을 들을 수 있어요. ' + EXAM_LINE)],
         llm_target='노래를 처음 배우는 성인 · 취미생부터 실용음악과 보컬 입시생, 전문 보컬 트레이닝까지. 모든 보컬 수업은 1:1 개인 레슨',
         llm_link='시흥 보컬학원 페이지. 성인 취미 · 실용음악과 보컬 입시 · 전문 보컬 1:1 레슨, 보컬 강사진, 보컬 합격, 후기',
     ),
@@ -64,7 +75,7 @@ LANDINGS = [
         hero=('images/공간/기타존_01.jpg', 1200, 1.5, (0.5, 0.55)),
         hero_alt='에녹실용음악학원 시흥점 기타 레슨실의 일렉 · 어쿠스틱 기타와 앰프', hero_pos=('50% 50%', '50% 60%'),
         h1='시흥 기타학원, ENOCH 1:1 기타레슨', disp='코드 하나에서,<br>한 곡까지.',
-        sub='처음 기타를 잡는 성인부터 호원대 · 백석예대 합격생까지, 모두 1:1 레슨으로.', ph_pos='50% 55%',
+        sub='처음 기타를 잡는 성인부터 실용음악과 입시생까지, 모두 1:1 레슨으로.', ph_pos='50% 55%',
         intro_h2='기타를 배우는 이유는<br>모두 다릅니다.',
         intro=['누군가는 좋아하는 노래를 직접 연주해 보고 싶어서, 누군가는 오래 미뤄 둔 악기를 다시 잡기 위해, 누군가는 실용음악과 입시라는 목표를 향해 이곳을 찾습니다.',
                'ENOCH은 정해진 진도에 사람을 맞추기보다, 각자의 손과 목표에 맞춰 수업을 설계해요.'],
@@ -94,6 +105,9 @@ LANDINGS = [
                 ('images/공간/기타피아노_01.jpg', 'room', '레슨실', (0.6, 0.5)),
                 ('images/공간/복도_01.jpg', 'hall', '연습실 복도', (0.5, 0.5))],
         end='당신의 연주에도<br>고유한 소리가 있습니다.',
+        faq=[('기타를 한 번도 잡아 본 적 없는데 괜찮을까요?', '괜찮습니다. 누구나 기초부터 시작하는 취미관이 따로 있고, 1:1 레슨이라 지금 내 실력에서 내 속도로 시작해요.'),
+             ('코드만 조금 아는데, 어디서부터 배우나요?', '1:1 레슨에서 지금의 코드 · 리듬 · 연주 습관을 함께 살펴보고, 그에 맞춰 수업을 이어 갑니다.'),
+             ('실용음악과 기타 입시도 준비할 수 있나요?', '네. 기타 전공 1:1 레슨과 함께 합주 · 화성학 · 미디작곡 단체 수업을 들을 수 있어요. ' + EXAM_LINE)],
         llm_target='기타를 처음 잡는 성인 · 취미생부터 실용음악과 기타 입시생, 전문 과정까지. 어쿠스틱 · 일렉. 모든 기타 수업은 1:1 개인 레슨',
         llm_link='시흥 기타학원 페이지. 성인 · 취미 기타 · 실용음악과 기타 입시 · 전문 기타 1:1 레슨, 기타 강사진, 기타 합격, 후기',
     ),
@@ -105,7 +119,7 @@ LANDINGS = [
         hero=('images/공간/드럼룸_01.jpg', 1200, 1.5, (0.5, 0.6)),
         hero_alt='에녹실용음악학원 시흥점 드럼 레슨실의 드럼 세트와 마이크', hero_pos=('50% 50%', '50% 60%'),
         h1='시흥 드럼학원, ENOCH 1:1 드럼레슨', disp='곡 전체를<br>움직이는 박.',
-        sub='처음 스틱을 잡는 성인부터 경희대 합격생까지, 모두 1:1 레슨으로.', ph_pos='50% 60%',
+        sub='처음 스틱을 잡는 성인부터 실용음악과 입시생까지, 모두 1:1 레슨으로.', ph_pos='50% 60%',
         intro_h2='드럼을 배우는 이유는<br>모두 다릅니다.',
         intro=['누군가는 좋아하는 곡에 맞춰 직접 쳐 보고 싶어서, 누군가는 오래 미뤄 둔 악기를 시작하기 위해, 누군가는 실용음악과 입시라는 목표를 향해 이곳을 찾습니다.',
                'ENOCH은 정해진 진도에 사람을 맞추기보다, 각자의 박과 목표에 맞춰 수업을 설계해요.'],
@@ -133,6 +147,9 @@ LANDINGS = [
                 ('images/공간/녹음부스_01.jpg', 'recording', '녹음 부스', (0.5, 0.4)),
                 ('images/공간/복도_01.jpg', 'hall', '연습실 복도', (0.5, 0.5))],
         end='당신의 박에도<br>고유한 그루브가 있습니다.',
+        faq=[('드럼을 처음 쳐 보는데 괜찮을까요?', '괜찮습니다. 누구나 기초부터 시작하는 취미관이 따로 있고, 1:1 레슨이라 지금 내 실력에서 내 속도로 시작해요.'),
+             ('박자감이 없는 편인데 배울 수 있나요?', '네. 1:1 레슨에서 지금의 박 · 리듬 · 연주 습관을 함께 살펴보고, 그에 맞춰 수업을 이어 갑니다.'),
+             ('실용음악 예고 · 대학 드럼 입시도 준비할 수 있나요?', '네. 드럼 전공 1:1 레슨과 함께 합주 · 화성학 · 미디작곡 단체 수업을 들을 수 있어요. ' + EXAM_LINE)],
         llm_target='스틱을 처음 잡는 성인 · 취미생부터 실용음악 예고 · 대학 드럼 입시생, 전문 과정까지. 모든 드럼 수업은 1:1 개인 레슨',
         llm_link='시흥 드럼학원 페이지. 성인 · 취미 드럼 · 실용음악과 드럼 입시 · 전문 드럼 1:1 레슨, 드럼 강사진, 드럼 합격, 후기',
     ),
@@ -337,6 +354,13 @@ header{background:rgba(255,255,255,.92)!important;border-bottom:1px solid #eee!i
 .hx-cta a{text-decoration:none;border-bottom:1.5px solid #111;padding-bottom:3px}
 .hx-cta a.g{color:#8A8A8A;border-color:#d6d6d6}
 .hx-facts{display:flex;flex-wrap:wrap;gap:18px 28px;margin-top:30px}
+.vfaq{margin-top:28px;border-top:1px solid #111}
+.vfaq details{border-bottom:1px solid #e6e2da;padding:18px 0}
+.vfaq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;font-size:16px;font-weight:600;letter-spacing:-.02em}
+.vfaq summary::-webkit-details-marker{display:none}
+.vfaq summary:after{content:'+';font-weight:300;font-size:22px;line-height:1;color:#8A8A8A}
+.vfaq details[open] summary:after{content:'−'}
+.vfaq p{margin-top:10px;font-size:15px;line-height:1.75;color:#55524d;max-width:720px}
 .hx-facts dt{font-size:11px;color:#9a9a9a}.hx-facts dd{font-size:14px;font-weight:600;margin-top:3px}
 .hx-vis{position:relative;margin:40px 0 0;padding:0 0 70px 0;perspective:1200px}
 .hx-ghost{position:absolute;left:-6px;top:-34px;font-family:"Helvetica Neue",Helvetica,Arial,P,sans-serif;font-weight:700;font-size:28vw;letter-spacing:-.06em;line-height:1;color:#F2F0EC;z-index:0;white-space:nowrap;pointer-events:none}
@@ -422,7 +446,8 @@ def build_landing(P):
     if finals:
         spec.append(('합격', ' · '.join(finals) + (' 최종 합격' if any('최종 합격' in t for _, t in keys) else ' 합격') + ' 외'))
     spec.append(('위치', '대야역 도보 10–15분 · 호정빌딩 2층'))
-    toc = [('intro', '소개'), ('program', '과정'), ('why', '수업 방식'), ('process', '수업 과정'), ('faculty', '강사진'), ('story', '후기 · 합격'), ('facility', '시설'), ('location', '오시는 길')]
+    toc = [('intro', '소개'), ('program', '과정'), ('why', '수업 방식'), ('process', '수업 과정'), ('faculty', '강사진'), ('story', '후기 · 합격'), ('facility', '시설'), ('faq', '자주 묻는 질문'), ('location', '오시는 길')]
+    FAQS = P['faq'] + FAQ_COMMON
     t1, t2 = P['disp'].split('<br>')
     sp0 = P['spaces'][0]
     secs = f'''<section class="hx" id="top">
@@ -433,7 +458,7 @@ def build_landing(P):
 <p class="hx-title"><span>{t1}</span><br><b>{t2}</b></p>
 <p class="hx-lead">{P['sub']}</p>
 <div class="hx-cta"><a href="{e(BOOK)}" target="_blank" rel="noopener">체험수업 예약</a><a class="g" href="{e(C['kakao'])}" target="_blank" rel="noopener">{ko} 상담하기</a></div>
-<dl class="hx-facts">{''.join(f'<div><dt>{k}</dt><dd>{e(v)}</dd></div>' for k, v in spec if k in ('강사', '합격', '연습실'))}</dl>
+<dl class="hx-facts">{''.join(f'<div><dt>{k}</dt><dd>{e(v)}</dd></div>' for k, v in (('수업', '1:1 개인 레슨'), ('과정', '취미 · 성인 · 입시 · 전문'), ('체험수업', '네이버 예약')))}</dl>
 </div>
 <div class="hx-vis" aria-hidden="false">
 <p class="hx-ghost" aria-hidden="true">{en}</p>
@@ -485,8 +510,14 @@ def build_landing(P):
 <h2>{ko} 레슨 공간 및 시설</h2>
 <p class="v-eye2">취미관 70평 · 입시관 130평 · 연습실 25개</p>
 <div class="v-gal">{''.join(f'<figure><img src="{wimg(s, pre + "-s-" + n, 800, 1.25, focus=f)[0]}" alt="에녹실용음악학원 시흥점 {c}" loading="lazy" width="800" height="1000"><figcaption>{c}</figcaption></figure>' for s, n, c, f in P['spaces'])}</div>
+</section><section class="v-sec" id="faq">
+{v_label('08', 'FAQ')}
+<p class="v-disp">ASK<br>ANYTHING</p>
+<h2>{ko} 레슨 자주 묻는 질문</h2>
+<div class="vfaq">{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQS)}</div>
+<p class="v-more"><a href="../lesson/#price">레슨비 보기 →</a></p>
 </section><section class="v-sec" id="location">
-{v_label('08', 'LOCATION & CONTACT')}
+{v_label('09', 'LOCATION & CONTACT')}
 <p class="v-disp">YOUR MUSIC<br>STARTS HERE.</p>
 <h2>시흥 {ko}학원 오시는 길</h2>
 <dl class="v-info">
@@ -513,6 +544,7 @@ def build_landing(P):
         school,
         *[{"@type": "Course", "name": f'{pko} ({pen.title()})', "description": d, "provider": {"@id": school['@id']},
            "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "onsite", "location": B['address']}} for _, pen, pko, _, _, d, _ in P['programs']],
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQS]},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "에녹실용음악학원", "item": SITE_URL or "../"},
             {"@type": "ListItem", "position": 2, "name": f"시흥 {ko}학원 · {ko} 레슨", "item": url or "./"}]}]}
@@ -574,6 +606,7 @@ def build_landing(P):
 """
         if years:
             sec += f"\n### {ko} 전공 합격 ({years[0]}–{years[-1]}학년도, 학원 게시 명단 기준)\n{rl}\n" + (f"- 그 밖에: {', '.join(others)}\n" if others else '')
+        sec += f"\n### {ko} 레슨 자주 묻는 질문\n" + '\n'.join(f'- Q. {q} A. {a}' for q, a in FAQS) + '\n'
         if RV:
             sec += f"\n### {ko} 수강생 후기 (네이버 플레이스)\n{vl}\n"
         l = l.replace('## 기본 정보', sec + '\n## 기본 정보', 1)
