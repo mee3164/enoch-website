@@ -207,7 +207,7 @@ sec10 = f'''<section class="v-end">
 # ── 구조화 데이터: 학원(MusicSchool) + 보컬 과정 3개 + 경로 ──
 _school = {"@type": "MusicSchool", "@id": (SITE_URL or '') + '#school', "name": B['name'], "alternateName": [B['nameEn'], "에녹실용음악학원"],
            "url": SITE_URL or None, "telephone": "+82-31-315-3666",
-           "address": {"@type": "PostalAddress", "streetAddress": "은행로 157 호정빌딩 2층", "addressLocality": "시흥시", "addressRegion": "경기도", "addressCountry": "KR"},
+           "address": {"@type": "PostalAddress", "streetAddress": "은행로 157 호정빌딩 2층", "addressLocality": "시흥시", "addressRegion": "경기", "addressCountry": "KR"},
            "openingHoursSpecification": [
                {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "13:00", "closes": "22:00"},
                {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "18:00"}]}
