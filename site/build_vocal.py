@@ -40,7 +40,7 @@ V_SPACES = [('images/공간/보컬부스_01.jpg', 'booth', '보컬 레슨실', (
 
 # ── 보컬 합격 (results_archive.json에서 '보컬' 전공만) ──
 _VKEY = [('서울예술대학교', '서울예술대'), ('동아방송예술대학교', '동아방송예술대'), ('호원대학교', '호원대'), ('서경대학교', '서경대'),
-         ('한양대학교', '한양대'), ('경희대학교', '경희대'), ('홍익대학교', '홍익대'), ('백석예술대학교', '백석예술대'), ('여주대학교', '여주대')]
+         ('한양대학교', '한양대 · ERICA'), ('경희대학교', '경희대'), ('홍익대학교', '홍익대'), ('백석예술대학교', '백석예술대'), ('여주대학교', '여주대')]
 _vrows = [(y['year'], i) for y in _AR['years'] for i in y['items'] if '보컬' in i['major']]
 
 
@@ -61,7 +61,7 @@ for full, short in _VKEY:
     v_key.append((short, ' · '.join(f"{st} {', '.join(sorted(by[st]))}" for st in order if st in by)))
 _others = []
 for _, i in _vrows:
-    s = i['school'].replace('학교', '')
+    s = i['school'][:-2] if i['school'].endswith('대학교') else i['school']
     if i['school'] not in _used and s not in _others:
         _others.append(s)
 v_years = sorted({yr for yr, _ in _vrows})
@@ -367,3 +367,35 @@ v_html = f"""<!doctype html>
 os.makedirs(os.path.join(DIST, 'vocal'), exist_ok=True)
 open(os.path.join(DIST, 'vocal', 'index.html'), 'w', encoding='utf-8').write(v_html)
 print('vocal landing:', len(VT), 'teachers ·', len(V_REVS), 'reviews ·', len(v_key), 'key schools')
+
+# ── AI 안내 파일(llms.txt)에 보컬 요약 추가 (2026-12-14) ──
+_lp = os.path.join(DIST, 'llms.txt')
+_l = open(_lp, encoding='utf-8').read()
+if '## 보컬 레슨' not in _l:
+    _vt = '\n'.join(f"- {t['nameKo']}({t['nameEn']}, {t['subject']}): " + ' / '.join(t['career'][:4]) for t in VT)
+    _vp = '\n'.join(f"- {ko} ({en.title()}): {d} 내용: {', '.join(li)}" for _, en, ko, _, li, d, _ in PROGRAMS)
+    _vr = '\n'.join(f'- {s}: {t}' for s, t in v_key)
+    _vrv = '\n'.join('- "' + (r['text'] if len(r['text']) < 160 else r['text'][:157] + '…') + '" — ' + ' · '.join(x for x in (r.get('author'), rev_meta(r)) if x) for r in V_REVS)
+    _sec = f"""## 보컬 레슨 (시흥 보컬학원 · 은행동 · 대야역)
+- 페이지: [시흥 보컬학원 · 1:1 보컬레슨]({U}vocal/)
+- 대상: 노래를 처음 배우는 성인 · 취미생부터 실용음악과 보컬 입시생, 전문 보컬 트레이닝까지. 모든 보컬 수업은 1:1 개인 레슨
+- 수업 과정: 상담(목적 · 목표 확인, 체험수업은 네이버 플레이스 예약) → 목소리 파악(발성 · 음역 · 음정 · 리듬) → 1:1 레슨 → 피드백과 다음 목표 설정
+- 함께 들을 수 있는 수업: 합주 · 화성학 · 미디작곡 단체 수업. 연습실 25개 매일 1시간 무료
+
+### 보컬 과정
+{_vp}
+
+### 보컬 강사진
+{_vt}
+
+### 보컬 전공 합격 ({v_years[0]}–{v_years[-1]}학년도, 학원 게시 명단 기준)
+{_vr}
+- 그 밖에: {', '.join(_others)}
+
+### 보컬 수강생 후기 (네이버 플레이스)
+{_vrv}
+
+"""
+    _l = _l.replace('## 기본 정보', _sec + '## 기본 정보', 1)
+    _l = _l.replace(f'- [보컬 레슨]({U}vocal/)', f'- [보컬 레슨]({U}vocal/): 시흥 보컬학원 페이지. 성인 취미 · 실용음악과 보컬 입시 · 전문 보컬 1:1 레슨, 보컬 강사진, 보컬 합격, 후기', 1)
+    open(_lp, 'w', encoding='utf-8').write(_l)
