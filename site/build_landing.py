@@ -1,0 +1,456 @@
+# 과목 전용 랜딩페이지 → dist/<slug>/index.html (보컬 2026-12-14 원장님 지시서, 기타 2026-12-14 "보컬처럼")
+# build.py 맨 마지막(build_home.py 다음)에 exec로 실행된다. build_subjects.py가 만든 같은 주소의 짧은 과목 페이지를 덮어쓴다.
+# 과목마다 LANDINGS 설정 하나. 문구는 확인된 사실 + 원장님이 준 문구만 (CLAUDE.md 3번). 사진은 WebP로 dist/img/<prefix>-*.webp.
+# llms.txt에도 과목별 요약을 붙인다.
+
+_AR = json.load(open(os.path.join(HERE, 'data/results_archive.json'), encoding='utf-8'))
+BOOK = C.get('naverPlace') or C['naverMap']
+EXAM_LINE = '시험장에서도 연습한 만큼 연주할 수 있도록, 주기적으로 모의고사를 진행합니다.'  # 원장님 승인 문구 (CLAUDE.md 1번)
+EXAM_MORE = '<p class="v-more"><a href="../admission/">입시 과정 보기 →</a><a href="../results/">합격자 명단 →</a></p>'
+WHY_COMMON = [('1:1 PERSONAL LESSON', '모든 수업은 한 사람의 목표와 실력에 맞춰 1:1로 진행합니다.'),
+              None,  # 과목별 강사진 문장
+              ('PRACTICE ENVIRONMENT', '학원 안 연습실 25개, 수강생은 매일 1시간 무료. 입시반은 전공별 전용 스튜디오를 따로 씁니다.'),
+              ('MUSIC EDUCATION SYSTEM', '1:1 레슨과 함께 합주 · 화성학 · 미디작곡 단체 수업을 이어서 들을 수 있어요.')]
+KEY_FULL = [('서울예술대학교', '서울예술대'), ('동아방송예술대학교', '동아방송예술대'), ('호원대학교', '호원대'), ('서경대학교', '서경대'),
+            ('한양대학교', '한양대 · ERICA'), ('경희대학교', '경희대'), ('홍익대학교', '홍익대'), ('백석예술대학교', '백석예술대'), ('여주대학교', '여주대')]
+
+LANDINGS = [
+    dict(
+        slug='vocal', pre='v', ko='보컬', en='VOCAL', subj='Vocal', major='보컬',
+        title='시흥 보컬학원 | 성인 취미·실용음악 입시 1:1 보컬레슨 - ENOCH',
+        desc='시흥 은행동 ENOCH MUSIC ACADEMY. 성인 취미 보컬부터 실용음악과 입시까지 개인별 맞춤 1:1 보컬레슨을 진행합니다. 보컬 수업 및 체험수업 상담.',
+        keywords='시흥 보컬학원, 은행동 보컬학원, 시흥 보컬레슨, 시흥 성인 보컬학원, 실용음악 보컬 입시, 대야역 보컬',
+        hero=('images/학생/보컬메인_01.jpg', 800, None, (0.5, 0.5)),  # 2026 국제예대 합격생 (원장님 지정, 사진 속 글귀는 잘라냄)
+        hero_alt='에녹실용음악학원 시흥점 보컬 수강생이 기타를 치며 노래하는 모습', hero_pos=('54% 0', '50% 20%'),
+        h1='시흥 보컬학원, ENOCH 1:1 보컬레슨', disp='나만의 진짜<br>목소리를 찾는 곳.',
+        sub='취미부터 입시까지,<br>나에게 맞는 방식으로 배우는 1:1 보컬 레슨.',
+        intro_h2='노래를 배우는 이유는<br>모두 다릅니다.',
+        intro=['누군가는 노래를 더 잘 부르고 싶어서, 누군가는 오랫동안 꿈꿔 온 음악을 시작하기 위해, 누군가는 실용음악과 입시라는 목표를 향해 이곳을 찾습니다.',
+               'ENOCH은 정해진 방식에 사람을 맞추기보다, 각자의 목소리와 목표에 맞춰 수업을 설계해요.'],
+        prog_disp='A LESSON<br>FOR YOUR VOICE', prog_h2='목소리와 목표에 맞춘<br>세 가지 과정.',
+        programs=[
+            ('01', 'ADULT HOBBY VOCAL', '성인 취미 보컬 레슨', '이런 분께',
+             ['노래를 처음 배우는 입문자', '음정과 박자를 개선하고 싶은 분', '좋아하는 노래를 더 자연스럽게 부르고 싶은 분', '자신만의 음색과 표현을 찾고 싶은 분'],
+             '지금의 실력과 목표를 확인하고, 기초 발성부터 곡 표현까지 단계적으로 이어 갑니다.', ''),
+            ('02', 'VOCAL ENTRANCE EXAM', '실용음악과 보컬 입시', '수업 내용',
+             ['실용음악과 보컬 전공 준비', '대학별 입시 방향 분석', '발성 및 음역 개발', '자유곡과 지정곡 준비', '주기적인 모의고사와 피드백'],
+             '학생의 강점과 보완할 점을 살펴 목표 대학에 맞춰 준비해요. ' + EXAM_LINE, EXAM_MORE),
+            ('03', 'PROFESSIONAL VOCAL', '전문 보컬 트레이닝', '수업 내용',
+             ['보컬 테크닉 향상', '장르별 보컬 표현', '녹음 및 모니터링', '무대 표현과 음악적 해석'],
+             '자신의 음악적 방향에 맞춰, 더 깊이 있는 보컬 역량을 쌓는 과정.', '')],
+        why_teach='방송 · 앨범 · 공연 현장에서 활동해 온 보컬 강사진이 가르쳐요.',
+        why_img=('images/공간/보컬부스_03.jpg', 1000, 1.25, (0.6, 0.35)), why_alt='에녹실용음악학원 보컬 부스 콘덴서 마이크',
+        step2=('VOICE ANALYSIS', '목소리 파악', '지금의 발성, 음역, 음정, 리듬을 살펴봐요.'),
+        step_llm='목소리 파악(발성 · 음역 · 음정 · 리듬)',
+        proc_h2='나의 목소리를<br>알아가는 과정.',
+        fac_body='방송 · 앨범 · 공연 현장에서 활동하며, 오랜 시간 학생을 가르쳐 온 보컬 강사진입니다.',
+        stage=('images/강사/무대_강사_01.jpg', '에녹실용음악학원 보컬 강사 무대 공연 모습'),  # 무대 위 강사진 (이름 없이, 원장님)
+        story=('images/학생/스튜디오보컬_06.jpg', (0.45, 0.5), '에녹실용음악학원 스튜디오에서 노래하는 수강생'),  # 얼굴 가린 수강생 사진 (원장님 제공)
+        studio=([1, 2, 3, 5], '스튜디오에서 노래하는 수강생들', '에녹실용음악학원 스튜디오에서 노래하는 수강생'),
+        spaces=[('images/공간/보컬부스_01.jpg', 'booth', '보컬 레슨실', (0.4, 0.5)),
+                ('images/공간/녹음부스_01.jpg', 'recording', '녹음 부스', (0.5, 0.4)),
+                ('images/공간/무대_02.jpg', 'stage', '합주 무대', (0.5, 0.5)),
+                ('images/공간/메인_기타보컬_01.jpg', 'lesson', '보컬 레슨', (0.5, 0.4)),
+                ('images/공간/복도_01.jpg', 'hall', '연습실 복도', (0.5, 0.5))],
+        end='당신의 목소리에도<br>고유한 가능성이 있습니다.',
+        llm_target='노래를 처음 배우는 성인 · 취미생부터 실용음악과 보컬 입시생, 전문 보컬 트레이닝까지. 모든 보컬 수업은 1:1 개인 레슨',
+        llm_link='시흥 보컬학원 페이지. 성인 취미 · 실용음악과 보컬 입시 · 전문 보컬 1:1 레슨, 보컬 강사진, 보컬 합격, 후기',
+    ),
+    dict(
+        slug='guitar', pre='g', ko='기타', en='GUITAR', subj='Guitar', major='기타',
+        title='시흥 기타학원 | 성인 취미·실용음악 입시 1:1 기타레슨 - ENOCH',
+        desc='시흥 은행동 ENOCH MUSIC ACADEMY. 처음 기타를 잡는 성인 취미부터 실용음악과 기타 입시까지, 개인별 맞춤 1:1 기타레슨을 진행합니다. 기타 수업 및 체험수업 상담.',
+        keywords='시흥 기타학원, 은행동 기타학원, 시흥 기타레슨, 시흥 성인 기타학원, 실용음악 기타 입시, 대야역 기타',
+        hero=('images/공간/기타존_01.jpg', 1200, 1.5, (0.5, 0.55)),
+        hero_alt='에녹실용음악학원 시흥점 기타 레슨실의 일렉 · 어쿠스틱 기타와 앰프', hero_pos=('50% 50%', '50% 60%'),
+        h1='시흥 기타학원, ENOCH 1:1 기타레슨', disp='코드 하나에서,<br>한 곡까지.',
+        sub='취미부터 입시까지,<br>나에게 맞는 방식으로 배우는 1:1 기타 레슨.',
+        intro_h2='기타를 배우는 이유는<br>모두 다릅니다.',
+        intro=['누군가는 좋아하는 노래를 직접 연주해 보고 싶어서, 누군가는 오래 미뤄 둔 악기를 다시 잡기 위해, 누군가는 실용음악과 입시라는 목표를 향해 이곳을 찾습니다.',
+               'ENOCH은 정해진 진도에 사람을 맞추기보다, 각자의 손과 목표에 맞춰 수업을 설계해요.'],
+        prog_disp='A LESSON<br>FOR YOUR SOUND', prog_h2='손과 목표에 맞춘<br>세 가지 과정.',
+        programs=[
+            ('01', 'HOBBY GUITAR', '성인 · 취미 기타 레슨', '이런 분께',
+             ['기타를 처음 잡는 입문자', '코드는 알지만 한 곡을 끝까지 치기 어려운 분', '좋아하는 노래를 반주하며 부르고 싶은 분', '어쿠스틱 · 일렉 중 원하는 방향으로 배우고 싶은 분'],
+             '지금의 실력과 목표를 확인하고, 기본 코드와 리듬부터 한 곡 완주까지 단계적으로 이어 갑니다.', ''),
+            ('02', 'GUITAR ENTRANCE EXAM', '실용음악과 기타 입시', '수업 내용',
+             ['실용음악과 기타 전공 준비', '자유곡 준비', '주기적인 모의고사와 피드백', '합주 · 화성학 단체 수업 연계'],
+             '학생의 강점과 보완할 점을 살펴 목표 학교에 맞춰 준비해요. ' + EXAM_LINE, EXAM_MORE),
+            ('03', 'PROFESSIONAL GUITAR', '전문 기타 트레이닝', '수업 내용',
+             ['연주 테크닉 향상', '장르별 연주 표현', '합주와 무대 연주'],
+             '무대와 작업을 준비하는 사람을 위한 과정입니다.', '')],
+        why_teach='공연 · 앨범 세션 현장에서 활동해 온 기타 강사진이 가르쳐요.',
+        why_img=('images/공간/기타앰프_01.jpg', 1000, 1.25, (0.5, 0.6)), why_alt='에녹실용음악학원 기타 레슨실 앰프와 일렉 기타',
+        step2=('LEVEL CHECK', '연주 수준 파악', '지금의 코드, 리듬, 연주 습관을 살펴봐요.'),
+        step_llm='연주 수준 파악(코드 · 리듬 · 연주 습관)',
+        proc_h2='나의 소리를<br>만들어 가는 과정.',
+        fac_body='무대와 녹음 현장에서 활동하며, 오랜 시간 학생을 가르쳐 온 기타 강사진입니다.',
+        stage=None,
+        story=('images/학생/스튜디오보컬_05.jpg', (0.5, 0.5), '에녹실용음악학원 스튜디오에서 기타를 치며 노래하는 수강생'),
+        studio=None,
+        spaces=[('images/공간/기타랙_01.jpg', 'rack', '기타 레슨실', (0.4, 0.6)),
+                ('images/공간/녹음부스_01.jpg', 'recording', '녹음 부스', (0.5, 0.4)),
+                ('images/공간/무대_01.png', 'stage', '합주 무대', (0.5, 0.6)),
+                ('images/공간/기타피아노_01.jpg', 'room', '레슨실', (0.6, 0.5)),
+                ('images/공간/복도_01.jpg', 'hall', '연습실 복도', (0.5, 0.5))],
+        end='당신의 연주에도<br>고유한 소리가 있습니다.',
+        llm_target='기타를 처음 잡는 성인 · 취미생부터 실용음악과 기타 입시생, 전문 과정까지. 어쿠스틱 · 일렉. 모든 기타 수업은 1:1 개인 레슨',
+        llm_link='시흥 기타학원 페이지. 성인 · 취미 기타 · 실용음악과 기타 입시 · 전문 기타 1:1 레슨, 기타 강사진, 기타 합격, 후기',
+    ),
+]
+
+
+def wimg(src, name, w, ratio=None, focus=(0.5, 0.5), zoom=1.0):
+    """사진을 WebP로 줄여 dist/img/에 저장하고 과목 페이지 기준 경로를 돌려준다."""
+    im = ImageOps.exif_transpose(Image.open(os.path.join(ROOT, src))).convert('RGB')
+    if zoom > 1:
+        W, H = im.size; cw, ch = W / zoom, H / zoom
+        x0 = min(max(W * focus[0] - cw / 2, 0), W - cw); y0 = min(max(H * focus[1] - ch / 2, 0), H - ch)
+        im = im.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch)))
+    if ratio:
+        im = ImageOps.fit(im, (w, int(w * ratio)), method=Image.LANCZOS, centering=focus)
+    else:
+        im.thumbnail((w, w * 3), Image.LANCZOS)
+    out = f'img/{name}.webp'
+    im.save(os.path.join(DIST, out), 'WEBP', quality=78, method=6)
+    return '../' + out, im.size
+
+
+def v_label(no, en):
+    return f'<p class="v-k"><span>{no}</span>{en}</p>'
+
+
+def _stage(st):
+    return '1단계 합격' if st == '1단계 합격' else ('최종 합격' if st == '최종 합격' else '합격')
+
+
+def landing_results(major):
+    rows = [(y['year'], i) for y in _AR['years'] for i in y['items'] if major in i['major']]
+    keys, used = [], set()
+    for full, short in KEY_FULL:
+        hits = [(yr, i) for yr, i in rows if i['school'].startswith(full)]
+        if not hits:
+            continue
+        used.update(i['school'] for _, i in hits)
+        by = {}
+        for yr, i in hits:
+            by.setdefault(_stage(i['stage']), set()).add(yr)
+        keys.append((short, ' · '.join(f"{st} {', '.join(sorted(by[st]))}" for st in ('최종 합격', '합격', '1단계 합격') if st in by)))
+    others = []
+    for _, i in rows:
+        s = i['school'][:-2] if i['school'].endswith('대학교') else i['school']
+        if i['school'] not in used and s not in others:
+            others.append(s)
+    return keys, others, sorted({yr for yr, _ in rows})
+
+
+V_CSS = """
+.wrap{max-width:none}
+.v-hero{position:relative;min-height:calc(100svh - 106px);background:#0E0E0E;color:var(--iv);overflow:hidden;display:flex;align-items:flex-end}
+.v-hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:54% 0;filter:brightness(.8) saturate(.9)}
+.v-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 25%,rgba(0,0,0,.5) 55%,rgba(0,0,0,.92))}
+.v-hero .in{position:relative;z-index:2;padding:120px 20px 96px;width:100%}
+.v-hero .kick{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:#d8d2c7}
+.v-hero h1{font-size:14px;font-weight:600;letter-spacing:.01em;margin-top:10px;color:#e9e4da}
+.v-hero .disp{font-size:clamp(40px,11.5vw,92px);font-weight:700;letter-spacing:-.045em;line-height:1.08;margin:18px 0 16px}
+.v-hero .sub{font-size:15px;line-height:1.7;color:#d8d2c7;font-weight:300}
+.v-hero .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:26px;max-width:420px}
+.v-hero .btns a{display:flex;align-items:center;justify-content:center;height:52px;border:1px solid rgba(241,237,228,.7);text-decoration:none;font-weight:700;font-size:15px;color:var(--iv)}
+.v-hero .btns a.pri{background:var(--iv);color:#111;border-color:var(--iv)}
+.v-hero .foot{display:flex;justify-content:space-between;gap:12px;margin-top:34px;padding-top:12px;border-top:1px solid rgba(241,237,228,.35);font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:#bdb6aa}
+.v-hero .foot b{font-weight:400;color:var(--iv)}
+.v-sec{padding:64px 20px;border-bottom:1px solid var(--ln);background:var(--iv)}
+.v-sec.dark{background:var(--bk);color:var(--iv);border-color:#222}
+.v-k{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--gy);padding-bottom:12px;border-bottom:1px solid currentColor;margin-bottom:30px}
+.v-k span{color:var(--bk);margin-right:10px}.dark .v-k span{color:var(--iv)}
+.v-sec h2{font-size:28px;line-height:1.32;letter-spacing:-.03em;font-weight:700}
+.v-disp{font-family:"Helvetica Neue",Helvetica,Arial,P,sans-serif;font-weight:700;font-size:clamp(40px,12vw,112px);letter-spacing:-.045em;line-height:.9;margin-bottom:22px}
+.v-eye{font-size:13px;color:var(--gy);margin-bottom:12px}
+.v-eye2{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--gy);margin-top:12px}
+.v-body{font-size:16px;line-height:1.85;color:#3d3a35;font-weight:300;margin-top:18px;max-width:640px}
+.v-state{margin-top:44px;padding-top:22px;border-top:1px solid var(--bk)}
+.v-state .en{font-family:"Helvetica Neue",Helvetica,Arial,P,sans-serif;font-weight:700;font-size:clamp(34px,10vw,84px);letter-spacing:-.04em;line-height:.95}
+.v-state .ko{margin-top:16px;font-size:16px;font-weight:600}.v-state .ko span{display:block;margin-top:4px;font-family:var(--mono);font-size:11px;font-weight:400;color:var(--gy);letter-spacing:.06em}
+.v-prog{margin-top:34px;border-top:1px solid var(--bk)}
+.v-prog article{display:grid;grid-template-columns:46px 1fr;padding:28px 0;border-bottom:1px solid var(--ln)}
+.v-prog .no{font-family:var(--mono);font-size:12px;color:var(--gy)}
+.v-prog .en{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--gy)}
+.v-prog h3{font-size:22px;letter-spacing:-.02em;margin:6px 0 10px}
+.v-prog .d{font-size:15px;line-height:1.75;color:#3d3a35;font-weight:300}
+.v-prog .lh,.lh{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--gy);margin-top:16px}
+.v-prog ul{margin-top:8px;list-style:none}
+.v-prog li{font-size:14px;padding:7px 0;border-bottom:1px solid #e2dccf}.v-prog li:before{content:"— ";color:var(--gy)}
+.v-more{margin-top:18px;display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:600}.v-more a{text-decoration:none;border-bottom:1px solid currentColor}
+.v-why{margin-top:30px}
+.v-why figure img{width:100%;height:auto;filter:saturate(.8)}
+.v-why ol{list-style:none;margin-top:8px}
+.v-why li{display:grid;grid-template-columns:40px 1fr;padding:20px 0;border-bottom:1px solid var(--ln)}
+.v-why li span{font-family:var(--mono);font-size:12px;color:var(--gy);grid-row:span 2}
+.v-why h3{font-family:var(--mono);font-size:13px;letter-spacing:.12em}
+.v-why li p{margin-top:6px;font-size:15px;line-height:1.7;color:#3d3a35;font-weight:300}
+.v-steps{list-style:none;margin-top:34px;border-top:1px solid #444}
+.v-steps li{display:grid;grid-template-columns:46px 1fr;padding:22px 0;border-bottom:1px solid #2c2c2c}
+.v-steps span{font-family:var(--mono);font-size:12px;color:#888;grid-row:span 3}
+.v-steps .en{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:#9a958c}
+.v-steps h3{font-size:20px;margin:4px 0 6px;letter-spacing:-.02em}
+.v-steps p:last-child{font-size:15px;line-height:1.7;color:#cfc9be;font-weight:300}
+.v-stage{margin-top:30px}.v-stage img{width:100%;height:auto;filter:saturate(.85)}.v-stage figcaption{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--gy);padding-top:8px}
+.v-ts{display:grid;grid-template-columns:1fr 1fr;gap:28px 14px;margin-top:34px}
+.v-t img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;filter:saturate(.85)}
+.v-subj{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--gy);display:flex;align-items:center;gap:6px}
+.v-subj i{width:6px;height:6px;border-radius:50%;background:var(--lime);display:inline-block}
+.v-t h3 .en{display:block;font-family:"Helvetica Neue",Helvetica,Arial,P,sans-serif;font-size:18px;letter-spacing:-.02em;margin-top:6px}
+.v-t h3 .ko{display:block;font-size:13px;font-weight:400;letter-spacing:.3em;color:#55524d;margin-top:2px}
+.v-t ul{list-style:none;margin-top:10px;border-top:1px solid var(--ln)}
+.v-t li{font-size:12px;line-height:1.55;padding:6px 0;border-bottom:1px solid #e2dccf;color:#3d3a35}
+.v-story{display:grid;gap:30px;margin-top:30px}
+.v-res{list-style:none;margin-top:10px;border-top:1px solid var(--bk)}
+.v-res li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--ln);align-items:baseline}
+.v-res b{font-size:18px;letter-spacing:-.02em}.v-res span{font-family:var(--mono);font-size:11px;color:#55524d;text-align:right;letter-spacing:.04em}
+.v-oth{margin-top:14px;font-size:13px;line-height:1.7;color:#55524d}
+.v-note{margin-top:8px;font-size:12px;color:var(--gy);line-height:1.6}
+.v-sil img{width:100%;height:auto;filter:saturate(.8)}
+.v-grp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:28px}.v-grp img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;filter:saturate(.8)}.v-grp p{grid-column:1/-1;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--gy)}
+.v-std{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:36px}.v-std img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;filter:saturate(.8)}
+.v-cap{margin-top:8px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--gy)}
+.v-gal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:30px}
+.v-gal figure:first-child{grid-column:1/-1}
+.v-gal img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;filter:saturate(.85)}
+.v-gal figure:first-child img{aspect-ratio:4/3}
+.v-gal figcaption{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--gy);padding:8px 0 4px}
+.v-info{margin-top:30px;border-top:1px solid var(--bk);display:grid;grid-template-columns:90px 1fr}
+.v-info dt,.v-info dd{padding:16px 0;border-bottom:1px solid var(--ln)}
+.v-info dt{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--gy)}
+.v-info dd{font-size:15px;line-height:1.7}.v-info dd small{display:block;margin-top:6px;font-size:13px;color:#55524d}.v-info dd a{text-decoration:none;font-weight:700}
+.v-go{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:24px}
+.v-go a{display:flex;flex-direction:column;align-items:center;justify-content:center;height:60px;border:1px solid var(--bk);text-decoration:none;font-weight:700;font-size:15px}
+.v-go a small{font-size:10px;font-weight:400;opacity:.6;margin-top:2px}
+.v-go a.pri{background:var(--bk);color:var(--iv)}
+.v-end{background:var(--bk);color:var(--iv);padding:90px 20px 110px;text-align:left}
+.v-end .t{font-size:clamp(30px,8.4vw,64px);font-weight:700;letter-spacing:-.04em;line-height:1.22}
+.v-end .n{margin-top:26px;font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:#9a958c}
+.v-end .b{display:inline-flex;align-items:center;margin-top:30px;height:58px;padding:0 26px;background:var(--lime);color:#111;font-weight:700;font-size:16px;text-decoration:none}
+footer{padding-bottom:110px}
+@media (min-width:900px){
+ .v-hero .in{padding:0 56px 96px;max-width:1240px;margin:0 auto}
+ .v-hero .bg{object-position:50% 20%}
+ .v-hero:after{background:linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.55) 40%,rgba(0,0,0,0) 70%)}
+ .v-sec{padding:120px 56px}.v-sec>*{max-width:1128px;margin-left:auto;margin-right:auto}
+ .v-sec h2{font-size:40px}
+ .v-prog article{grid-template-columns:120px 1fr}.v-prog article>div{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+ .v-prog article .en,.v-prog article h3,.v-prog article .d{grid-column:1}.v-prog article .lh,.v-prog article ul,.v-prog article .v-more{grid-column:2}
+ .v-prog article .lh{grid-row:1;margin-top:0}.v-prog article ul{grid-row:2/span 3}
+ .v-why{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+ .v-steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #444}
+ .v-steps li{grid-template-columns:1fr;padding:26px 24px 26px 0;border-bottom:0;border-right:1px solid #2c2c2c;margin-right:24px}
+ .v-steps li:last-child{border-right:0}.v-steps span{grid-row:auto;margin-bottom:28px}
+ .v-ts{grid-template-columns:repeat(5,1fr);gap:20px}
+ .v-std{grid-template-columns:repeat(4,1fr);gap:12px}.v-grp{grid-column:1/-1;grid-template-columns:1fr 1fr 2fr}.v-grp p{grid-column:auto;align-self:end}
+ .v-story{grid-template-columns:1.2fr 1fr;gap:56px}
+ .rvs{display:grid;grid-template-columns:repeat(3,1fr);column-gap:40px}
+ .v-gal{grid-template-columns:repeat(4,1fr);gap:12px}.v-gal figure:first-child{grid-column:span 2;grid-row:span 2}.v-gal figure:first-child img{aspect-ratio:auto;height:100%}
+ .v-info{max-width:760px}.v-go{grid-template-columns:repeat(4,1fr);max-width:1128px}
+ .v-end{padding:150px 56px 160px}.v-end>*{max-width:1128px;margin-left:auto;margin-right:auto;display:block}.v-end .b{display:inline-flex;margin-left:calc((100% - 1128px)/2)}
+}
+@media (min-width:900px) and (max-width:1240px){.v-end .b{margin-left:0}}
+"""
+
+
+def build_landing(P):
+    pre, ko, en, slug = P['pre'], P['ko'], P['en'], P['slug']
+    url = (SITE_URL + slug + '/') if SITE_URL else ''
+    TS = [t for t in T if t['subject'].startswith(P['subj'])]
+    RV = [r for r in REVS if ko in r['subject']]
+    keys, others, years = landing_results(P['major'])
+    hs, hw, hr, hf = P['hero']
+    HERO_, HERO_SZ = wimg(hs, f'{pre}-hero', hw, hr, focus=hf)
+    WS, WW, WR, WF = P['why_img']
+    WHY_, WHY_SZ = wimg(WS, f'{pre}-why', WW, WR, focus=WF)
+    STORY_, STORY_SZ = wimg(P['story'][0], f'{pre}-story', 900, 1.25, focus=P['story'][1])
+    GROUP_ = [wimg(f'images/학생/단체수업_0{i}.jpg', f'{pre}-group{i}', 600, 1.25, focus=(0.5, 0.55))[0] for i in (1, 2)]
+    WHY = [WHY_COMMON[0], ('PROFESSIONAL TEACHERS', P['why_teach']), WHY_COMMON[2], WHY_COMMON[3]]
+    STEPS = [('CONSULTATION', '상담', '배우려는 이유와 목표를 확인합니다. 체험수업은 네이버 플레이스에서 예약할 수 있어요.'), P['step2'],
+             ('PERSONAL LESSON', '1:1 레슨', '수준과 목표에 맞춘 1:1 수업.'),
+             ('FEEDBACK', '피드백', '수업 결과와 개선 방향을 함께 확인하고, 다음 목표를 정합니다.')]
+
+    def teacher_(t):
+        src, _ = wimg(t['photo'], f'{pre}-t-' + t['id'], 640, 1.25, focus=tuple(t.get('focus', (0.5, 0.35))), zoom=t.get('zoom', 1.0))
+        return f'''<article class="v-t">
+<img src="{src}" alt="{e(t['nameKo'])} {ko} 강사 · 에녹실용음악학원 시흥점" loading="lazy" width="640" height="800">
+<p class="v-subj"><i></i>{e(t['subject'])}</p>
+<h3><span class="en">{e(t['nameEn'])}</span><span class="ko">{e(t['nameKo'])}</span></h3>
+<ul>{''.join(f'<li>{e(c)}</li>' for c in t['career'])}</ul>
+</article>'''
+
+    stage_html = ''
+    if P['stage']:
+        SG, SG_SZ = wimg(P['stage'][0], f'{pre}-stage-teacher', 1055)
+        stage_html = f'<figure class="v-stage"><img src="{SG}" alt="{P["stage"][1]}" loading="lazy" width="{SG_SZ[0]}" height="{SG_SZ[1]}"><figcaption>ON STAGE · 무대 위 강사진</figcaption></figure>\n'
+    studio_html = ''
+    if P['studio']:
+        ids, cap, alt = P['studio']
+        srcs = [wimg(f'images/학생/스튜디오보컬_0{i}.jpg', f'{pre}-studio{i}', 600, 1.0, focus=(0.4, 0.55))[0] for i in ids]
+        studio_html = f'''<div class="v-std">{''.join(f'<figure><img src="{s}" alt="{alt}" loading="lazy" width="600" height="600"></figure>' for s in srcs)}</div>
+<p class="v-cap">{cap}</p>
+'''
+    rv_html = (f'''<p class="lh" style="margin-top:44px">{ko} 수강생 후기 · 네이버 플레이스</p>
+<div class="rvs">{''.join(rev_card(r) for r in RV)}</div>
+''') if RV else ''
+    res_html = (f'''<div><p class="lh">{ko} 전공 합격 · {years[0]}–{years[-1]}</p>
+<ul class="v-res">{''.join(f'<li><b>{e(s)}</b><span>{e(t)}</span></li>' for s, t in keys)}</ul>
+{('<p class="v-oth">그 밖에 ' + e(' · '.join(others)) + '</p>') if others else ''}
+<p class="v-note">학원이 게시한 합격자 명단에서 {ko} 전공만 옮겼습니다. 1단계 합격과 최종 합격을 나눠 적었어요.</p>
+<p class="v-more"><a href="../results/">연도별 합격자 명단 →</a></p></div>''') if years else '<div></div>'
+
+    secs = f'''<section class="v-hero">
+<img class="bg" src="{HERO_}" alt="{P['hero_alt']}" width="{HERO_SZ[0]}" height="{HERO_SZ[1]}" fetchpriority="high">
+<div class="in">
+<p class="kick">SIHEUNG {en} ACADEMY</p>
+<h1>{P['h1']}</h1>
+<p class="disp">{P['disp']}</p>
+<p class="sub">{P['sub']}</p>
+<div class="btns"><a class="pri" href="{e(BOOK)}" target="_blank" rel="noopener">체험수업 예약</a><a href="{e(C['kakao'])}" target="_blank" rel="noopener">{ko} 상담</a></div>
+<p class="foot"><b>ENOCH MUSIC ACADEMY</b><span>SIHEUNG · EUNHAENG-DONG</span></p>
+</div>
+</section><section class="v-sec" id="intro">
+{v_label('01', 'INTRODUCTION')}
+<p class="v-eye">시흥 은행동 {ko}학원 ENOCH</p>
+<h2>{P['intro_h2']}</h2>
+{''.join(f'<p class="v-body">{x}</p>' + chr(10) for x in P['intro'])}<div class="v-state"><p class="en">ONE-ON-ONE<br>{en} LESSON</p><p class="ko">같은 곡도, 사람마다 다르게 가르칩니다.<span>The same song, taught differently to each person.</span></p></div>
+</section><section class="v-sec" id="program">
+{v_label('02', en + ' PROGRAM')}
+<p class="v-disp">{P['prog_disp']}</p>
+<h2>{P['prog_h2']}</h2>
+<div class="v-prog">{''.join(f"""<article><p class="no">{no}</p><div><p class="en">{pen}</p><h3>{pko}</h3><p class="d">{d}</p><p class="lh">{lh}</p><ul>{''.join(f'<li>{e(x)}</li>' for x in li)}</ul>{more}</div></article>""" for no, pen, pko, lh, li, d, more in P['programs'])}</div>
+</section><section class="v-sec" id="why">
+{v_label('03', 'WHY ENOCH')}
+<h2>좋은 수업은<br>디테일에서 시작됩니다.</h2>
+<p class="v-eye2">ENOCH 1:1 {ko} 수업 방식</p>
+<div class="v-why"><figure><img src="{WHY_}" alt="{P['why_alt']}" loading="lazy" width="{WHY_SZ[0]}" height="{WHY_SZ[1]}"></figure>
+<ol>{''.join(f'<li><span>0{i + 1}</span><h3>{wen}</h3><p>{wko}</p></li>' for i, (wen, wko) in enumerate(WHY))}</ol></div>
+<div class="v-grp">{''.join(f'<figure><img src="{s}" alt="에녹실용음악학원 단체 수업 장면" loading="lazy" width="600" height="750"></figure>' for s in GROUP_)}<p>단체 수업</p></div>
+</section><section class="v-sec dark" id="process">
+{v_label('04', en + ' LESSON PROCESS')}
+<h2>{P['proc_h2']}</h2>
+<ol class="v-steps">{''.join(f'<li><span>0{i + 1}</span><p class="en">{sen}</p><h3>{sko}</h3><p>{d}</p></li>' for i, (sen, sko, d) in enumerate(STEPS))}</ol>
+</section><section class="v-sec" id="faculty">
+{v_label('05', 'FACULTY')}
+<p class="v-disp">MEET YOUR<br>{en} TEACHER</p>
+<h2>전문 {ko} 강사진</h2>
+<p class="v-body">{P['fac_body']}</p>
+{stage_html}<div class="v-ts">{''.join(teacher_(t) for t in TS)}</div>
+<p class="v-more"><a href="../teachers/">전체 강사진 보기 →</a></p>
+</section><section class="v-sec" id="story">
+{v_label('06', 'STUDENT STORY')}
+<p class="v-disp">THEIR MUSIC<br>JOURNEY</p>
+<h2>{ko} 수강생 후기와 합격</h2>
+<div class="v-story">
+{res_html}
+<div><figure class="v-sil"><img src="{STORY_}" alt="{P['story'][2]}" loading="lazy" width="{STORY_SZ[0]}" height="{STORY_SZ[1]}"></figure></div>
+</div>
+{studio_html}{rv_html}<p class="v-more"><a href="../reviews/">전체 후기 보기 →</a></p>
+</section><section class="v-sec" id="facility">
+{v_label('07', 'FACILITY')}
+<p class="v-disp">A SPACE TO<br>MAKE MUSIC</p>
+<h2>{ko} 레슨 공간 및 시설</h2>
+<p class="v-eye2">취미관 70평 · 입시관 130평 · 연습실 25개</p>
+<div class="v-gal">{''.join(f'<figure><img src="{wimg(s, pre + "-s-" + n, 800, 1.25, focus=f)[0]}" alt="에녹실용음악학원 시흥점 {c}" loading="lazy" width="800" height="1000"><figcaption>{c}</figcaption></figure>' for s, n, c, f in P['spaces'])}</div>
+</section><section class="v-sec" id="location">
+{v_label('08', 'LOCATION & CONTACT')}
+<p class="v-disp">YOUR MUSIC<br>STARTS HERE.</p>
+<h2>시흥 {ko}학원 오시는 길</h2>
+<dl class="v-info">
+<dt>ADDRESS</dt><dd>{e(B['name'])}<br>{e(B['address'])}<small>{e(B['directions'])}</small></dd>
+<dt>HOURS</dt><dd>평일 13:00–22:00<br>토요일 10:00–18:00<br>일요일 휴무</dd>
+<dt>CALL</dt><dd><a href="{TEL}">{e(B['phone'].replace(' ', '-'))}</a></dd>
+</dl>
+<div class="v-go"><a class="pri" href="{e(BOOK)}" target="_blank" rel="noopener">체험수업 예약 <small>네이버 예약</small></a><a href="{e(C['naverMap'])}" target="_blank" rel="noopener">네이버 지도 <small>길 찾기</small></a><a href="{e(C['kakao'])}" target="_blank" rel="noopener">카카오톡 상담</a><a href="{e(C['naverTalk'])}" target="_blank" rel="noopener">네이버 톡톡</a></div>
+</section><section class="v-end">
+<p class="t">{P['end']}</p>
+<p class="n">ENOCH MUSIC ACADEMY</p>
+<a class="b" href="{e(C['kakao'])}" target="_blank" rel="noopener">{ko} 레슨 상담하기 →</a>
+</section>'''
+
+    school = {"@type": "MusicSchool", "@id": (SITE_URL or '') + '#school', "name": B['name'], "alternateName": [B['nameEn'], "에녹실용음악학원"],
+              "url": SITE_URL or None, "telephone": "+82-31-315-3666",
+              "address": {"@type": "PostalAddress", "streetAddress": "은행로 157 호정빌딩 2층", "addressLocality": "시흥시", "addressRegion": "경기", "addressCountry": "KR"},
+              "openingHoursSpecification": [
+                  {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "13:00", "closes": "22:00"},
+                  {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "18:00"}]}
+    school = {k: v for k, v in school.items() if v}
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "name": P['title'], "description": P['desc'], "url": url or None, "about": {"@id": school['@id']}},
+        school,
+        *[{"@type": "Course", "name": f'{pko} ({pen.title()})', "description": d, "provider": {"@id": school['@id']},
+           "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "onsite", "location": B['address']}} for _, pen, pko, _, _, d, _ in P['programs']],
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "에녹실용음악학원", "item": SITE_URL or "../"},
+            {"@type": "ListItem", "position": 2, "name": f"시흥 {ko}학원 · {ko} 레슨", "item": url or "./"}]}]}
+    css = V_CSS.replace('object-position:54% 0;', f"object-position:{P['hero_pos'][0]};").replace(' .v-hero .bg{object-position:50% 20%}', f" .v-hero .bg{{object-position:{P['hero_pos'][1]}}}")
+    html_ = f"""<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{e(P['title'])}</title>
+<meta name="description" content="{e(P['desc'])}">
+<meta name="keywords" content="{e(P['keywords'])}">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{e(P['title'])}">
+<meta property="og:description" content="{e(P['desc'])}">
+<meta property="og:image" content="{SITE_URL}{HERO_.replace('../', '')}">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="ko_KR">
+{f'<link rel="canonical" href="{url}">' if url else ''}
+<link rel="preload" as="image" href="{HERO_}" fetchpriority="high">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<style>{SUB_CSS + REV_CSS + css + VT_CSS}</style>
+</head>
+<body>
+<div class="wrap">
+<header><a href="../">← ENOCH MUSIC ACADEMY</a><a href="#location">상담 →</a></header>
+<nav class="switch"><a href="#program">과정</a><a href="#why">수업 방식</a><a href="#faculty">강사진</a><a href="#story">후기 · 합격</a><a href="#facility">공간</a><a href="#location">오시는 길</a></nav>
+<main>
+{secs}
+</main>
+{footer}
+</div>
+<div class="dock"><div class="ctas">{ctas}</div></div>
+</body>
+</html>"""
+    os.makedirs(os.path.join(DIST, slug), exist_ok=True)
+    open(os.path.join(DIST, slug, 'index.html'), 'w', encoding='utf-8').write(html_)
+
+    # llms.txt에 과목 요약
+    lp = os.path.join(DIST, 'llms.txt')
+    l = open(lp, encoding='utf-8').read()
+    if f'## {ko} 레슨' not in l:
+        tl = '\n'.join(f"- {t['nameKo']}({t['nameEn']}, {t['subject']}): " + ' / '.join(t['career'][:4]) for t in TS)
+        pl = '\n'.join(f"- {pko} ({pen.title()}): {d} 내용: {', '.join(li)}" for _, pen, pko, _, li, d, _ in P['programs'])
+        rl = '\n'.join(f'- {s}: {t}' for s, t in keys)
+        vl = '\n'.join('- "' + (r['text'] if len(r['text']) < 160 else r['text'][:157] + '…') + '" — ' + ' · '.join(x for x in (r.get('author'), rev_meta(r)) if x) for r in RV)
+        sec = f"""## {ko} 레슨 (시흥 {ko}학원 · 은행동 · 대야역)
+- 페이지: [시흥 {ko}학원 · 1:1 {ko}레슨]({U}{slug}/)
+- 대상: {P['llm_target']}
+- 수업 과정: 상담(목적 · 목표 확인, 체험수업은 네이버 플레이스 예약) → {P['step_llm']} → 1:1 레슨 → 피드백과 다음 목표 설정
+- 함께 들을 수 있는 수업: 합주 · 화성학 · 미디작곡 단체 수업. 연습실 25개 매일 1시간 무료
+
+### {ko} 과정
+{pl}
+
+### {ko} 강사진
+{tl}
+"""
+        if years:
+            sec += f"\n### {ko} 전공 합격 ({years[0]}–{years[-1]}학년도, 학원 게시 명단 기준)\n{rl}\n" + (f"- 그 밖에: {', '.join(others)}\n" if others else '')
+        if RV:
+            sec += f"\n### {ko} 수강생 후기 (네이버 플레이스)\n{vl}\n"
+        l = l.replace('## 기본 정보', sec + '\n## 기본 정보', 1)
+        l = l.replace(f'- [{ko} 레슨]({U}{slug}/)\n', f"- [{ko} 레슨]({U}{slug}/): {P['llm_link']}\n", 1)
+        open(lp, 'w', encoding='utf-8').write(l)
+    return len(TS), len(RV), len(keys)
+
+
+for _P in LANDINGS:
+    print('landing', _P['slug'], build_landing(_P))
