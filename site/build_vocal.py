@@ -26,9 +26,11 @@ def wimg(src, name, w, ratio=None, focus=(0.5, 0.5), zoom=1.0):
 
 
 # ── 사진 ──
-V_HERO, V_HERO_SZ = wimg('images/공간/보컬부스_02.jpg', 'hero', 1200, 1.5, focus=(0.6, 0.45))
+V_HERO, V_HERO_SZ = wimg('images/학생/보컬메인_01.jpg', 'hero', 800)  # 메인 사진: 2026 국제예대 합격생 (2026-12-14 원장님 지정, 사진 속 글귀는 잘라냄)
 V_WHY, V_WHY_SZ = wimg('images/공간/보컬부스_03.jpg', 'why', 1000, 1.25, focus=(0.6, 0.35))
-V_STORY, V_STORY_SZ = wimg('images/학생/보컬연습_실루엣_01.jpg', 'story', 900, 1.25, focus=(0.5, 0.4))
+V_STORY, V_STORY_SZ = wimg('images/학생/스튜디오보컬_06.jpg', 'story', 900, 1.25, focus=(0.45, 0.5))  # 얼굴 가린 수강생 사진 (2026-12-14 원장님 제공)
+V_GROUP = [wimg(f'images/학생/단체수업_0{i}.jpg', f'group{i}', 600, 1.25, focus=(0.5, 0.55))[0] for i in (1, 2)]
+V_STUDIO = [wimg(f'images/학생/스튜디오보컬_0{i}.jpg', f'studio{i}', 600, 1.0, focus=(0.4, 0.55))[0] for i in (1, 2, 3, 5)]
 V_SPACES = [('images/공간/보컬부스_01.jpg', 'booth', '보컬 레슨실', (0.4, 0.5)),
             ('images/공간/녹음부스_01.jpg', 'recording', '녹음 부스', (0.5, 0.4)),
             ('images/공간/무대_02.jpg', 'stage', '합주 무대', (0.5, 0.5)),
@@ -104,7 +106,7 @@ def v_label(no, en):
 
 BOOK = C.get('naverPlace') or C['naverMap']
 sec01 = f'''<section class="v-hero">
-<img class="bg" src="{V_HERO}" alt="에녹실용음악학원 시흥점 보컬 레슨실 마이크" width="{V_HERO_SZ[0]}" height="{V_HERO_SZ[1]}" fetchpriority="high">
+<img class="bg" src="{V_HERO}" alt="에녹실용음악학원 시흥점 보컬 수강생이 기타를 치며 노래하는 모습" width="{V_HERO_SZ[0]}" height="{V_HERO_SZ[1]}" fetchpriority="high">
 <div class="in">
 <p class="kick">SIHEUNG VOCAL ACADEMY</p>
 <h1>시흥 보컬학원, ENOCH 1:1 보컬레슨</h1>
@@ -137,6 +139,7 @@ sec04 = f'''<section class="v-sec" id="why">
 <p class="v-eye2">ENOCH 1:1 보컬 수업 방식</p>
 <div class="v-why"><figure><img src="{V_WHY}" alt="에녹실용음악학원 보컬 부스 콘덴서 마이크" loading="lazy" width="{V_WHY_SZ[0]}" height="{V_WHY_SZ[1]}"></figure>
 <ol>{''.join(f'<li><span>0{i + 1}</span><h3>{en}</h3><p>{ko}</p></li>' for i, (en, ko) in enumerate(WHY))}</ol></div>
+<div class="v-grp">{''.join(f'<figure><img src="{s}" alt="에녹실용음악학원 단체 수업 장면" loading="lazy" width="600" height="750"></figure>' for s in V_GROUP)}<p>단체 수업</p></div>
 </section>'''
 
 sec05 = f'''<section class="v-sec dark" id="process">
@@ -164,8 +167,10 @@ sec07 = f'''<section class="v-sec" id="story">
 <p class="v-oth">그 밖에 {e(' · '.join(_others))}</p>
 <p class="v-note">학원이 게시한 합격자 명단에서 보컬 전공만 옮겼습니다. 1단계 합격과 최종 합격을 나눠 적었어요.</p>
 <p class="v-more"><a href="../results/">연도별 합격자 명단 →</a></p></div>
-<div><figure class="v-sil"><img src="{V_STORY}" alt="에녹실용음악학원 연습실에서 노래 연습 중인 수강생 실루엣" loading="lazy" width="{V_STORY_SZ[0]}" height="{V_STORY_SZ[1]}"></figure></div>
+<div><figure class="v-sil"><img src="{V_STORY}" alt="에녹실용음악학원 스튜디오에서 노래하는 수강생" loading="lazy" width="{V_STORY_SZ[0]}" height="{V_STORY_SZ[1]}"></figure></div>
 </div>
+<div class="v-std">{''.join(f'<figure><img src="{s}" alt="에녹실용음악학원 스튜디오에서 노래하는 수강생" loading="lazy" width="600" height="600"></figure>' for s in V_STUDIO)}</div>
+<p class="v-cap">스튜디오에서 노래하는 수강생들</p>
 <p class="lh" style="margin-top:44px">보컬 수강생 후기 · 네이버 플레이스</p>
 <div class="rvs">{''.join(rev_card(r) for r in V_REVS)}</div>
 <p class="v-more"><a href="../reviews/">전체 후기 보기 →</a></p>
@@ -217,8 +222,8 @@ V_LD = {"@context": "https://schema.org", "@graph": [
 V_CSS = """
 .wrap{max-width:none}
 .v-hero{position:relative;min-height:calc(100svh - 106px);background:#0E0E0E;color:var(--iv);overflow:hidden;display:flex;align-items:flex-end}
-.v-hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;filter:brightness(.62) contrast(1.05) saturate(.85)}
-.v-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 62%,rgba(0,0,0,.9))}
+.v-hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:54% 0;filter:brightness(.8) saturate(.9)}
+.v-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 25%,rgba(0,0,0,.5) 55%,rgba(0,0,0,.92))}
 .v-hero .in{position:relative;z-index:2;padding:120px 20px 96px;width:100%}
 .v-hero .kick{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:#d8d2c7}
 .v-hero h1{font-size:14px;font-weight:600;letter-spacing:.01em;margin-top:10px;color:#e9e4da}
@@ -278,7 +283,10 @@ V_CSS = """
 .v-res b{font-size:18px;letter-spacing:-.02em}.v-res span{font-family:var(--mono);font-size:11px;color:#55524d;text-align:right;letter-spacing:.04em}
 .v-oth{margin-top:14px;font-size:13px;line-height:1.7;color:#55524d}
 .v-note{margin-top:8px;font-size:12px;color:var(--gy);line-height:1.6}
-.v-sil img{width:100%;height:auto;filter:grayscale(1) contrast(1.05)}
+.v-sil img{width:100%;height:auto;filter:saturate(.8)}
+.v-grp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:28px}.v-grp img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;filter:saturate(.8)}.v-grp p{grid-column:1/-1;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--gy)}
+.v-std{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:36px}.v-std img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;filter:saturate(.8)}
+.v-cap{margin-top:8px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--gy)}
 .v-gal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:30px}
 .v-gal figure:first-child{grid-column:1/-1}
 .v-gal img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;filter:saturate(.85)}
@@ -299,7 +307,8 @@ V_CSS = """
 footer{padding-bottom:110px}
 @media (min-width:900px){
  .v-hero .in{padding:0 56px 96px;max-width:1240px;margin:0 auto}
- .v-hero .bg{object-position:60% 45%}
+ .v-hero .bg{object-position:50% 20%}
+ .v-hero:after{background:linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.55) 40%,rgba(0,0,0,0) 70%)}
  .v-sec{padding:120px 56px}.v-sec>*{max-width:1128px;margin-left:auto;margin-right:auto}
  .v-sec h2{font-size:40px}
  .v-prog article{grid-template-columns:120px 1fr}.v-prog article>div{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
@@ -310,6 +319,7 @@ footer{padding-bottom:110px}
  .v-steps li{grid-template-columns:1fr;padding:26px 24px 26px 0;border-bottom:0;border-right:1px solid #2c2c2c;margin-right:24px}
  .v-steps li:last-child{border-right:0}.v-steps span{grid-row:auto;margin-bottom:28px}
  .v-ts{grid-template-columns:repeat(5,1fr);gap:20px}
+ .v-std{grid-template-columns:repeat(4,1fr);gap:12px}.v-grp{grid-column:1/-1;grid-template-columns:1fr 1fr 2fr}.v-grp p{grid-column:auto;align-self:end}
  .v-story{grid-template-columns:1.2fr 1fr;gap:56px}
  .rvs{display:grid;grid-template-columns:repeat(3,1fr);column-gap:40px}
  .v-gal{grid-template-columns:repeat(4,1fr);gap:12px}.v-gal figure:first-child{grid-column:span 2;grid-row:span 2}.v-gal figure:first-child img{aspect-ratio:auto;height:100%}
