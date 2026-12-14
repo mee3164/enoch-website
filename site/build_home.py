@@ -99,7 +99,26 @@ NEWS.append(('강사', f"{_newt['nameKo']} 선생님 · {SUBJ_KO.get(_newt['subj
 NEWS.append(('후기', f'수강생 후기 {len(REVS)}개를 모았습니다', 'REVIEWS', 'reviews/'))
 news_html = ''.join(f'<a class="nc" href="{u}"><i{" class=s" if t != "합격" else ""}>{t}</i><b>{e(h)}</b><small>{e(m)}</small></a>' for t, h, m, u in NEWS)
 TICKS = ' · '.join(k['name'] for k in KEYS) + ' · 서울실용음악고등학교 · 서울공연예술고등학교 · 한림연예예술고등학교'
-menu_html = ''.join(f'<a class="mt" href="{k}/"><span>0{i + 1}</span><b>{ko}</b><i>{en}</i></a>' for i, (k, ko, en) in enumerate(MENU))
+# 메뉴: 카테고리를 누르면 펼쳐지는 방식 (2026-12-14 원장님 선택, 샘플 output/홈페이지_샘플/menu_v1.html A안)
+_BOOK = C.get('naverPlace') or C['naverMap']
+MENU_CATS = [
+    ('학원 소개', 'ABOUT', [('ENOCH의 원칙', 'THE ENOCH WAY', 'lesson/#about'), ('시설 · 공간', '', 'space/'), ('수강생 후기', '', 'reviews/')]),
+    ('시설 안내', 'FACILITY', [('취미관 · 70평', '', 'space/'), ('입시관 · 130평', '', 'admission/#campus'), ('연습실 25개 · 매일 1시간 무료', '', 'space/'), ('입시반 전용 스튜디오', '', 'space/')]),
+    ('과목 · 강사', 'LESSON', [(SUBJ_KO[x], x.upper(), SLUG[x] + '/') for x in subjects] + [('강사진 전체', '', 'teachers/')]),
+    ('입시 · 합격', 'ADMISSION', [('입시 과정', '', 'admission/'), ('주요 학교 합격', 'KEY SCHOOLS', 'admission/#keys'), ('연도별 합격자 명단', 'RESULTS', 'results/'), ('입시 후기', '', 'reviews/#exam')]),
+    ('수강 안내', 'COURSE', [('1:1 레슨 · 단체 수업', '', 'lesson/#lesson'), ('레슨비', '', 'lesson/#price'), ('체험수업 예약', 'NAVER', _BOOK)]),
+    ('후기', 'REVIEWS', [('입시 후기', '', 'reviews/#exam'), ('취미 · 성인 후기', '', 'reviews/#hobby')]),
+    ('오시는 길 · 상담', 'VISIT', [('오시는 길', '', 'visit/#visit'), ('자주 묻는 질문', 'FAQ', 'visit/#faq'), ('상담 예약', '', 'visit/#contact')]),
+]
+
+
+def _mi(t, en, u):
+    ext = ' target="_blank" rel="noopener"' if u.startswith('http') else ''
+    return f'<li><a href="{e(u)}"{ext}><span>{e(t)}' + (f'<small>{e(en)}</small>' if en else '') + '</span></a></li>'
+
+
+menu_html = ''.join(f'<details class="mc"><summary><span>0{i + 1}</span><b>{ko}</b><i>{en}</i></summary><ul>{"".join(_mi(*x) for x in items)}</ul></details>'
+                    for i, (ko, en, items) in enumerate(MENU_CATS))
 proof = '<b>서울예대 · 동아방송예대 최종 합격</b> · 호원대 5년 연속 합격 · 입시관 130평'
 NOW_TXT = C.get('now') or '2027 입시반 · 겨울 신규 상담 진행 중'
 
@@ -137,11 +156,21 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .menu{position:fixed;inset:0;z-index:20;background:var(--bk);padding:20px;display:flex;flex-direction:column;clip-path:circle(0 at calc(100% - 44px) 32px);transition:clip-path .7s cubic-bezier(.7,0,.2,1);visibility:hidden}
 .menu.on{clip-path:circle(150% at calc(100% - 44px) 32px);visibility:visible}
 .menu .top{position:static;padding:0 0 18px;border-bottom:1px solid #2a2a2a}
-.ml{flex:1;display:flex;flex-direction:column;justify-content:center}
-.mt{display:grid;grid-template-columns:36px 1fr auto;align-items:baseline;padding:12px 0;border-bottom:1px solid #222;opacity:0;transform:translateX(-14px);transition:.5s}
-.menu.on .mt{opacity:1;transform:none}
-.mt span{font-family:var(--mono);font-size:11px;color:#777}.mt b{font-size:30px;letter-spacing:-.03em;font-weight:700}.mt i{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:#777}
-.mt:hover b{color:var(--lime)}
+.ml{flex:1;padding:6px 0 20px}
+.menu{overflow-y:auto}
+.mc{border-bottom:1px solid #222;opacity:0;transform:translateX(-14px);transition:.5s}
+.menu.on .mc{opacity:1;transform:none}
+.mc summary{list-style:none;display:grid;grid-template-columns:34px 1fr auto 20px;align-items:baseline;padding:16px 0;cursor:pointer}
+.mc summary::-webkit-details-marker{display:none}
+.mc summary span{font-family:var(--mono);font-size:11px;color:#777}
+.mc summary b{font-size:26px;letter-spacing:-.03em;font-weight:700}
+.mc summary i{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:#777;margin-right:10px}
+.mc summary:after{content:"+";font-family:var(--mono);font-size:18px;color:#aaa;text-align:right}
+.mc[open] summary:after{content:"−";color:var(--lime)}.mc[open] summary b{color:var(--lime)}
+.mc ul{list-style:none;padding:0 0 16px 34px}
+.mc li a{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid #1c1c1c;font-size:16px;color:#d8d2c7}
+.mc li a:after{content:"→";color:#666}.mc li a:hover{color:var(--lime)}
+.mc li small{font-family:var(--mono);font-size:10px;color:#777;letter-spacing:.08em;margin-left:8px}
 .menu .foot{font-size:12px;color:#888;line-height:1.7;padding-top:14px;border-top:1px solid #2a2a2a}
 .info{background:var(--iv);color:#111;padding:44px 20px 60px}
 .info .k{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--gy)}
@@ -156,7 +185,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .info .addr{margin-top:28px;font-size:12px;color:#55524D;line-height:1.8}
 @media (min-width:900px){
  .top{padding:26px 48px}.mid{left:48px;right:48px;max-width:960px}.news .h{padding:0 48px 10px}.nr{padding:0 48px 14px}.nc{flex-basis:28%}
- .menu{padding:26px 48px}.ml{max-width:900px}.mt b{font-size:56px}
+ .menu{padding:26px 48px}.ml{max-width:900px;width:100%;margin:0 auto}.mc summary b{font-size:40px}.mc summary{grid-template-columns:56px 1fr auto 24px;padding:20px 0}.mc ul{padding-left:56px;columns:2;column-gap:40px}.mc li{break-inside:avoid}
  .info{padding:72px 48px 90px}.info>div{max-width:900px;margin:0 auto}.info h2{font-size:34px}
 }
 """
