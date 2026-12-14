@@ -65,7 +65,7 @@ SPACES = [('images/공간/메인_기타보컬_01.jpg', 'space-guitar-vocal', '�
           ('images/공간/보컬부스_03.jpg', 'space-vocal', '보컬 부스'),
           ('images/공간/미디룸_01.jpg', 'space-midi', '미디 작업실'),
           ('images/공간/상담실_01.jpg', 'space-consult', '상담실')]
-SUBJ_KO = {'Vocal': '보컬', 'Guitar': '기타', 'Drum': '드럼', 'Bass': '베이스', 'Piano': '피아노', 'MIDI': '미디 · 작곡', 'Composition': '작곡'}
+SUBJ_KO = {'Vocal': '보컬', 'Guitar': '기타', 'Drum': '드럼', 'Bass': '베이스', 'Piano': '피아노', 'MIDI': '미디', 'Composition': '작곡'}
 
 # ── 섹션 ───────────────────────────────
 def label(no, en):
@@ -95,7 +95,7 @@ sec_lesson = f'''<section id="lesson" class="sec">
 </div>
 </section>'''
 
-FILTERS = [('ALL', '전체'), ('Vocal', '보컬'), ('Guitar', '기타'), ('Drum', '드럼'), ('Bass', '베이스'), ('Piano', '피아노'), ('MIDI', '미디 · 작곡'), ('작곡', '작곡')]
+FILTERS = [('ALL', '전체'), ('Vocal', '보컬'), ('Guitar', '기타'), ('Drum', '드럼'), ('Bass', '베이스'), ('Piano', '피아노'), ('MIDI', '미디'), ('작곡', '작곡')]
 def teacher(t):
     p = img(t['photo'], 't-' + t['id'], 720, 1.25, focus=tuple(t.get('focus', (0.5, 0.35))), zoom=t.get('zoom', 1.0))
     car = ''.join(f'<li>{e(c)}</li>' for c in t['career'])

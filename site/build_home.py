@@ -104,7 +104,7 @@ _BOOK = C.get('naverPlace') or C['naverMap']
 MENU_CATS = [
     ('학원 소개', 'ABOUT', [('ENOCH의 원칙', 'THE ENOCH WAY', 'lesson/#about'), ('시설 · 공간', '', 'space/'), ('수강생 후기', '', 'reviews/')]),
     ('시설 안내', 'FACILITY', [('취미관 · 70평', '', 'space/'), ('입시관 · 130평', '', 'admission/#campus'), ('연습실 25개 · 매일 1시간 무료', '', 'space/'), ('입시반 전용 스튜디오', '', 'space/')]),
-    ('과목 · 강사', 'LESSON', [('미디 · 작곡' if x == 'MIDI' else SUBJ_KO[x], x.upper(), SLUG[x] + '/') for x in subjects] + [('강사진 전체', '', 'teachers/')]),
+    ('과목 · 강사', 'LESSON', [(SUBJ_KO[x], x.upper(), SLUG[x] + '/') for x in subjects] + [('강사진 전체', '', 'teachers/')]),
     ('입시 · 합격', 'ADMISSION', [('입시 과정', '', 'admission/'), ('주요 학교 합격', 'KEY SCHOOLS', 'admission/#keys'), ('연도별 합격자 명단', 'RESULTS', 'results/'), ('입시 후기', '', 'reviews/#exam')]),
     ('수강 안내', 'COURSE', [('1:1 레슨 · 단체 수업', '', 'lesson/#lesson'), ('레슨비', '', 'lesson/#price'), ('체험수업 예약', 'NAVER', _BOOK)]),
     ('후기', 'REVIEWS', [('입시 후기', '', 'reviews/#exam'), ('취미 · 성인 후기', '', 'reviews/#hobby')]),
@@ -216,7 +216,7 @@ home = f"""{head}<style>{fonts}{HOME_CSS}{VT_CSS}</style>
  <p class="k">ABOUT · 에녹실용음악학원 시흥점</p>
  <h2>시흥 · 대야역 실용음악학원</h2>
  <p class="l">취미관(70평)과 입시관(130평)을 나눠 운영합니다. 보컬 · 기타 · 드럼 · 베이스 · 피아노 · 미디 · 작곡, 모든 과정 1:1 레슨에 합주 · 화성학 · 미디작곡 단체 수업. 서울예술대 · 동아방송예술대 최종 합격, 호원대 5년 연속 합격. 수강생은 연습실 25개를 매일 1시간 무료로 씁니다.</p>
- <p class="sj">과목별 레슨 · {' · '.join(f'<a href="{SLUG[x]}/">' + ('시흥 보컬 레슨' if x == 'Vocal' else '미디 · 작곡' if x == 'MIDI' else SUBJ_KO[x]) + '</a>' for x in subjects)}</p>
+ <p class="sj">과목별 레슨 · {' · '.join(f'<a href="{SLUG[x]}/">' + ('시흥 보컬 레슨' if x == 'Vocal' else SUBJ_KO[x]) + '</a>' for x in subjects)}</p>
  <div class="go"><a href="{e(C.get('naverPlace') or C['naverMap'])}" target="_blank" rel="noopener">체험수업 예약</a><a href="{e(C['kakao'])}" target="_blank" rel="noopener">카카오톡 상담</a></div>
  <div class="faq">{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)}</div>
  <p class="addr">{e(B['name'])} · {e(B['address'])} · {e(B['phone'])}<br>{e(B['hours'])} · {e(B['directions'])}</p>
