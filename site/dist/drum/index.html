@@ -334,6 +334,43 @@ footer{padding-bottom:110px}
  .mg-toc{grid-template-columns:repeat(8,1fr);max-width:1128px;margin:48px auto 0}
  .mg-toc li{border-right:1px solid var(--ln)}.mg-toc li:last-child{border-right:0}.mg-toc a,.mg-toc li:nth-child(odd) a{padding:14px 12px}
 }
+/* 상세페이지 A안 + 입체감 (2026-12-14): 흰 바탕 · 여백 · 겹친 사진 · 고스트 영문 · 스크롤/마우스 시차 */
+body{background:#fff}
+header{background:rgba(255,255,255,.92)!important;border-bottom:1px solid #eee!important;font-family:P,sans-serif!important;letter-spacing:.01em!important;font-size:13px!important;font-weight:600}
+.hx{background:#fff;color:#111;overflow:hidden}
+.hx-in{padding:28px 20px 0}
+.hx-crumb{font-size:12px;color:#9a9a9a;display:flex;gap:6px}.hx-crumb a{text-decoration:none}
+.hx-tag{font-size:13px;font-weight:500;color:#8A8A8A;margin-top:22px}
+.hx-title{font-size:40px;font-weight:300;letter-spacing:-.045em;line-height:1.18;margin:12px 0 18px}
+.hx-title b{font-weight:700}
+.hx-lead{font-size:15px;line-height:1.75;color:#55524d;max-width:440px}
+.hx-cta{display:flex;gap:22px;margin-top:24px;font-size:15px;font-weight:600}
+.hx-cta a{text-decoration:none;border-bottom:1.5px solid #111;padding-bottom:3px}
+.hx-cta a.g{color:#8A8A8A;border-color:#d6d6d6}
+.hx-facts{display:flex;flex-wrap:wrap;gap:18px 28px;margin-top:30px}
+.hx-facts dt{font-size:11px;color:#9a9a9a}.hx-facts dd{font-size:14px;font-weight:600;margin-top:3px}
+.hx-vis{position:relative;margin:40px 0 0;padding:0 0 70px 0;perspective:1200px}
+.hx-ghost{position:absolute;left:-6px;top:-34px;font-family:"Helvetica Neue",Helvetica,Arial,P,sans-serif;font-weight:700;font-size:28vw;letter-spacing:-.06em;line-height:1;color:#F2F0EC;z-index:0;white-space:nowrap;pointer-events:none}
+.hx-main{position:relative;z-index:1;width:82%;margin-left:auto;aspect-ratio:4/5;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.35);will-change:transform;transition:transform .2s ease-out}
+.hx-main img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.hx-sub{position:absolute;z-index:2;left:0;bottom:0;width:44%;aspect-ratio:4/5;overflow:hidden;border:6px solid #fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.4);will-change:transform;transition:transform .2s ease-out}
+.hx-sub img{width:100%;height:100%;object-fit:cover}
+.hx-toc{display:flex;gap:20px;overflow-x:auto;padding:22px 20px;margin-top:10px;border-top:1px solid #eee;font-size:13px;color:#55524d;scrollbar-width:none;white-space:nowrap}
+.hx-toc a{text-decoration:none}.hx-toc a:hover{color:#111}
+.hx .fade{opacity:0;transform:translateY(16px);animation:hxup .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes hxup{to{opacity:1;transform:none}}
+.v-sec{background:#fff!important}.v-sec.dark{background:#111!important}
+.v-k{font-family:P,sans-serif!important;letter-spacing:.04em!important;border-bottom:0!important;padding-bottom:0!important;font-size:12px!important}
+.v-disp{color:#111}
+@media (min-width:900px){
+ .hx-in{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:center;max-width:1320px;margin:0 auto;padding:70px 64px 30px}
+ .hx-title{font-size:68px}
+ .hx-vis{margin:0;padding:40px 0 90px}
+ .hx-ghost{font-size:220px;top:-10px;left:-40px}
+ .hx-sub{width:40%;left:-30px}
+ .hx-toc{justify-content:center;gap:36px;padding:26px 64px}
+}
+@media (prefers-reduced-motion:reduce){.hx-main,.hx-sub{transition:none}}
 
 @view-transition{navigation:auto}
 ::view-transition-old(root){animation:vt-out .45s ease both}
@@ -347,23 +384,23 @@ footer{padding-bottom:110px}
 <div class="wrap">
 <header><a href="../">← ENOCH MUSIC ACADEMY</a><a href="#location">상담 →</a></header>
 <main>
-<section class="mg">
-<div class="mg-bar"><span>LESSON GUIDE</span><span>03 — DRUM</span></div>
-<div class="mg-grid">
-<div class="mg-a">
-<p class="mg-crumb"><a href="../">HOME</a> / <a href="../lesson/">LESSON</a> / DRUM</p>
-<p class="mg-en">DRUM</p>
-<h1>시흥 드럼학원, ENOCH 1:1 드럼레슨</h1>
-<p class="mg-title">곡 전체를<br>움직이는 박.</p>
-<p class="mg-lead">처음 스틱을 잡는 성인부터 경희대 합격생까지, 모두 1:1 레슨으로.</p>
+<section class="hx" id="top">
+<div class="hx-in">
+<div class="hx-txt">
+<p class="hx-crumb"><a href="../">홈</a><span>/</span><a href="../lesson/">레슨</a><span>/</span>드럼</p>
+<h1 class="hx-tag">시흥 드럼학원, ENOCH 1:1 드럼레슨</h1>
+<p class="hx-title"><span>곡 전체를</span><br><b>움직이는 박.</b></p>
+<p class="hx-lead">처음 스틱을 잡는 성인부터 경희대 합격생까지, 모두 1:1 레슨으로.</p>
+<div class="hx-cta"><a href="https://booking.naver.com/booking/6/bizes/387434" target="_blank" rel="noopener">체험수업 예약</a><a class="g" href="https://pf.kakao.com/_wpDYj/chat" target="_blank" rel="noopener">드럼 상담하기</a></div>
+<dl class="hx-facts"><div><dt>연습실</dt><dd>25개 · 수강생 매일 1시간 무료</dd></div><div><dt>강사</dt><dd>한상희 선생님</dd></div><div><dt>합격</dt><dd>경희대 최종 합격 외</dd></div></dl>
 </div>
-<figure class="mg-ph"><img src="../img/d-hero.webp" alt="에녹실용음악학원 시흥점 드럼 레슨실의 드럼 세트와 마이크" width="1200" height="1800" fetchpriority="high" style="object-position:50% 60%"><figcaption><span>FIG. 03</span>ENOCH DRUM LESSON</figcaption></figure>
-<div class="mg-b">
-<dl class="mg-spec"><dt>대상</dt><dd>입문 · 성인 취미 · 실용음악과 입시 · 전문</dd><dt>수업</dt><dd>1:1 개인 레슨</dd><dt>함께</dt><dd>합주 · 화성학 · 미디작곡 단체 수업</dd><dt>연습실</dt><dd>25개 · 수강생 매일 1시간 무료</dd><dt>강사</dt><dd>한상희 선생님</dd><dt>합격</dt><dd>경희대 최종 합격 외</dd><dt>위치</dt><dd>대야역 도보 10–15분 · 호정빌딩 2층</dd></dl>
-<div class="mg-btn"><a class="pri" href="https://booking.naver.com/booking/6/bizes/387434" target="_blank" rel="noopener">체험수업 예약 →</a><a href="https://pf.kakao.com/_wpDYj/chat" target="_blank" rel="noopener">드럼 상담</a></div>
+<div class="hx-vis" aria-hidden="false">
+<p class="hx-ghost" aria-hidden="true">DRUM</p>
+<figure class="hx-main" data-d="0.06"><img src="../img/d-hero.webp" alt="에녹실용음악학원 시흥점 드럼 레슨실의 드럼 세트와 마이크" width="1200" height="1800" fetchpriority="high" style="object-position:50% 60%"></figure>
+<figure class="hx-sub" data-d="-0.12"><img src="../img/d-s-studio.webp" alt="에녹실용음악학원 시흥점 드럼 스튜디오" width="800" height="1000"></figure>
 </div>
 </div>
-<ol class="mg-toc"><li><a href="#intro"><span>01</span>소개</a></li><li><a href="#program"><span>02</span>과정</a></li><li><a href="#why"><span>03</span>수업 방식</a></li><li><a href="#process"><span>04</span>수업 과정</a></li><li><a href="#faculty"><span>05</span>강사진</a></li><li><a href="#story"><span>06</span>후기 · 합격</a></li><li><a href="#facility"><span>07</span>시설</a></li><li><a href="#location"><span>08</span>오시는 길</a></li></ol>
+<nav class="hx-toc"><a href="#intro">소개</a><a href="#program">과정</a><a href="#why">수업 방식</a><a href="#process">수업 과정</a><a href="#faculty">강사진</a><a href="#story">후기 · 합격</a><a href="#facility">시설</a><a href="#location">오시는 길</a></nav>
 </section><section class="v-sec" id="intro">
 <p class="v-k"><span>01</span>INTRODUCTION</p>
 <p class="v-eye">시흥 은행동 드럼학원 ENOCH</p>
@@ -443,5 +480,6 @@ footer{padding-bottom:110px}
 </footer>
 </div>
 <div class="dock"><div class="ctas"><a class="kakao" href="https://pf.kakao.com/_wpDYj/chat" target="_blank" rel="noopener">카카오톡</a><a class="naver" href="https://talk.naver.com/ct/w4v8p7" target="_blank" rel="noopener">네이버 톡톡</a><a class="tel" href="tel:0313153666">전화 상담</a></div></div>
+<script>(()=>{const m=document.querySelector('.hx-main'),s=document.querySelector('.hx-sub');if(!m||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let mx=0,my=0;const f=()=>{const y=scrollY;m.style.transform=`translateY(${y*0.06}px) rotateY(${mx*4}deg) rotateX(${-my*4}deg)`;s.style.transform=`translateY(${-y*0.12}px) translateX(${mx*10}px)`};addEventListener('scroll',f,{passive:true});addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;f()});f()})();</script>
 </body>
 </html>

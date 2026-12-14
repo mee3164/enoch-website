@@ -323,7 +323,47 @@ footer{padding-bottom:110px}
  .mg-toc{grid-template-columns:repeat(8,1fr);max-width:1128px;margin:48px auto 0}
  .mg-toc li{border-right:1px solid var(--ln)}.mg-toc li:last-child{border-right:0}.mg-toc a,.mg-toc li:nth-child(odd) a{padding:14px 12px}
 }
+/* 상세페이지 A안 + 입체감 (2026-12-14): 흰 바탕 · 여백 · 겹친 사진 · 고스트 영문 · 스크롤/마우스 시차 */
+body{background:#fff}
+header{background:rgba(255,255,255,.92)!important;border-bottom:1px solid #eee!important;font-family:P,sans-serif!important;letter-spacing:.01em!important;font-size:13px!important;font-weight:600}
+.hx{background:#fff;color:#111;overflow:hidden}
+.hx-in{padding:28px 20px 0}
+.hx-crumb{font-size:12px;color:#9a9a9a;display:flex;gap:6px}.hx-crumb a{text-decoration:none}
+.hx-tag{font-size:13px;font-weight:500;color:#8A8A8A;margin-top:22px}
+.hx-title{font-size:40px;font-weight:300;letter-spacing:-.045em;line-height:1.18;margin:12px 0 18px}
+.hx-title b{font-weight:700}
+.hx-lead{font-size:15px;line-height:1.75;color:#55524d;max-width:440px}
+.hx-cta{display:flex;gap:22px;margin-top:24px;font-size:15px;font-weight:600}
+.hx-cta a{text-decoration:none;border-bottom:1.5px solid #111;padding-bottom:3px}
+.hx-cta a.g{color:#8A8A8A;border-color:#d6d6d6}
+.hx-facts{display:flex;flex-wrap:wrap;gap:18px 28px;margin-top:30px}
+.hx-facts dt{font-size:11px;color:#9a9a9a}.hx-facts dd{font-size:14px;font-weight:600;margin-top:3px}
+.hx-vis{position:relative;margin:40px 0 0;padding:0 0 70px 0;perspective:1200px}
+.hx-ghost{position:absolute;left:-6px;top:-34px;font-family:"Helvetica Neue",Helvetica,Arial,P,sans-serif;font-weight:700;font-size:28vw;letter-spacing:-.06em;line-height:1;color:#F2F0EC;z-index:0;white-space:nowrap;pointer-events:none}
+.hx-main{position:relative;z-index:1;width:82%;margin-left:auto;aspect-ratio:4/5;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.35);will-change:transform;transition:transform .2s ease-out}
+.hx-main img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.hx-sub{position:absolute;z-index:2;left:0;bottom:0;width:44%;aspect-ratio:4/5;overflow:hidden;border:6px solid #fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.4);will-change:transform;transition:transform .2s ease-out}
+.hx-sub img{width:100%;height:100%;object-fit:cover}
+.hx-toc{display:flex;gap:20px;overflow-x:auto;padding:22px 20px;margin-top:10px;border-top:1px solid #eee;font-size:13px;color:#55524d;scrollbar-width:none;white-space:nowrap}
+.hx-toc a{text-decoration:none}.hx-toc a:hover{color:#111}
+.hx .fade{opacity:0;transform:translateY(16px);animation:hxup .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes hxup{to{opacity:1;transform:none}}
+.v-sec{background:#fff!important}.v-sec.dark{background:#111!important}
+.v-k{font-family:P,sans-serif!important;letter-spacing:.04em!important;border-bottom:0!important;padding-bottom:0!important;font-size:12px!important}
+.v-disp{color:#111}
+@media (min-width:900px){
+ .hx-in{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:center;max-width:1320px;margin:0 auto;padding:70px 64px 30px}
+ .hx-title{font-size:68px}
+ .hx-vis{margin:0;padding:40px 0 90px}
+ .hx-ghost{font-size:220px;top:-10px;left:-40px}
+ .hx-sub{width:40%;left:-30px}
+ .hx-toc{justify-content:center;gap:36px;padding:26px 64px}
+}
+@media (prefers-reduced-motion:reduce){.hx-main,.hx-sub{transition:none}}
 """
+
+
+HX_JS = "<script>(()=>{const m=document.querySelector('.hx-main'),s=document.querySelector('.hx-sub');if(!m||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let mx=0,my=0;const f=()=>{const y=scrollY;m.style.transform=`translateY(${y*0.06}px) rotateY(${mx*4}deg) rotateX(${-my*4}deg)`;s.style.transform=`translateY(${-y*0.12}px) translateX(${mx*10}px)`};addEventListener('scroll',f,{passive:true});addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;f()});f()})();</script>"  # 사진 시차 (스크롤 · 마우스)
 
 
 def build_landing(P):
@@ -383,23 +423,25 @@ def build_landing(P):
         spec.append(('합격', ' · '.join(finals) + (' 최종 합격' if any('최종 합격' in t for _, t in keys) else ' 합격') + ' 외'))
     spec.append(('위치', '대야역 도보 10–15분 · 호정빌딩 2층'))
     toc = [('intro', '소개'), ('program', '과정'), ('why', '수업 방식'), ('process', '수업 과정'), ('faculty', '강사진'), ('story', '후기 · 합격'), ('facility', '시설'), ('location', '오시는 길')]
-    secs = f'''<section class="mg">
-<div class="mg-bar"><span>LESSON GUIDE</span><span>{no} — {en}</span></div>
-<div class="mg-grid">
-<div class="mg-a">
-<p class="mg-crumb"><a href="../">HOME</a> / <a href="../lesson/">LESSON</a> / {en}</p>
-<p class="mg-en">{en}</p>
-<h1>{P['h1']}</h1>
-<p class="mg-title">{P['disp']}</p>
-<p class="mg-lead">{P['sub']}</p>
+    t1, t2 = P['disp'].split('<br>')
+    sp0 = P['spaces'][0]
+    secs = f'''<section class="hx" id="top">
+<div class="hx-in">
+<div class="hx-txt">
+<p class="hx-crumb"><a href="../">홈</a><span>/</span><a href="../lesson/">레슨</a><span>/</span>{ko}</p>
+<h1 class="hx-tag">{P['h1']}</h1>
+<p class="hx-title"><span>{t1}</span><br><b>{t2}</b></p>
+<p class="hx-lead">{P['sub']}</p>
+<div class="hx-cta"><a href="{e(BOOK)}" target="_blank" rel="noopener">체험수업 예약</a><a class="g" href="{e(C['kakao'])}" target="_blank" rel="noopener">{ko} 상담하기</a></div>
+<dl class="hx-facts">{''.join(f'<div><dt>{k}</dt><dd>{e(v)}</dd></div>' for k, v in spec if k in ('강사', '합격', '연습실'))}</dl>
 </div>
-<figure class="mg-ph"><img src="{HERO_}" alt="{P['hero_alt']}" width="{HERO_SZ[0]}" height="{HERO_SZ[1]}" fetchpriority="high" style="object-position:{P.get('ph_pos', '50% 50%')}"><figcaption><span>FIG. {no}</span>ENOCH {en} LESSON</figcaption></figure>
-<div class="mg-b">
-<dl class="mg-spec">{''.join(f'<dt>{k}</dt><dd>{e(v)}</dd>' for k, v in spec)}</dl>
-<div class="mg-btn"><a class="pri" href="{e(BOOK)}" target="_blank" rel="noopener">체험수업 예약 →</a><a href="{e(C['kakao'])}" target="_blank" rel="noopener">{ko} 상담</a></div>
+<div class="hx-vis" aria-hidden="false">
+<p class="hx-ghost" aria-hidden="true">{en}</p>
+<figure class="hx-main" data-d="0.06"><img src="{HERO_}" alt="{P['hero_alt']}" width="{HERO_SZ[0]}" height="{HERO_SZ[1]}" fetchpriority="high" style="object-position:{P.get('ph_pos', '50% 50%')}"></figure>
+<figure class="hx-sub" data-d="-0.12"><img src="../img/{pre}-s-{sp0[1]}.webp" alt="에녹실용음악학원 시흥점 {sp0[2]}" width="800" height="1000"></figure>
 </div>
 </div>
-<ol class="mg-toc">{''.join(f'<li><a href="#{a_}"><span>0{i + 1}</span>{t_}</a></li>' for i, (a_, t_) in enumerate(toc))}</ol>
+<nav class="hx-toc">{''.join(f'<a href="#{a_}">{t_}</a>' for a_, t_ in toc)}</nav>
 </section><section class="v-sec" id="intro">
 {v_label('01', 'INTRODUCTION')}
 <p class="v-eye">시흥 은행동 {ko}학원 ENOCH</p>
@@ -504,6 +546,7 @@ def build_landing(P):
 {footer}
 </div>
 <div class="dock"><div class="ctas">{ctas}</div></div>
+{HX_JS}
 </body>
 </html>"""
     os.makedirs(os.path.join(DIST, slug), exist_ok=True)
