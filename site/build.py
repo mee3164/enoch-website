@@ -215,7 +215,7 @@ ld = {
     "description": "경기도 시흥시 대야역 인근 실용음악학원. 보컬·기타·드럼·베이스·피아노·미디·작곡, 입시·취미·성인·전문 과정, 1:1 레슨과 단체 수업. 취미관 70평 · 입시관 130평, 연습실 25개(매일 1시간 무료).",
     "slogan": B['signature'],
     "telephone": "+82-31-315-3666",
-    "address": {"@type": "PostalAddress", "streetAddress": "은행로 157 2층", "addressLocality": "시흥시",
+    "address": {"@type": "PostalAddress", "streetAddress": "은행로 157 호정빌딩 2층", "addressLocality": "시흥시",
                 "addressRegion": "경기도", "addressCountry": "KR"},
     "openingHoursSpecification": [
         {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "13:00", "closes": "22:00"},
@@ -235,7 +235,7 @@ ld_faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
 
 TITLE = '에녹실용음악학원 시흥점 | 시흥 대야역 실용음악학원 · 보컬 기타 드럼 베이스 피아노 미디 작곡 · 취미관 입시관'
-DESC = '경기도 시흥시 은행로 157 2층, 대야역 인근 실용음악학원. 보컬·기타·드럼·베이스·피아노·미디·작곡, 취미관 70평 · 입시관 130평, 1:1 레슨과 단체 수업, 연습실 25개. 나만의 진짜 소리를 찾는 곳.'
+DESC = '경기도 시흥시 은행로 157 호정빌딩 2층, 대야역 인근 실용음악학원. 보컬·기타·드럼·베이스·피아노·미디·작곡, 취미관 70평 · 입시관 130평, 1:1 레슨과 단체 수업, 연습실 25개. 나만의 진짜 소리를 찾는 곳.'
 
 CSS = '''
 @font-face{font-family:P;src:url(fonts/Pretendard-Light.woff2) format("woff2");font-weight:300;font-display:swap}

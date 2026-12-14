@@ -53,11 +53,11 @@ for subj in subjects:
     ts = [t for t in T if any(k in t['subject'] for k in keys)]
     switch = ''.join(f'<a href="../{SLUG[x]}/"' + (' class="on"' if x == subj else '') + f'>{SUBJ_KO[x]}</a>' for x in subjects)
     title = f'시흥 {ko}학원 · 대야역 {ko} 레슨 | 에녹실용음악학원 시흥점 1:1'
-    desc = f'경기도 시흥시 은행로 157 2층, 대야역 인근 에녹실용음악학원 {ko} 1:1 레슨. 취미관 · 입시관 분리 운영, 연습실 25개 매일 1시간 무료, 레슨비 공개.'
+    desc = f'경기도 시흥시 은행로 157 호정빌딩 2층, 대야역 인근 에녹실용음악학원 {ko} 1:1 레슨. 취미관 · 입시관 분리 운영, 연습실 25개 매일 1시간 무료, 레슨비 공개.'
     url = f'{SITE_URL}{slug}/' if SITE_URL else ''
     ld_s = {"@context": "https://schema.org", "@type": "Service", "name": f"{ko} 1:1 레슨", "serviceType": f"{ko} 레슨",
             "provider": {"@type": "MusicSchool", "name": B['name'], "telephone": "+82-31-315-3666",
-                         "address": {"@type": "PostalAddress", "streetAddress": "은행로 157 2층", "addressLocality": "시흥시",
+                         "address": {"@type": "PostalAddress", "streetAddress": "은행로 157 호정빌딩 2층", "addressLocality": "시흥시",
                                      "addressRegion": "경기도", "addressCountry": "KR"}},
             "areaServed": ["시흥시", "대야동", "은행동"]}
     if url:
