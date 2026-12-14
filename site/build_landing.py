@@ -97,6 +97,45 @@ LANDINGS = [
         llm_target='기타를 처음 잡는 성인 · 취미생부터 실용음악과 기타 입시생, 전문 과정까지. 어쿠스틱 · 일렉. 모든 기타 수업은 1:1 개인 레슨',
         llm_link='시흥 기타학원 페이지. 성인 · 취미 기타 · 실용음악과 기타 입시 · 전문 기타 1:1 레슨, 기타 강사진, 기타 합격, 후기',
     ),
+    dict(
+        slug='drum', pre='d', ko='드럼', en='DRUM', subj='Drum', major='드럼',
+        title='시흥 드럼학원 | 성인 취미·실용음악 입시 1:1 드럼레슨 - ENOCH',
+        desc='시흥 은행동 ENOCH MUSIC ACADEMY. 처음 스틱을 잡는 성인 취미부터 실용음악과 드럼 입시까지, 개인별 맞춤 1:1 드럼레슨을 진행합니다. 드럼 수업 및 체험수업 상담.',
+        keywords='시흥 드럼학원, 은행동 드럼학원, 시흥 드럼레슨, 시흥 성인 드럼학원, 실용음악 드럼 입시, 대야역 드럼',
+        hero=('images/공간/드럼룸_01.jpg', 1200, 1.5, (0.5, 0.6)),
+        hero_alt='에녹실용음악학원 시흥점 드럼 레슨실의 드럼 세트와 마이크', hero_pos=('50% 50%', '50% 60%'),
+        h1='시흥 드럼학원, ENOCH 1:1 드럼레슨', disp='곡 전체를<br>움직이는 박.',
+        sub='취미부터 입시까지,<br>나에게 맞는 방식으로 배우는 1:1 드럼 레슨.',
+        intro_h2='드럼을 배우는 이유는<br>모두 다릅니다.',
+        intro=['누군가는 좋아하는 곡에 맞춰 직접 쳐 보고 싶어서, 누군가는 오래 미뤄 둔 악기를 시작하기 위해, 누군가는 실용음악과 입시라는 목표를 향해 이곳을 찾습니다.',
+               'ENOCH은 정해진 진도에 사람을 맞추기보다, 각자의 박과 목표에 맞춰 수업을 설계해요.'],
+        prog_disp='A LESSON<br>FOR YOUR GROOVE', prog_h2='박과 목표에 맞춘<br>세 가지 과정.',
+        programs=[
+            ('01', 'HOBBY DRUM', '성인 · 취미 드럼 레슨', '이런 분께',
+             ['스틱을 처음 잡는 입문자', '좋아하는 곡에 맞춰 연주해 보고 싶은 분', '박이 자꾸 밀리거나 당겨지는 분', '밴드 합주를 해 보고 싶은 분'],
+             '지금의 실력과 목표를 확인하고, 기본 박과 리듬부터 한 곡 연주까지 단계적으로 이어 갑니다.', ''),
+            ('02', 'DRUM ENTRANCE EXAM', '실용음악과 드럼 입시', '수업 내용',
+             ['실용음악과 드럼 전공 준비', '예고 · 대학 입시 준비', '자유곡 준비', '주기적인 모의고사와 피드백', '합주 · 화성학 단체 수업 연계'],
+             '학생의 강점과 보완할 점을 살펴 목표 학교에 맞춰 준비해요. ' + EXAM_LINE, EXAM_MORE),
+            ('03', 'PROFESSIONAL DRUM', '전문 드럼 트레이닝', '수업 내용',
+             ['연주 테크닉 향상', '장르별 연주 표현', '합주와 무대 연주'],
+             '무대와 작업을 준비하는 사람을 위한 과정입니다.', '')],
+        why_teach='대학 출강과 공연 · 투어 세션 현장을 거친 드럼 강사진이 가르쳐요.',
+        why_img=('images/공간/드럼룸_02.jpg', 1000, 1.25, (0.45, 0.6)), why_alt='에녹실용음악학원 드럼 레슨실 심벌과 드럼 마이크',
+        step2=('LEVEL CHECK', '연주 수준 파악', '지금의 박, 리듬, 연주 습관을 살펴봐요.'),
+        step_llm='연주 수준 파악(박 · 리듬 · 연주 습관)',
+        proc_h2='나의 박을<br>만들어 가는 과정.',
+        fac_body='대학 출강과 무대 · 투어 현장을 거치며, 오랜 시간 학생을 가르쳐 온 드럼 강사진입니다.',
+        stage=None, story=None, studio=None,
+        spaces=[('images/공간/드럼스튜디오_01.jpg', 'studio', '드럼 스튜디오', (0.5, 0.5)),
+                ('images/공간/드럼세트_01.jpg', 'set', '드럼 레슨실', (0.4, 0.6)),
+                ('images/공간/무대드럼_01.jpg', 'stage', '무대 드럼', (0.5, 0.6)),
+                ('images/공간/녹음부스_01.jpg', 'recording', '녹음 부스', (0.5, 0.4)),
+                ('images/공간/복도_01.jpg', 'hall', '연습실 복도', (0.5, 0.5))],
+        end='당신의 박에도<br>고유한 그루브가 있습니다.',
+        llm_target='스틱을 처음 잡는 성인 · 취미생부터 실용음악 예고 · 대학 드럼 입시생, 전문 과정까지. 모든 드럼 수업은 1:1 개인 레슨',
+        llm_link='시흥 드럼학원 페이지. 성인 · 취미 드럼 · 실용음악과 드럼 입시 · 전문 드럼 1:1 레슨, 드럼 강사진, 드럼 합격, 후기',
+    ),
 ]
 
 
@@ -266,7 +305,10 @@ def build_landing(P):
     HERO_, HERO_SZ = wimg(hs, f'{pre}-hero', hw, hr, focus=hf)
     WS, WW, WR, WF = P['why_img']
     WHY_, WHY_SZ = wimg(WS, f'{pre}-why', WW, WR, focus=WF)
-    STORY_, STORY_SZ = wimg(P['story'][0], f'{pre}-story', 900, 1.25, focus=P['story'][1])
+    story_html = '<div></div>'
+    if P['story']:
+        STORY_, STORY_SZ = wimg(P['story'][0], f'{pre}-story', 900, 1.25, focus=P['story'][1])
+        story_html = f'<div><figure class="v-sil"><img src="{STORY_}" alt="{P["story"][2]}" loading="lazy" width="{STORY_SZ[0]}" height="{STORY_SZ[1]}"></figure></div>'
     GROUP_ = [wimg(f'images/학생/단체수업_0{i}.jpg', f'{pre}-group{i}', 600, 1.25, focus=(0.5, 0.55))[0] for i in (1, 2)]
     WHY = [WHY_COMMON[0], ('PROFESSIONAL TEACHERS', P['why_teach']), WHY_COMMON[2], WHY_COMMON[3]]
     STEPS = [('CONSULTATION', '상담', '배우려는 이유와 목표를 확인합니다. 체험수업은 네이버 플레이스에서 예약할 수 있어요.'), P['step2'],
@@ -346,7 +388,7 @@ def build_landing(P):
 <h2>{ko} 수강생 후기와 합격</h2>
 <div class="v-story">
 {res_html}
-<div><figure class="v-sil"><img src="{STORY_}" alt="{P['story'][2]}" loading="lazy" width="{STORY_SZ[0]}" height="{STORY_SZ[1]}"></figure></div>
+{story_html}
 </div>
 {studio_html}{rv_html}<p class="v-more"><a href="../reviews/">전체 후기 보기 →</a></p>
 </section><section class="v-sec" id="facility">
