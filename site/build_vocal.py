@@ -27,6 +27,7 @@ def wimg(src, name, w, ratio=None, focus=(0.5, 0.5), zoom=1.0):
 
 # ── 사진 ──
 V_HERO, V_HERO_SZ = wimg('images/학생/보컬메인_01.jpg', 'hero', 800)  # 메인 사진: 2026 국제예대 합격생 (2026-12-14 원장님 지정, 사진 속 글귀는 잘라냄)
+V_STAGE, V_STAGE_SZ = wimg('images/강사/무대_강사_01.jpg', 'stage-teacher', 1055)  # 무대 위 강사진 (이름 없이, 2026-12-14 원장님)
 V_WHY, V_WHY_SZ = wimg('images/공간/보컬부스_03.jpg', 'why', 1000, 1.25, focus=(0.6, 0.35))
 V_STORY, V_STORY_SZ = wimg('images/학생/스튜디오보컬_06.jpg', 'story', 900, 1.25, focus=(0.45, 0.5))  # 얼굴 가린 수강생 사진 (2026-12-14 원장님 제공)
 V_GROUP = [wimg(f'images/학생/단체수업_0{i}.jpg', f'group{i}', 600, 1.25, focus=(0.5, 0.55))[0] for i in (1, 2)]
@@ -153,6 +154,7 @@ sec06 = f'''<section class="v-sec" id="faculty">
 <p class="v-disp">MEET YOUR<br>VOCAL TEACHER</p>
 <h2>전문 보컬 강사진</h2>
 <p class="v-body">방송 · 앨범 · 공연 현장에서 활동하며, 오랜 시간 학생을 가르쳐 온 보컬 강사진입니다.</p>
+<figure class="v-stage"><img src="{V_STAGE}" alt="에녹실용음악학원 보컬 강사 무대 공연 모습" loading="lazy" width="{V_STAGE_SZ[0]}" height="{V_STAGE_SZ[1]}"><figcaption>ON STAGE · 무대 위 강사진</figcaption></figure>
 <div class="v-ts">{''.join(v_teacher(t) for t in VT)}</div>
 <p class="v-more"><a href="../teachers/">전체 강사진 보기 →</a></p>
 </section>'''
@@ -269,6 +271,7 @@ V_CSS = """
 .v-steps .en{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:#9a958c}
 .v-steps h3{font-size:20px;margin:4px 0 6px;letter-spacing:-.02em}
 .v-steps p:last-child{font-size:15px;line-height:1.7;color:#cfc9be;font-weight:300}
+.v-stage{margin-top:30px}.v-stage img{width:100%;height:auto;filter:saturate(.85)}.v-stage figcaption{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--gy);padding-top:8px}
 .v-ts{display:grid;grid-template-columns:1fr 1fr;gap:28px 14px;margin-top:34px}
 .v-t img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;filter:saturate(.85)}
 .v-subj{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--gy);display:flex;align-items:center;gap:6px}
