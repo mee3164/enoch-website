@@ -13,6 +13,7 @@ WHY_COMMON = [('1:1 PERSONAL LESSON', '모든 수업은 한 사람의 목표와 
               ('MUSIC EDUCATION SYSTEM', '1:1 레슨과 함께 합주 · 화성학 · 미디작곡 단체 수업을 이어서 들을 수 있어요.')]
 FAQ_LATE = ('입시 준비를 늦게 시작해도 괜찮을까요?', '늦게 시작해도 괜찮습니다. 한 사람에게 맞춘 1:1 수업이라, 지금 시작하는 자리에서 그 사람이 낼 수 있는 최대치를 끌어올리도록 함께 노력해요.')  # 2026-12-14 원장님
 FAQ_COMMON = [
+    ('음원을 녹음하고 발매까지 할 수 있나요?', 'THE ENOCH All in One 패키지로 음반 제작부터 저작권 · 실연자 협회 등록까지 이어 갈 수 있어요. 녹음은 전문 레코딩 스튜디오 THE ENOCH STUDIO에서 진행합니다.'),
     ('선생님을 직접 고를 수 있나요?', '상담에서 배우려는 이유와 목표, 좋아하는 음악을 충분히 듣고, 그 이야기에 잘 맞는 선생님을 정해 드립니다. 한 사람에게 맞는 수업은 선생님과의 결이 맞을 때 시작된다고 생각하거든요.'),
     ('제가 가능한 요일 · 시간에 맞춰 수업할 수 있나요?', '가능한 한 원하시는 시간에 맞춰 드리려고 합니다. 다만 모든 수업이 선생님과 1:1로 진행되다 보니, 선생님별 수업 요일과 이미 정해진 수업 시간에 따라 조율이 필요할 때도 있어요. 상담 때 가능한 요일과 시간대를 알려 주시면, 그 안에서 맞는 시간을 함께 찾아 드립니다.'),
     ('결석하면 보강이 되나요?', '당일 결석은 보강이 어렵습니다. 1:1 수업은 선생님이 그 시간을 한 사람을 위해 비워 두는 방식이라서요. 일정이 바뀌면 미리 알려 주세요. 보강 일정을 함께 조율해 드려요.'),
@@ -821,3 +822,133 @@ def build_landing(P):
 
 for _P in LANDINGS:
     print('landing', _P['slug'], build_landing(_P))
+
+
+# ── THE ENOCH STUDIO (녹음 스튜디오 · All in One 패키지, 2026-12-14 원장님 글) → dist/studio/ ──
+def build_studio():
+    url = (SITE_URL + 'studio/') if SITE_URL else ''
+    M, MSZ = wimg('images/공간/녹음부스_01.jpg', 'st-main', 1200, 1.25, focus=(0.5, 0.4))
+    SB, _ = wimg('images/공간/미디룸_01.jpg', 'st-sub', 800, 1.25, focus=(0.5, 0.5))
+    title = '시흥 녹음실 · 음원 제작 | THE ENOCH STUDIO 레코딩 스튜디오 - ENOCH'
+    desc = '시흥 은행동 · 은계 에녹실용음악학원의 전문 레코딩 스튜디오 THE ENOCH STUDIO. 음반 제작부터 저작권 · 실연자 협회 등록, 가수 · 작곡가 데뷔의 기회까지 잇는 THE ENOCH All in One 패키지.'
+    steps = [('RECORDING', '음반 제작', '전문 레코딩 스튜디오 THE ENOCH STUDIO에서 녹음하고 음반을 만듭니다.'),
+             ('COPYRIGHT', '저작권 협회 등록', '만든 곡을 저작권 협회에 등록할 수 있도록 이어 갑니다.'),
+             ('PERFORMER', '실연자 협회 등록', '연주하고 노래한 사람으로서 실연자 협회 등록까지.'),
+             ('DEBUT', '가수 · 작곡가 데뷔의 기회', '트레이닝에서 끝나지 않고, 가수와 작곡가로 데뷔할 기회를 드리고자 합니다.')]
+    faqs = [('음원을 처음 만들어 보는데 가능할까요?', '네. THE ENOCH All in One 패키지는 음원 제작을 하고 싶은데 어떻게 시작해야 할지 모르는 분을 위해 만들었습니다.'),
+            ('저작권 · 실연자 협회 등록도 도와주나요?', '네. 음반 제작을 통해 저작권 협회와 실연자 협회 등록까지 이어 갈 수 있도록 돕습니다.'),
+            ('녹음은 어디서 하나요?', '앨범 제작의 모든 과정은 전문 레코딩 스튜디오 THE ENOCH STUDIO에서 진행됩니다. SM엔터테인먼트 · 하이브 · 크래프톤의 건축 시공팀과 새롭게 기획한 공간이에요.'),
+            ('시흥에 녹음실이 있나요?', '에녹실용음악학원 시흥점의 THE ENOCH STUDIO가 있습니다. 시흥 은행동, 대야역과 은계지구 가까이에 있는 경기 시흥시 은행로 157 호정빌딩 2층 에녹실용음악학원에서 상담해 드려요.'),
+            ('상담은 어떻게 받나요?', '자세한 내용은 방문 예약 후 상담으로 더 원활하게 안내해 드려요. 네이버 톡톡 · 카카오톡 채널 · 전화(031 315 3666)로 예약할 수 있습니다.')]
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "name": title, "description": desc, "url": url or None},
+        {"@type": "Service", "name": "THE ENOCH All in One 패키지", "serviceType": "음반 · 음원 제작",
+         "description": "음반 제작, 저작권 · 실연자 협회 등록, 가수 · 작곡가 데뷔의 기회. 녹음은 THE ENOCH STUDIO에서 진행.",
+         "provider": {"@type": "MusicSchool", "name": B['name'], "telephone": "+82-31-315-3666", "url": SITE_URL or None}},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "에녹실용음악학원", "item": SITE_URL or "../"},
+            {"@type": "ListItem", "position": 2, "name": "THE ENOCH STUDIO", "item": url or "./"}]}]}
+    secs = f'''<section class="hx" id="top">
+<div class="hx-in">
+<div class="hx-txt">
+<p class="hx-crumb"><a href="../">홈</a><span>/</span><a href="../space/">시설</a><span>/</span>STUDIO</p>
+<h1 class="hx-tag">시흥 녹음실 · 음원 제작, THE ENOCH STUDIO</h1>
+<p class="hx-title"><span>배우는 데서</span><br><b>끝나지 않도록.</b></p>
+<p class="hx-lead">음악에 대한 꿈을 가진 누구나, 그 꿈을 펼칠 수 있도록. 트레이닝에서 끝나지 않고 음반 제작까지 이어 갑니다.</p>
+<div class="hx-cta"><a href="#contact">방문 상담 예약</a><a class="g" href="#package">All in One 패키지</a></div>
+<dl class="hx-facts"><div><dt>스튜디오</dt><dd>THE ENOCH STUDIO</dd></div><div><dt>패키지</dt><dd>THE ENOCH All in One</dd></div><div><dt>상담</dt><dd>방문 예약</dd></div></dl>
+</div>
+<div class="hx-vis">
+<p class="hx-ghost" aria-hidden="true">STUDIO</p>
+<figure class="hx-main"><img src="{M}" alt="에녹실용음악학원 녹음 부스" width="{MSZ[0]}" height="{MSZ[1]}" fetchpriority="high"></figure>
+<figure class="hx-sub"><img src="{SB}" alt="에녹실용음악학원 작업실" width="800" height="1000"></figure>
+</div>
+</div>
+<nav class="hx-toc"><a href="#about">소개</a><a href="#package">All in One 패키지</a><a href="#studio">스튜디오</a><a href="#faq">자주 묻는 질문</a><a href="#contact">상담</a></nav>
+</section><section class="v-sec" id="about">
+{v_label('01', 'ABOUT')}
+<p class="v-eye">시흥 은행동 · 은계 녹음실 THE ENOCH STUDIO</p>
+<h2>꿈을 펼칠 수 있는<br>공간으로.</h2>
+<p class="v-body">에녹은 음악에 대한 꿈을 가진 누구나 그 꿈을 펼칠 수 있는 공간이고자 합니다. 더 이상 트레이닝만 받고 끝나는 것이 아니라, 음반 제작을 통해 저작권 · 실연자 협회 등록과 가수 · 작곡가 데뷔의 기회를 드리고자 해요.</p>
+</section><section class="v-sec dark" id="package">
+{v_label('02', 'ALL IN ONE PACKAGE')}
+<h2>THE ENOCH<br>All in One 패키지.</h2>
+<p class="v-body" style="color:#cfc9be">음원 제작을 하고 싶은데, 어떻게 시작해야 할지 모르는 분들을 위해 만들었습니다.</p>
+<ol class="v-steps">{''.join(f'<li><span>0{i + 1}</span><p class="en">{a}</p><h3>{b}</h3><p>{c}</p></li>' for i, (a, b, c) in enumerate(steps))}</ol>
+</section><section class="v-sec" id="studio">
+{v_label('03', 'THE ENOCH STUDIO')}
+<p class="v-disp">THE ENOCH<br>STUDIO</p>
+<h2>전문 레코딩 스튜디오</h2>
+<p class="v-body">앨범 제작에 대한 모든 과정은 SM엔터테인먼트 · 하이브 · 크래프톤의 건축 시공팀과 새롭게 기획한 전문 레코딩 스튜디오, THE ENOCH STUDIO에서 진행됩니다.</p>
+</section><section class="v-sec" id="faq">
+{v_label('04', 'FAQ')}
+<h2>녹음 · 음원 제작<br>자주 묻는 질문</h2>
+<div class="vfaq">{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faqs)}</div>
+</section><section class="v-sec" id="contact">
+{v_label('05', 'CONTACT')}
+<p class="v-disp">YOUR MUSIC<br>STARTS HERE.</p>
+<h2>방문 상담 예약</h2>
+<p class="v-body">자세한 문의는 방문 예약을 해 주시면, 더 원활한 상담으로 안내해 드릴게요.</p>
+<dl class="v-info">
+<dt>ADDRESS</dt><dd>{e(B['name'])}<br>{e(B['address'])}<small>{e(B['directions'])}</small></dd>
+<dt>HOURS</dt><dd>평일 13:00–22:00<br>토요일 10:00–18:00<br>일요일 휴무</dd>
+<dt>CALL</dt><dd><a href="{TEL}">{e(B['phone'].replace(' ', '-'))}</a></dd>
+</dl>
+<div class="v-go"><a class="pri" href="{e(C['naverTalk'])}" target="_blank" rel="noopener">네이버 톡톡 <small>방문 예약</small></a><a href="{e(C['kakao'])}" target="_blank" rel="noopener">카카오톡 상담</a><a href="{TEL}">전화 상담</a><a href="{e(C['naverMap'])}" target="_blank" rel="noopener">네이버 지도 <small>길 찾기</small></a></div>
+</section>'''
+    html_ = f"""<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta name="keywords" content="시흥 녹음실, 시흥 레코딩 스튜디오, 은계 녹음실, 대야역 녹음실, 시흥 음원 제작, 음반 제작, 저작권 등록, 실연자 등록, THE ENOCH STUDIO, 디에녹 스튜디오">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{SITE_URL}{M.replace('../', '')}">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="ko_KR">
+{f'<link rel="canonical" href="{url}">' if url else ''}
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<style>{SUB_CSS + REV_CSS + V_CSS + VT_CSS}</style>
+</head>
+<body>
+<div class="wrap">
+<header><a href="../">← ENOCH MUSIC ACADEMY</a><a href="#contact">상담 →</a></header>
+<main>
+{secs}
+</main>
+{footer}
+</div>
+<div class="dock"><div class="ctas">{ctas}</div></div>
+{HX_JS}
+</body>
+</html>"""
+    os.makedirs(os.path.join(DIST, 'studio'), exist_ok=True)
+    open(os.path.join(DIST, 'studio', 'index.html'), 'w', encoding='utf-8').write(html_)
+    # 사이트맵 · llms.txt
+    if SITE_URL:
+        sm = os.path.join(DIST, 'sitemap.xml'); s_ = open(sm, encoding='utf-8').read()
+        if url not in s_:
+            open(sm, 'w', encoding='utf-8').write(s_.replace('</urlset>', f'<url><loc>{url}</loc></url></urlset>'))
+    lp = os.path.join(DIST, 'llms.txt'); l = open(lp, encoding='utf-8').read()
+    if '## THE ENOCH STUDIO' not in l:
+        sec = f"""## THE ENOCH STUDIO (녹음 스튜디오 · 음원 제작)
+- 페이지: [THE ENOCH STUDIO · 시흥 녹음실 · 음원 제작]({U}studio/)
+- 에녹실용음악학원의 전문 레코딩 스튜디오. SM엔터테인먼트 · 하이브 · 크래프톤의 건축 시공팀과 새롭게 기획
+- THE ENOCH All in One 패키지: 음원 제작을 하고 싶은데 어떻게 시작해야 할지 모르는 분을 위한 패키지. 음반 제작 → 저작권 · 실연자 협회 등록 → 가수 · 작곡가 데뷔의 기회
+- 상담: 방문 예약 (네이버 톡톡 · 카카오톡 채널 · 전화 031 315 3666)
+{chr(10).join(f'- Q. {q} A. {a}' for q, a in faqs)}
+
+"""
+        l = l.replace('## 기본 정보', sec + '## 기본 정보', 1)
+        l = l.rstrip('\n') + f"\n- [THE ENOCH STUDIO]({U}studio/): 녹음 스튜디오 · All in One 음원 제작 패키지\n"
+        open(lp, 'w', encoding='utf-8').write(l)
+
+
+build_studio()
+print('studio page')

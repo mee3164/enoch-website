@@ -103,7 +103,7 @@ TICKS = ' · '.join(k['name'] for k in KEYS) + ' · 서울실용음악고등학�
 _BOOK = C.get('naverPlace') or C['naverMap']
 MENU_CATS = [
     ('학원 소개', 'ABOUT', [('ENOCH의 원칙', 'THE ENOCH WAY', 'lesson/#about'), ('시설 · 공간', '', 'space/'), ('수강생 후기', '', 'reviews/')]),
-    ('시설 안내', 'FACILITY', [('취미관 · 70평', '', 'space/'), ('입시관 · 130평', '', 'admission/#campus'), ('연습실 25개 · 매일 1시간 무료', '', 'space/'), ('입시반 전용 스튜디오', '', 'space/')]),
+    ('시설 안내', 'FACILITY', [('취미관 · 70평', '', 'space/'), ('입시관 · 130평', '', 'admission/#campus'), ('연습실 25개 · 매일 1시간 무료', '', 'space/'), ('입시반 전용 스튜디오', '', 'space/'), ('THE ENOCH STUDIO · 녹음 · 음원 제작', '', 'studio/')]),
     ('과목 · 강사', 'LESSON', [(SUBJ_KO[x], x.upper(), SLUG[x] + '/') for x in subjects] + [('강사진 전체', '', 'teachers/')]),
     ('입시 · 합격', 'ADMISSION', [('입시 과정', '', 'admission/'), ('주요 학교 합격', 'KEY SCHOOLS', 'admission/#keys'), ('연도별 합격자 명단', 'RESULTS', 'results/'), ('입시 후기', '', 'reviews/#exam')]),
     ('수강 안내', 'COURSE', [('1:1 레슨 · 단체 수업', '', 'lesson/#lesson'), ('레슨비', '', 'lesson/#price'), ('체험수업 예약', 'NAVER', _BOOK)]),
