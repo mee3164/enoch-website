@@ -337,8 +337,8 @@ LANDINGS = [
                 ('images/공간/보컬부스_01.jpg', 'vocal', '보컬 레슨실', (0.4, 0.5)),
                 ('images/공간/복도_01.jpg', 'hall', '연습실 복도', (0.5, 0.5))],
         end='당신의 이야기도<br>한 곡이 될 수 있습니다.',
-        faq=[('시흥에서 작곡을 배울 수 있는 곳이 있나요?', '에녹실용음악학원 시흥점에서 작곡을 1:1로 배울 수 있습니다. 대야역 도보 10–15분, 경기 시흥시 은행로 157 호정빌딩 2층이에요. 싱어송라이터 · 화성 중심 작곡과 악기 중심 작곡, 작곡 입시까지 준비합니다.'),
-             ('작곡을 한 번도 해 본 적 없는데 괜찮을까요?', '괜찮습니다. 1:1 레슨이라 지금 내 실력에서, 내 속도로 시작해요.'),
+        local_tail='싱어송라이터 · 화성 중심 작곡과 악기 중심 작곡, 작곡 입시까지 준비합니다.',
+        faq=[('작곡을 한 번도 해 본 적 없는데 괜찮을까요?', '괜찮습니다. 1:1 레슨이라 지금 내 실력에서, 내 속도로 시작해요.'),
              ('처음인데 모든 수업을 듣기엔 부담돼요.', '한 과목만 먼저 수강해도 괜찮습니다. 차차 나에게 맞는 방향을 알아 가며 시작하면 돼요.'),
              ('싱어송라이터 작곡과 악기 중심 작곡, 둘 다 배울 수 있나요?', '네, 둘 다 수강할 수 있습니다. 상담 때 좋아하는 음악과 목표를 듣고 방향을 함께 정해요.'),
              ('미디 작곡과는 무엇이 다른가요?', '싱어송라이터 작곡과 피아노 작곡은 노래와 연주로 곡을 쓰는 데 무게를 둡니다. 미디 작곡은 미디 프로그램으로 곡을 완성하는 과정이라, 입시에서도 따로 준비해요.'),
@@ -646,7 +646,11 @@ def build_landing(P):
     _ix = next((i for i, (q, _) in enumerate(_fq) if '입시' in q), None)
     if _ix is not None:
         _fq.insert(_ix + 1, FAQ_LATE)
-    FAQS = _fq + FAQ_COMMON
+    _obj = ko + ('을' if (ord(ko[-1]) - 0xAC00) % 28 else '를')
+    _local = (f'시흥에서 {_obj} 배울 수 있는 곳이 있나요?',
+              f'에녹실용음악학원 시흥점에서 {_obj} 1:1로 배울 수 있습니다. 시흥 은행동, 대야역과 은계지구 가까이에 있는 경기 시흥시 은행로 157 호정빌딩 2층이에요. 대야역에서 걸어서 10–15분 거리입니다. '
+              + P.get('local_tail', '취미 · 성인부터 실용음악과 입시까지 준비합니다.'))
+    FAQS = [_local] + _fq + FAQ_COMMON
     t1, t2 = P['disp'].split('<br>')
     sp0 = P['spaces'][0]
     secs = f'''<section class="hx" id="top">
@@ -668,7 +672,7 @@ def build_landing(P):
 <nav class="hx-toc">{''.join(f'<a href="#{a_}">{t_}</a>' for a_, t_ in toc)}</nav>
 </section><section class="v-sec" id="intro">
 {v_label('01', 'INTRODUCTION')}
-<p class="v-eye">시흥 은행동 {ko}학원 ENOCH</p>
+<p class="v-eye">시흥 은행동 · 은계 {ko}학원 ENOCH</p>
 <h2>{P['intro_h2']}</h2>
 {''.join(f'<p class="v-body">{x}</p>' + chr(10) for x in P['intro'])}<div class="v-state"><p class="en">ONE-ON-ONE<br>{en} LESSON</p><p class="ko">같은 곡도, 사람마다 다르게 가르칩니다.<span>The same song, taught differently to each person.</span></p></div>
 </section><section class="v-sec" id="program">
@@ -754,8 +758,8 @@ def build_landing(P):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(P['title'])}</title>
-<meta name="description" content="{e(P['desc'])}">
-<meta name="keywords" content="{e(P['keywords'])}">
+<meta name="description" content="{e(P['desc'].replace('시흥 은행동', '시흥 은행동 · 은계', 1))}">
+<meta name="keywords" content="{e(P['keywords'] + f', 은계{ko}학원, 은계 {ko}레슨, 은계실용음악학원, 대야역 {ko}학원')}">
 <meta name="theme-color" content="#111111">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(P['title'])}">
