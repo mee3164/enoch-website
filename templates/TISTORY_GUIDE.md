@@ -16,6 +16,7 @@
   - 공간·스튜디오·과목별 문구는 `site/build*.py`의 확정 문구를 따른다.
 - 글 끝 학원 정보 블록: `python3 scripts/tistory_info.py` → `templates/tistory/academy_info.html`(티스토리 HTML 모드에 붙임) · `.md`. 손으로 고치지 않는다.
 - 티스토리 블로그 소개 칸: `templates/tistory/blog_intro.txt`
+- 발행 파일: `python3 scripts/tistory_build.py output/티스토리_<주제>` → `붙여넣기.html`(브라우저로 열고 제목·본문·태그 복사 버튼, 그림 포함) · `html모드.html`. 대표 이미지는 본문 맨 위에 넣는다(티스토리는 첫 이미지를 대표 이미지로 씀).
 - 학원 정보가 바뀌면: `brand.json`·`contact.json` 수정 → `python3 site/build.py`(홈페이지) → `python3 scripts/tistory_info.py` → 이미 발행한 티스토리 글의 정보 블록도 새 블록으로 바꾼다. 이전 주소 '은행동 531-2', 이전 번호 010 3949 3666은 쓰지 않는다.
 - 학원 이름 표기: 에녹실용음악학원 시흥점 / ENOCH MUSIC ACADEMY (홈페이지와 같게)
 - 조사: "ENOCH이" (O) / "ENOCH는·ENOCH가" (X)
