@@ -5,24 +5,28 @@
 
 ---
 
-## 0. CLAUDE.md와 맞춘 부분
+## 0. CLAUDE.md · 홈페이지와 맞춘 부분 (아래 본문보다 우선)
 
-- 모든 작업 보고·대화·원고는 한글로 쓴다 (2026-12-15). 영어는 SEO·DAW·MIDI 같은 고유 용어에만. (이 항목이 아래 본문보다 우선)
+- 모든 작업 보고·대화·원고는 한글로 쓴다 (2026-12-15). 영어는 SEO·DAW·MIDI 같은 고유 용어에만.
 
-- 주소: **경기 시흥시 은행로 157 호정빌딩 2층** (본문 10번의 "은행로 157, 2층"을 이걸로 쓴다. '은행동 531-2'는 쓰지 않는다)
-- 전화 031 315 3666 · 운영시간 평일 13:00–22:00 / 토 10:00–18:00 / 일 휴무 — 최신본은 `templates/brand.json`
-- 과목: Vocal · Guitar · Drum · Bass · Piano · MIDI · **작곡** (본문 10번 목록에 작곡을 더한다)
-- 과정: 입시 · 취미 · 성인 · 전문(모두 1:1) + 합주 · 화성학 · 미디작곡 단체 수업
+- **학원 정보는 홈페이지(https://enoch-music.com)와 똑같이 쓴다.** 글에 직접 적지 않고 아래 원본에서 가져온다.
+  - 주소·전화·운영시간·오시는 길·과목·수업·예약: `templates/brand.json` (홈페이지·카드뉴스와 같은 파일)
+  - 홈페이지·상담·지도·예약 링크: `site/data/contact.json`
+  - 레슨비 `site/data/prices.json` · 강사 `site/data/teachers.json` · 합격 `site/data/results.json`, `results_archive.json` · 후기 `site/data/reviews.json`
+  - 공간·스튜디오·과목별 문구는 `site/build*.py`의 확정 문구를 따른다.
+- 글 끝 학원 정보 블록: `python3 scripts/tistory_info.py` → `templates/tistory/academy_info.html`(티스토리 HTML 모드에 붙임) · `.md`. 손으로 고치지 않는다.
+- 티스토리 블로그 소개 칸: `templates/tistory/blog_intro.txt`
+- 학원 정보가 바뀌면: `brand.json`·`contact.json` 수정 → `python3 site/build.py`(홈페이지) → `python3 scripts/tistory_info.py` → 이미 발행한 티스토리 글의 정보 블록도 새 블록으로 바꾼다. 이전 주소 '은행동 531-2', 이전 번호 010 3949 3666은 쓰지 않는다.
+- 학원 이름 표기: 에녹실용음악학원 시흥점 / ENOCH MUSIC ACADEMY (홈페이지와 같게)
 - 조사: "ENOCH이" (O) / "ENOCH는·ENOCH가" (X)
 - 금지 표현(CLAUDE.md 3번)은 그대로 적용: "완벽한·특별한·최고의·~의 모든 것", 이모지 나열, 일반론 마무리, 할인·이벤트 문구. "~죠"는 쓰지 않고 어미를 섞는다.
 - 보컬·연주 기술 글은 특정 강사의 방법론을 정답처럼 쓰지 않고 상식 선에서 쓴다. "ENOCH 수업에서는 이렇게 한다"는 확인된 사실만.
 - 모든 연령 대상: "부모님·아이" 겨냥 표현 대신 "사람마다·한 사람의".
 - 원장님은 글에 드러내지 않는다.
 - 합격 실적은 `site/data/results.json` · `results_archive.json`에 있는 것만, 이름은 가운데 글자 ○. 새 실적·후기·강사 경력은 만들지 않는다.
-- 학원 사실(연습실, 스튜디오, 피아노·미디·작곡 과정, 입시 FAQ)은 CLAUDE.md 1번과 `site/` 확정 문구를 따른다.
 - 이미지: 실제 사진만(`images/`), AI 생성 이미지 금지. 이론 설명용 도표·악보 그림은 만들 수 있으나 구성음을 검증한다.
 - 할로윈 소재 금지.
-- 홈페이지 링크: https://enoch-music.com (관련 글에서만 자연스럽게)
+- 홈페이지 링크: 관련 글에서는 과목 페이지로 연결한다 (예: 피아노 글 → https://enoch-music.com/piano/, 입시 글 → /admission/, 녹음 글 → /studio/)
 
 작업 파일 위치: `output/티스토리_<주제>/` — `plan.md`(기획) → `post.md`(본문, 9번 형식) → `sources.md`(출처) → 이미지. 주제 목록·발행 계획: `plans/tistory/`.
 

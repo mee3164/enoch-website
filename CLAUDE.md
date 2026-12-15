@@ -164,7 +164,7 @@
 - 팀원 정의: `.claude/agents/` — `cardnews-strategist`(기획자), `cardnews-copywriter`(카피라이터), `cardnews-designer`(디자이너), `cardnews-reviewer`(검수자)
 - 주제 목록과 발행 계획: `plans/topic-bank.md`, `plans/YYYY-MM.md`
 - 한 편의 작업 파일은 모두 `output/<주제 폴더>/`에 둔다: `brief.md`(구성안) → `slides.json`(문구) → `01.png ~`(완성본) → `caption.md` → `review.md`
-- 카드에 들어가는 학원 정보는 `templates/brand.json`에서 읽는다. 1번 항목이 바뀌면 이 파일도 함께 고친다.
+- 카드에 들어가는 학원 정보는 `templates/brand.json`에서 읽는다. 1번 항목이 바뀌면 이 파일도 함께 고친다. 홈페이지(`site/`)와 티스토리 정보 블록(`scripts/tistory_info.py`)도 이 파일에서 읽으므로 둘 다 다시 만든다.
 - PNG 출력: `npm run cardnews:render -- output/<주제 폴더>` (처음 한 번 `npm install && npx playwright install chromium`)
 - 레이아웃 종류와 문구 필드: `templates/SLIDES_SCHEMA.md`
 - 확정본과 나란히 비교: `node scripts/compare.mjs output/<주제 폴더>` → `output/<주제 폴더>/compare/`
