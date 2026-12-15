@@ -41,6 +41,20 @@ h1{font-weight:700;font-size:44px;letter-spacing:-.02em;margin-top:12px}
 .mid{width:320px;position:relative}
 .cap{font-size:17px;color:#555;line-height:1.7;margin-top:34px;text-align:center}
 .cap b{color:#111;font-weight:600}
+
+/* 4 대표 이미지 1200x1200, 핵심 내용은 가운데 1200x630 안에 */
+#i4{width:1200px;height:1200px;padding:64px;justify-content:center;align-items:center;text-align:center}
+#i4 .head,#i4 .foot{position:absolute;left:64px;right:64px}
+#i4 .head{top:64px}
+#i4 .en{font-weight:700;font-size:150px;letter-spacing:-.03em;line-height:1}
+#i4 .ko{font-weight:700;font-size:58px;letter-spacing:-.02em;margin-top:26px}
+#i4 .kd{font-weight:300;font-size:26px;color:#555;margin-top:14px}
+#i4 .seven{display:grid;grid-template-columns:repeat(7,1fr);width:1000px;margin-top:56px;border-top:1.5px solid #111;border-bottom:1.5px solid #111}
+#i4 .seven div{padding:22px 0 20px;border-left:1px solid #bdb7ab}
+#i4 .seven div:first-child{border-left:0}
+#i4 .seven .m{background:#D9E1E8}
+#i4 .seven b{display:block;font-weight:700;font-size:34px}
+#i4 .seven span{display:block;font:500 15px/1 ui-monospace,Menlo,monospace;color:#8A8A8A;margin-top:10px;letter-spacing:.08em}
 </style></head><body>
 
 <!-- 1 -->
@@ -81,6 +95,18 @@ h1{font-weight:700;font-size:44px;letter-spacing:-.02em;margin-top:12px}
  <div class="foot"><span>다이아토닉 코드</span><span>ENOCH MUSIC ACADEMY</span></div>
 </div>
 
+<!-- 4 -->
+<div class="img" id="i4">
+ <div class="head"><span>MUSIC CONTENT LAB</span><span>HARMONY 01</span></div>
+ <div class="en">DIATONIC</div>
+ <div class="ko">다이아토닉 코드</div>
+ <div class="kd">메이저 키 7개 코드의 구성과 기능</div>
+ <div class="seven">
+  <div class="m"><b>C</b><span>I</span></div><div><b>Dm</b><span>IIm</span></div><div><b>Em</b><span>IIIm</span></div>
+  <div class="m"><b>F</b><span>IV</span></div><div class="m"><b>G</b><span>V</span></div><div><b>Am</b><span>VIm</span></div><div><b>Bdim</b><span>VIIdim</span></div>
+ </div>
+ <div class="foot"><span>음악 이론 · 화성학</span><span>ENOCH MUSIC ACADEMY</span></div>
+</div>
 <script>
 // 1: 미니 건반 (C4–B5, 흰 건반 14개)
 const W=['C','D','E','F','G','A','B'];
