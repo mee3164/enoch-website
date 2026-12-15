@@ -115,9 +115,9 @@ const layouts = {
   cover: async (s, i) => {
     const tick = s.ticker || deck.ticker || `${brand.nameEn}`;
     return `
-    ${s.image ? (await photo(i, s.image, "cover-photo", s.imagePosition, s.imageSize)).replace('class="photo-missing"', 'class="photo-missing cover-photo"') : ""}
+    ${s.image ? (await photo(i, s.image, "cover-photo", s.imagePosition, s.imageSize)).replace('class="photo-missing"', 'class="photo-missing cover-photo"').replace('class="cover-photo" style="', s.imageFilter ? `class="cover-photo" style="filter:${esc(s.imageFilter)};` : 'class="cover-photo" style="').replace('class="cover-photo" style="', s.imageHeight ? `class="cover-photo" style="height:${+s.imageHeight}px;` : 'class="cover-photo" style="') : ""}
     <div class="cover-en"${s.enSize || String(s.en).includes("\n") || /[가-힣]/.test(String(s.en)) ? ` style="${s.enSize ? `font-size:${s.enSize}px;` : ""}${String(s.en).includes("\n") ? "line-height:1.12;" : ""}${/[가-힣]/.test(String(s.en)) ? "font-family:var(--ko);font-weight:800;letter-spacing:-4px;text-transform:none;margin-top:36px;" : ""}"` : ""}>${esc(s.en).replace(/\n/g, "<br>")}</div>
-    <div class="cover-sub"><div class="ko"><b>${esc(s.ko || "")}</b>${s.sub ? ` — ${esc(s.sub)}` : ""}</div>
+    <div class="cover-sub"><div class="ko"${s.subSize ? ` style="font-size:${+s.subSize}px"` : ""}>${s.ko ? `<b>${esc(s.ko)}</b>` : ""}${s.sub ? `${s.ko ? " — " : ""}${esc(s.sub)}` : ""}</div>
       ${s.issue ? `<div class="issue">${esc(s.issue).replace(/\n/g, "<br>")}</div>` : ""}</div>
     ${s.ticker === false ? "" : `<div class="ticker">${Array(6).fill(esc(tick)).join(" — ")}</div>`}`;
   },
@@ -214,7 +214,7 @@ const layouts = {
   // 10 마무리: 고스트 워드 + 시그니처 + 학원 정보
   closing: (s) => `<div class="ghost">${esc(s.ghost || "ENOCH")}</div>
     <div class="closing-ko">${rich(s.principle || brand.signature).replace(/\n/g, "<br>")}</div>
-    <div class="closing-en">${esc(s.principleEn || brand.signatureEn)}</div>
+    ${s.signature ? `<div class="closing-sig"><div class="ko">${esc(brand.signature)}</div><div class="en">${esc(brand.signatureEn)}</div></div>` : `<div class="closing-en">${esc(s.principleEn || brand.signatureEn)}</div>`}
     <div class="closing-info"><div><div class="name">${esc(brand.name)}</div><div class="addr">${esc(brand.address)}</div></div>
       <div class="right"><div class="tel">${esc(brand.phone)}</div><div class="subj">${esc(s.subjects || brand.subjects).replace(/ · /g, " ·&nbsp;")}</div></div></div>`,
 
