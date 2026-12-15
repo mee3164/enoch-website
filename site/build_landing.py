@@ -954,3 +954,8 @@ def build_studio():
 
 build_studio()
 print('studio page')
+
+# IndexNow 키 파일 (네이버 · 빙 자동 알림, 2026-12-15 원장님 승인). 알림은 .github/workflows/pages.yml 의 indexnow 단계가 보낸다.
+if C.get('indexnowKey'):
+    open(os.path.join(DIST, C['indexnowKey'] + '.txt'), 'w', encoding='utf-8').write(C['indexnowKey'])
+    print('indexnow key file')

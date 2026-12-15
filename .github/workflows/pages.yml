@@ -28,3 +28,55 @@ jobs:
           path: site/dist
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # 배포가 끝나면, 이번에 바뀐 페이지 주소만 네이버 · 빙에 IndexNow로 알린다 (2026-12-15 원장님 승인).
+  # 키: site/data/contact.json 의 indexnowKey (사이트 루트에 <키>.txt 로 공개). 실패해도 배포에는 영향 없음.
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Notify Naver / Bing (IndexNow)
+        continue-on-error: true
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess, urllib.request
+          c = json.load(open('site/data/contact.json', encoding='utf-8'))
+          key, site = c.get('indexnowKey'), c['siteUrl'].rstrip('/')
+          if not key:
+              raise SystemExit('no key')
+          sitemap = re.findall(r'<loc>([^<]+)</loc>', open('site/dist/sitemap.xml', encoding='utf-8').read())
+          before = os.environ.get('BEFORE', '')
+          if os.environ['EVENT'] == 'push' and before and set(before) != {'0'}:
+              out = subprocess.run(['git', 'diff', '--name-only', before, os.environ['AFTER'], '--', 'site/dist'], capture_output=True, text=True).stdout.split()
+              urls = []
+              for f in out:
+                  if f.endswith('index.html'):
+                      u = site + '/' + f[len('site/dist/'):-len('index.html')]
+                      if u in sitemap or u + '/' in sitemap or (u == site + '/' and site + '/' in sitemap):
+                          urls.append(u)
+              if 'site/dist/llms.txt' in out:
+                  urls.append(site + '/llms.txt')
+          else:
+              urls = sitemap
+          urls = sorted(set(urls))
+          print('URLs:', urls)
+          if not urls:
+              raise SystemExit(0)
+          body = json.dumps({'host': site.split('//')[1], 'key': key, 'keyLocation': f'{site}/{key}.txt', 'urlList': urls}).encode()
+          for ep in ('https://searchadvisor.naver.com/indexnow', 'https://api.indexnow.org/indexnow'):
+              req = urllib.request.Request(ep, data=body, headers={'Content-Type': 'application/json; charset=utf-8'})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      print(ep, r.status)
+              except Exception as e:
+                  print(ep, 'error', getattr(e, 'code', ''), e)
+          PY
