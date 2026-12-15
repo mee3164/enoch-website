@@ -736,7 +736,7 @@ def build_landing(P):
 <a class="b" href="{e(C['kakao'])}" target="_blank" rel="noopener">{ko} 레슨 상담하기 →</a>
 </section>'''
 
-    school = {"@type": "MusicSchool", "@id": (SITE_URL or '') + '#school', "name": B['name'], "alternateName": [B['nameEn'], "에녹실용음악학원"],
+    school = {"@type": "MusicSchool", "@id": (SITE_URL or '') + '#school', "name": B['name'], "alternateName": [B['nameEn'], "에녹실용음악학원", "에녹 실용음악학원", "애녹실용음악학원", "ENOCH 실용음악학원"],
               "url": SITE_URL or None, "telephone": "+82-31-315-3666",
               "address": {"@type": "PostalAddress", "streetAddress": "은행로 157 호정빌딩 2층", "addressLocality": "시흥시", "addressRegion": "경기", "addressCountry": "KR"},
               "openingHoursSpecification": [

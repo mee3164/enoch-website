@@ -211,7 +211,7 @@ footer = f'''<footer>
 ld = {
     "@context": "https://schema.org",
     "@type": "MusicSchool",
-    "name": B['name'], "alternateName": [B['nameEn'], "에녹실용음악학원"],
+    "name": B['name'], "alternateName": [B['nameEn'], "에녹실용음악학원", "에녹 실용음악학원", "애녹실용음악학원", "ENOCH 실용음악학원"],
     "description": "경기도 시흥시 대야역 인근 실용음악학원. 보컬·기타·드럼·베이스·피아노·미디·작곡, 입시·취미·성인·전문 과정, 1:1 레슨과 단체 수업. 취미관 70평 · 입시관 130평, 연습실 25개(매일 1시간 무료).",
     "slogan": B['signature'],
     "telephone": "+82-31-315-3666",
