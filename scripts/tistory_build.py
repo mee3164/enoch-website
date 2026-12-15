@@ -112,4 +112,7 @@ async function rich(){{const h=document.getElementById('post').innerHTML;
 function src(){{navigator.clipboard.writeText(document.getElementById('post').innerHTML.trim()).then(()=>msg('HTML 소스 복사됨 — HTML 모드에 붙여넣기'))}}
 </script></body></html>'''
 (D / '붙여넣기.html').write_text(page)
+(D / '발행정보.txt').write_text(
+    f"제목: {meta['title']}\n카테고리: {meta['cat']}\n태그: {meta['tags']}\n"
+    f"검색 설명: {meta['desc']}\n본문: 같은 폴더 html모드.html (티스토리 HTML 모드에 통째로)\n")
 print('ok', D / '붙여넣기.html', f'{len(page)//1024} KB')
