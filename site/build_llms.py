@@ -61,6 +61,7 @@ llms = f"""# {B['name']} ({B['nameEn']})
 - [오시는 길]({U}visit/): 주소, 운영시간, 자주 묻는 질문, 상담
 - [실용음악 입시]({U}admission/): 입시관, 전용 스튜디오, 전공별 합격 학교, 입시 자주 묻는 질문
 - [수강생 후기]({U}reviews/): 네이버 플레이스 방문자 리뷰 모음 (입시반 · 취미 · 성인)
+- [에녹 블로그 (티스토리)](https://enochmusic.tistory.com/): 입시 가이드 · 처음 배우는 사람 Q&A · 과목 이야기
 - [합격자 명단]({U}results/): {YEAR_SPAN}학년도 연도별 · 학교별 · 전공별 합격 명단
 {chr(10).join(f'- [{SUBJ_KO[s]} 레슨]({U}{SLUG[s]}/)' for s in subjects)}
 """

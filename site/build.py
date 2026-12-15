@@ -205,6 +205,7 @@ footer = f'''<footer>
 <p class="ghost">ENOCH</p>
 <p class="sig">{e(B['signature'])}<br><span>{e(B['signatureEn'])}</span></p>
 <p class="small">{e(B['name'])} · {e(B['nameEn'])}<br>{e(B['address'])} · {e(B['phone'])}<br>{e(B['subjects'])}</p>
+{('<p class="small" style="border-top:0;padding-top:6px">BLOG · <a href="' + e(C['tistory']) + '" target="_blank" rel="noopener" style="color:inherit">enochmusic.tistory.com</a></p>') if C.get('tistory') else ''}
 </footer>'''
 
 # ── 구조화 데이터 (검색엔진·AI가 읽는 학원 정보) ─────────
@@ -228,7 +229,7 @@ ld = {
                   "jobTitle": f"{SUBJ_KO.get(t['subject'], t['subject'])} 강사"} for t in T],
 }
 if SITE_URL: ld["url"] = SITE_URL
-same = [u for u in (C.get('instagram'), C.get('naverMap')) if u]
+same = [u for u in (C.get('instagram'), C.get('naverMap'), C.get('tistory')) if u]  # 공식 채널 (티스토리 2026-12-15)
 if same: ld["sameAs"] = same
 
 ld_faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [

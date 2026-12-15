@@ -1,0 +1,78 @@
+{
+  "title": "조용한 취향 No.01 노래",
+  "masthead": "QUIET TASTE No.01 — VOCAL",
+  "footer": "조용한 취향 — 노래",
+  "ticker": "QUIET TASTE — 조용한 취향 — VOCAL",
+  "theme": "ivory",
+  "slides": [
+    {
+      "layout": "cover",
+      "image": "images/공간/작업실_01.jpg",
+      "imagePosition": "center 42%",
+      "en": "조용한 취향",
+      "sub": "아무에게도 안 보여 줘도 괜찮은 취미, 노래",
+      "issue": "QUIET TASTE\nNo.01",
+      "imageFilter": "saturate(.62) sepia(.08) contrast(1.02)",
+      "enSize": 150,
+      "subSize": 36
+    },
+    {
+      "layout": "note",
+      "kicker": "Editor's Note",
+      "title": "“잘하게 되면,\n어디서 불러 보고 싶으세요?”\n“아니요. 그냥 저 혼자요.”",
+      "paragraphs": [
+        "요즘 보컬 상담에서 자주 듣는 대답입니다.",
+        "무대도, 들려줄 사람도 정해 두지 않은 노래. 저희는 이걸 ‘조용한 취향’이라고 불러 보기로 했어요."
+      ]
+    },
+    {
+      "layout": "point",
+      "theme": "black",
+      "kicker": "Why Quiet",
+      "title": "조용한 취향이\n필요한 이유",
+      "body": [
+        "하루 종일 무언가와 비교되며 지내요. 그래서 점수도 순위도 없는 곳 하나가 필요합니다.",
+        "드러내서 멋있는 게 아니라, **조용히 갖고 있어서** 멋있는 것."
+      ]
+    },
+    {
+      "layout": "point",
+      "kicker": "Reason 01",
+      "title": "결과보다\n과정이 남습니다",
+      "body": [
+        "어제보다 한 음이 편해진 것. 지난달 녹음과 오늘 목소리가 다르게 들리는 것.",
+        "아무도 몰라도, 나는 아는 변화."
+      ]
+    },
+    {
+      "layout": "photo",
+      "image": "images/공간/보컬부스_03.jpg",
+      "imagePosition": "right 52%",
+      "imageHeight": 640,
+      "title": "말로 못 한 기분을,\n한 곡으로",
+      "body": [
+        "설명하기 어려운 하루가 있어요. 노래는 그 기분을 꺼내 둘 자리가 되어 줍니다.",
+        "들어 줄 사람이 없어도 충분히."
+      ],
+      "imageSize": "150%"
+    },
+    {
+      "layout": "way",
+      "kicker": "The ENOCH Way",
+      "title": "듣는 사람은\n선생님 한 명",
+      "items": [
+        "1:1 레슨이라 틀려도 아무도 모르고, 옆 사람 진도와 비교할 일도 없어요.",
+        "좋아하는 노래로 시작해도 괜찮습니다.",
+        "레슨 없는 날에도 연습실에서 혼자 불러 볼 수 있어요. 수강생은 매일 1시간 무료.",
+        "**같은 곡도, 사람마다 다르게 가르칩니다.**"
+      ]
+    },
+    {
+      "layout": "closing",
+      "theme": "black",
+      "ghost": "ENOCH",
+      "principle": "누구에게 보여 주지 않아도,\n조용한 취향은 충분히 멋집니다.",
+      "signature": true
+    }
+  ]
+}

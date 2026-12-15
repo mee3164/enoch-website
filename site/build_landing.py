@@ -742,6 +742,7 @@ def build_landing(P):
               "openingHoursSpecification": [
                   {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "13:00", "closes": "22:00"},
                   {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "18:00"}]}
+    school['sameAs'] = [u for u in (C.get('naverMap'), C.get('tistory')) if u]
     school = {k: v for k, v in school.items() if v}
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "name": P['title'], "description": P['desc'], "url": url or None, "about": {"@id": school['@id']}},

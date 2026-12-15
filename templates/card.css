@@ -76,7 +76,7 @@ body { font-family: var(--ko); word-break: keep-all; -webkit-font-smoothing: ant
 .cover-sub { margin-top: 40px; display: flex; justify-content: space-between; align-items: flex-end; }
 .cover-sub .ko { font-size: 40px; font-weight: 300; color: var(--sub); letter-spacing: -1px; }
 .cover-sub .ko b { font-weight: 700; color: var(--fg); }
-.cover-sub .issue { font-family: var(--mono); font-size: 20px; line-height: 1.5; letter-spacing: 2px; text-align: left; }
+.cover-sub .issue { flex-shrink: 0; white-space: nowrap; font-family: var(--mono); font-size: 20px; line-height: 1.5; letter-spacing: 2px; text-align: left; }
 .ticker {
   position: absolute; left: 0; right: 0; top: 1278px; height: 72px;
   border-top: 1.5px solid var(--rule); padding-top: 22px;
@@ -202,6 +202,11 @@ body { font-family: var(--ko); word-break: keep-all; -webkit-font-smoothing: ant
 .ghost { font-family: var(--en); font-size: 236px; font-weight: 700; line-height: .8; letter-spacing: -6px; color: var(--ghost); text-transform: uppercase; margin-left: 8px; white-space: nowrap; }
 .closing-ko { margin-top: 168px; font-size: 66px; font-weight: 800; line-height: 1.45; letter-spacing: -2px; }
 .closing-en { margin-top: 20px; font-family: var(--en); font-size: 44px; font-weight: 400; letter-spacing: -0.8px; color: var(--body); }
+/* closing `signature: true` — 마무리 문장(principle) 아래에 한글 시그니처 + 영문 보조를 작게 (조용한취향 No.01부터) */
+.layout-closing:has(.closing-sig) .closing-ko { margin-top: 132px; font-size: 60px; }
+.closing-sig { margin-top: 44px; padding-top: 30px; border-top: 1px solid var(--hair); display: flex; align-items: baseline; gap: 26px; white-space: nowrap; }
+.closing-sig .ko { font-size: 34px; font-weight: 700; letter-spacing: -1px; }
+.closing-sig .en { font-family: var(--en); font-size: 28px; font-weight: 400; letter-spacing: -0.4px; color: var(--body); }
 .closing-info { position: absolute; left: 96px; right: 96px; top: 1033px; border-top: 1px solid var(--hair); padding-top: 38px; display: flex; justify-content: space-between; }
 .closing-info .name { font-size: 23px; font-weight: 700; }
 .closing-info .addr { margin-top: 12px; font-size: 22px; font-weight: 300; color: var(--body); }
