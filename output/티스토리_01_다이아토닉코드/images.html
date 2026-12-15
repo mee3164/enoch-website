@@ -1,0 +1,110 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(../../templates/fonts/Pretendard-Light.woff2);font-weight:300}
+@font-face{font-family:P;src:url(../../templates/fonts/Pretendard-Regular.woff2);font-weight:400}
+@font-face{font-family:P;src:url(../../templates/fonts/Pretendard-SemiBold.woff2);font-weight:600}
+@font-face{font-family:P;src:url(../../templates/fonts/Pretendard-Bold.woff2);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:P;color:#111;background:#ddd}
+.img{width:1200px;height:900px;background:#F1EDE4;padding:56px 64px;position:relative;margin-bottom:20px;display:flex;flex-direction:column}
+.head{display:flex;justify-content:space-between;font:500 14px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;padding-bottom:14px;border-bottom:1.5px solid #111}
+.label{font:500 14px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#8A8A8A;margin-top:36px}
+h1{font-weight:700;font-size:44px;letter-spacing:-.02em;margin-top:12px}
+.sub{font-weight:300;font-size:20px;color:#555;margin-top:10px}
+.foot{position:absolute;left:64px;right:64px;bottom:40px;display:flex;justify-content:space-between;font:500 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#8A8A8A}
+/* 1 */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 40px;margin-top:34px}
+.row{display:flex;align-items:center;gap:14px}
+.row .n{width:52px;font:600 15px/1 ui-monospace,Menlo,monospace;color:#8A8A8A}
+.row .c{width:70px;font-weight:700;font-size:24px}
+.row .t{font-weight:400;font-size:15px;color:#555;width:70px}
+/* 2 */
+.cols{display:grid;grid-template-columns:repeat(7,1fr);margin-top:48px;border-top:1px solid #111;border-bottom:1px solid #111;flex:1;max-height:470px}
+.col{border-left:1px solid #bdb7ab;padding:26px 14px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.col:first-child{border-left:0}
+.col.maj{background:#F1E8CB}
+.col .rn{font-weight:700;font-size:40px}
+.col .q{font-weight:600;font-size:19px;margin-top:22px}
+.col .qe{font:500 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#8A8A8A;margin-top:8px}
+.col .ex{margin-top:auto;font-size:15px;color:#555;line-height:1.9}
+.col .ex b{font-weight:700;color:#111;font-size:22px}
+.legend{margin-top:22px;font-size:17px;color:#555;display:flex;gap:28px;align-items:center}
+.sw{display:inline-block;width:18px;height:18px;background:#F1E8CB;border:1px solid #bdb7ab;vertical-align:-3px;margin-right:8px}
+/* 3 */
+.res{display:flex;align-items:stretch;justify-content:center;gap:0;margin-top:40px}
+.ch{width:260px}
+.ch .nm{font-weight:700;font-size:40px;text-align:center;margin-bottom:18px}
+.ch .fn{font:500 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#8A8A8A;text-align:center;margin-bottom:22px}
+.note{height:74px;border-top:1px solid #bdb7ab;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:30px;color:#8A8A8A}
+.note.k{color:#111;background:#E3DDE9}
+.note:last-child{border-bottom:1px solid #bdb7ab}
+.mid{width:320px;position:relative}
+.cap{font-size:17px;color:#555;line-height:1.7;margin-top:34px;text-align:center}
+.cap b{color:#111;font-weight:600}
+</style></head><body>
+
+<!-- 1 -->
+<div class="img" id="i1">
+ <div class="head"><span>MUSIC CONTENT LAB</span><span>HARMONY 01 — DIATONIC CHORDS</span></div>
+ <div class="label">C MAJOR · 7 CHORDS</div>
+ <h1>C 메이저 키의 다이아토닉 코드</h1>
+ <p class="sub">흰 건반 일곱 음만으로, 3도씩 쌓은 일곱 개의 코드</p>
+ <div class="grid" id="kb"></div>
+ <div class="foot"><span>다이아토닉 코드</span><span>ENOCH MUSIC ACADEMY</span></div>
+</div>
+
+<!-- 2 -->
+<div class="img" id="i2">
+ <div class="head"><span>MUSIC CONTENT LAB</span><span>HARMONY 01 — DIATONIC CHORDS</span></div>
+ <div class="label">ANY MAJOR KEY</div>
+ <h1>키가 바뀌어도 순서는 같습니다</h1>
+ <p class="sub">메이저 · 마이너 · 마이너 · 메이저 · 메이저 · 마이너 · 디미니시</p>
+ <div class="cols" id="cols"></div>
+ <div class="legend"><span><i class="sw"></i>메이저 코드 (I · IV · V)</span><span>나머지 칸: 마이너 · 디미니시</span></div>
+ <div class="foot"><span>다이아토닉 코드</span><span>ENOCH MUSIC ACADEMY</span></div>
+</div>
+
+<!-- 3 -->
+<div class="img" id="i3">
+ <div class="head"><span>MUSIC CONTENT LAB</span><span>HARMONY 01 — DIATONIC CHORDS</span></div>
+ <div class="label">DOMINANT → TONIC</div>
+ <h1>G7이 C로 가고 싶어지는 이유</h1>
+ <p class="sub">G7 안의 B와 F(트라이톤)가 반음씩 움직여 C 코드의 C와 E가 됩니다</p>
+ <div class="res">
+  <div class="ch"><div class="nm">G7</div><div class="fn">DOMINANT · V7</div>
+   <div class="note k">F</div><div class="note">D</div><div class="note k">B</div><div class="note">G</div></div>
+  <div class="mid"><svg id="arr" width="320" height="400"></svg></div>
+  <div class="ch"><div class="nm">C</div><div class="fn">TONIC · I</div>
+   <div class="note k">E</div><div class="note">C</div><div class="note k">C</div><div class="note">G</div></div>
+ </div>
+ <p class="cap"><b>B → C</b> 반음 위로 · <b>F → E</b> 반음 아래로 · G는 그대로 · D → C</p>
+ <div class="foot"><span>다이아토닉 코드</span><span>ENOCH MUSIC ACADEMY</span></div>
+</div>
+
+<script>
+// 1: 미니 건반 (C4–B5, 흰 건반 14개)
+const W=['C','D','E','F','G','A','B'];
+const chords=[['I','C','메이저',[0,2,4]],['IIm','Dm','마이너',[1,3,5]],['IIIm','Em','마이너',[2,4,6]],['IV','F','메이저',[3,5,7]],
+ ['V','G','메이저',[4,6,8]],['VIm','Am','마이너',[5,7,9]],['VIIdim','Bdim','디미니시',[6,8,10]]];
+const kw=22,kh=80,NW=11;
+function kb(idx){let s=`<svg width="${kw*NW+1}" height="${kh+2}">`;
+ for(let i=0;i<NW;i++){const on=idx.includes(i);s+=`<rect x="${i*kw+.5}" y=".5" width="${kw}" height="${kh}" fill="${on?'#D9E1E8':'#fff'}" stroke="#111" stroke-width="1"/>`;
+  if(on)s+=`<circle cx="${i*kw+kw/2+.5}" cy="${kh-16}" r="6" fill="#111"/>`;}
+ for(const b of [0,1,3,4,5,7,8]){const x=(b+1)*kw-6;s+=`<rect x="${x}" y=".5" width="12" height="${kh*.6}" fill="#111"/>`;}
+ return s+'</svg>';}
+document.getElementById('kb').innerHTML=chords.map(c=>`<div class="row"><span class="n">${c[0]}</span><span class="c">${c[1]}</span>${kb(c[3])}<span class="t">${c[3].map(i=>W[i%7]).join(' · ')}</span></div>`).join('')
+ +`<div class="row" style="color:#555;font-size:15px;line-height:1.7;padding-left:66px">● 표시가 코드 구성음<br>메이저 3화음 = 장3도 + 단3도<br>마이너 = 단3도 + 장3도 · 디미니시 = 단3도 + 단3도</div>`;
+// 2
+const q=[['I','메이저','MAJOR','C','G','F',1],['IIm','마이너','MINOR','Dm','Am','Gm',0],['IIIm','마이너','MINOR','Em','Bm','Am',0],['IV','메이저','MAJOR','F','C','B♭',1],
+ ['V','메이저','MAJOR','G','D','C',1],['VIm','마이너','MINOR','Am','Em','Dm',0],['VIIdim','디미니시','DIMINISHED','Bdim','F#dim','Edim',0]];
+document.getElementById('cols').innerHTML=q.map(c=>`<div class="col ${c[6]?'maj':''}"><div class="rn" style="${c[0].length>4?'font-size:28px;margin-top:8px':''}">${c[0]}</div><div class="q">${c[1]}</div><div class="qe">${c[2]}</div>
+ <div class="ex">C 키<br><b>${c[3]}</b><br>G 키<br><b>${c[4]}</b><br>F 키<br><b>${c[5]}</b></div></div>`).join('');
+// 3 화살표: 왼쪽 F,D,B,G → 오른쪽 E,C,C,G
+const ys=[37,111,185,259].map(y=>y+40+44); // note 중심 (nm+fn 높이 보정)
+const pairs=[[0,0,1],[1,1,0],[2,2,1],[3,3,0]];
+let a='<defs><marker id="h" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker><marker id="g" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8A8A8A"/></marker></defs>';
+const lbl=['반음 ↓','','반음 ↑',''];
+pairs.forEach(([l,r,k],i)=>{const y=ys[l];a+=`<line x1="20" y1="${y}" x2="296" y2="${ys[r]}" stroke="${k?'#111':'#8A8A8A'}" stroke-width="${k?2.5:1.2}" ${k?'':'stroke-dasharray="5 6"'} marker-end="url(#${k?'h':'g'})"/>`;
+ if(lbl[i])a+=`<text x="160" y="${y-12}" text-anchor="middle" font-family="P" font-weight="600" font-size="17" fill="#111">${lbl[i]}</text>`;});
+document.getElementById('arr').innerHTML=a;
+</script></body></html>
