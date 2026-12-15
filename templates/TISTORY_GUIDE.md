@@ -31,6 +31,8 @@
 - 할로윈 소재 금지.
 - 홈페이지 링크: 관련 글에서는 과목 페이지로 연결한다 (예: 피아노 글 → https://enoch-music.com/piano/, 입시 글 → /admission/, 녹음 글 → /studio/)
 
+GitHub 브랜치: 티스토리 작업은 전용 브랜치 **`tistory`**에 올린다 (2026-12-15 사용자 결정). 크롬 확장이 이 브랜치에서 `발행정보.txt` · `html모드.html`을 읽는다. 크롬 프롬프트: `plans/tistory/크롬_프롬프트.md`
+
 작업 파일 위치: `output/티스토리_<주제>/` — `plan.md`(기획) → `post.md`(본문, 9번 형식) → `sources.md`(출처) → 이미지. 주제 목록·발행 계획: `plans/tistory/`.
 
 ---
