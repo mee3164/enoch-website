@@ -12,8 +12,7 @@
       "ko": "음악 리추얼",
       "sub": "하루 한 곡, 나를 위한 시간",
       "issue": "FOR\nHOBBY",
-      "imagePosition": "center 55%",
-      "imageFilter": "saturate(.85) contrast(1.02)"
+      "imagePosition": "center 55%"
     },
     {
       "layout": "note",
@@ -56,7 +55,7 @@
     },
     {
       "layout": "photo",
-      "image": "output/취미_음악리추얼/사진/기타_창가.jpg",
+      "image": "output/취미_음악리추얼/사진/기타_창가_흑백.jpg",
       "imageHeight": 640,
       "title": "나만의 자리를\n리추얼로",
       "body": [
