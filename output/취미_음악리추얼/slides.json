@@ -1,0 +1,106 @@
+{
+  "title": "음악 리추얼 — 취미반",
+  "masthead": "MUSIC RITUAL — FOR HOBBY",
+  "footer": "음악 리추얼",
+  "ticker": "MUSIC RITUAL — 하루 한 곡 — ENOCH",
+  "theme": "ivory",
+  "slides": [
+    {
+      "layout": "cover",
+      "image": "output/취미_음악리추얼/사진/피아노_크리스마스.jpg",
+      "en": "Ritual",
+      "ko": "음악 리추얼",
+      "sub": "하루 한 곡, 나를 위한 시간",
+      "issue": "FOR\nHOBBY",
+      "imagePosition": "center 55%"
+    },
+    {
+      "layout": "note",
+      "kicker": "Editor's Note",
+      "title": "잘하려고가 아니라,\n매일 만나려고.",
+      "paragraphs": [
+        "취미로 음악을 시작한 분들이 그만두는 이유는 대개 실력이 아니에요. 바빠서, 잊어서, 다시 꺼내기가 어색해서.",
+        "그래서 이번엔 실력 대신 **습관** 이야기를 해 보려고 합니다. 하루에 한 곡, 짧아도 괜찮은 나만의 음악 시간."
+      ]
+    },
+    {
+      "layout": "dictionary",
+      "theme": "black",
+      "kicker": "Dictionary",
+      "word": "리추얼",
+      "en": "Ritual",
+      "pos": "명사",
+      "definition": "매일 같은 때, 같은 방식으로 반복하는 나만의 작은 의식.",
+      "terms": [
+        {
+          "ko": "루틴",
+          "en": "Routine",
+          "text": "해야 해서 반복하는 일."
+        },
+        {
+          "ko": "리추얼",
+          "en": "Ritual",
+          "text": "나를 위해 일부러 고른 반복. 음악은 그 자리에 잘 어울립니다."
+        }
+      ]
+    },
+    {
+      "layout": "point",
+      "kicker": "Point 01",
+      "title": "완성도보다,\n하고 있다는 것",
+      "body": [
+        "한 곡을 끝까지 완벽하게 치지 않아도 괜찮아요. 오늘 좋아하는 네 마디를 한 번 불러 본 것, 그게 리추얼입니다.",
+        "틀린 음을 세는 날보다, **음악을 꺼낸 날**을 세어 보세요."
+      ]
+    },
+    {
+      "layout": "photo",
+      "image": "output/취미_음악리추얼/사진/기타_창가_흑백.jpg",
+      "imageHeight": 640,
+      "title": "나만의 자리를\n리추얼로",
+      "body": [
+        "악기가 눈에 보이는 자리 하나. 창가든 의자 위든, 거기 앉는 순간이 리추얼의 시작이 됩니다.",
+        "집에서 어렵다면 학원 연습실이 그 자리가 될 수도 있어요."
+      ],
+      "imagePosition": "center 62%"
+    },
+    {
+      "layout": "steps",
+      "theme": "black",
+      "kicker": "Try at Home",
+      "title": "오늘부터 해 보는\n작은 리추얼",
+      "items": [
+        {
+          "head": "한 곡 고르기",
+          "text": "요즘 자주 듣는 곡 하나. 드라마 OST도, 오래된 노래도 좋아요."
+        },
+        {
+          "head": "좋아하는 부분만",
+          "text": "처음부터 끝까지 말고, 제일 좋아하는 구간 하나만 매일."
+        },
+        {
+          "head": "짧게 남기기",
+          "text": "휴대폰으로 30초만 녹음해 두기. 한 달 뒤에 들어 보면 압니다."
+        }
+      ]
+    },
+    {
+      "layout": "way",
+      "kicker": "The ENOCH Way",
+      "title": "리추얼을\n이어 가는 자리",
+      "items": [
+        "수강생은 학원 연습실을 매일 1시간 무료로 쓸 수 있어요. 레슨 없는 날에도 들러서 한 곡.",
+        "좋아하는 곡으로 수업할 수 있습니다. 상담 때나 선생님께 말씀만 해 주세요.",
+        "1:1 레슨이라 옆 사람 진도와 비교할 일이 없어요.",
+        "**같은 곡도, 사람마다 다르게 가르칩니다.**"
+      ]
+    },
+    {
+      "layout": "closing",
+      "theme": "black",
+      "ghost": "ENOCH",
+      "principle": "잘하지 않아도,\n매일 만나는 음악.",
+      "signature": true
+    }
+  ]
+}

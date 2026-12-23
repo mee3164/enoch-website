@@ -9,10 +9,11 @@ EXAM_LINE = '시험장에서도 연습한 만큼 연주할 수 있도록, 주기
 EXAM_MORE = '<p class="v-more"><a href="../admission/">입시 과정 보기 →</a><a href="../results/">합격자 명단 →</a></p>'
 WHY_COMMON = [('1:1 PERSONAL LESSON', '모든 수업은 한 사람의 목표와 실력에 맞춰 1:1로 진행합니다.'),
               None,  # 과목별 강사진 문장
-              ('PRACTICE ENVIRONMENT', '학원 안 연습실 25개, 수강생은 매일 1시간 무료. 입시반은 전공별 전용 스튜디오를 따로 씁니다.'),
+              ('PRACTICE ENVIRONMENT', '학원 안 연습실 25개, 수강생은 매일 1시간 무료. 이와 별도로 프리미엄 개인 연습실 4곳과 녹음 스튜디오 THE ENOCH STUDIO를 따로 운영합니다.'),
               ('MUSIC EDUCATION SYSTEM', '1:1 레슨과 함께 합주 · 화성학 · 미디작곡 단체 수업을 이어서 들을 수 있어요.')]
 FAQ_LATE = ('입시 준비를 늦게 시작해도 괜찮을까요?', '늦게 시작해도 괜찮습니다. 한 사람에게 맞춘 1:1 수업이라, 지금 시작하는 자리에서 그 사람이 낼 수 있는 최대치를 끌어올리도록 함께 노력해요.')  # 2026-12-14 원장님
 FAQ_COMMON = [
+    ('앨범 작업이나 보컬 녹음까지 할 수 있나요?', '네. 학원 안의 녹음 스튜디오 THE ENOCH STUDIO에서 앨범 작업과 보컬 녹음까지 하는 프로페셔널반을 운영합니다. 레슨을 받던 곳에서 녹음과 음원 발매까지 이어 갈 수 있어요. 자세한 내용은 방문 상담에서 안내해 드려요.'),
     ('자작곡을 음원으로 녹음하고 발매할 수 있나요?', '네. 자작곡 음원은 전문 레코딩 스튜디오 THE ENOCH STUDIO에서 녹음하고 발매까지 할 수 있어요. THE ENOCH All in One 패키지로 저작권 · 실연자 협회 등록까지 이어 갑니다.'),
     ('선생님을 직접 고를 수 있나요?', '상담에서 배우려는 이유와 목표, 좋아하는 음악을 충분히 듣고, 그 이야기에 잘 맞는 선생님을 정해 드립니다. 한 사람에게 맞는 수업은 선생님과의 결이 맞을 때 시작된다고 생각하거든요.'),
     ('제가 가능한 요일 · 시간에 맞춰 수업할 수 있나요?', '가능한 한 원하시는 시간에 맞춰 드리려고 합니다. 다만 모든 수업이 선생님과 1:1로 진행되다 보니, 선생님별 수업 요일과 이미 정해진 수업 시간에 따라 조율이 필요할 때도 있어요. 상담 때 가능한 요일과 시간대를 알려 주시면, 그 안에서 맞는 시간을 함께 찾아 드립니다.'),
@@ -638,7 +639,7 @@ def build_landing(P):
     no = f"{[x['slug'] for x in LANDINGS].index(slug) + 1:02d}"
     finals = [k for k, t in keys if '최종 합격' in t][:2] or [k for k, _ in keys][:2]
     spec = [('대상', '입문 · 성인 취미 · 실용음악과 입시 · 전문'), ('수업', '1:1 개인 레슨'), ('함께', '합주 · 화성학 · 미디작곡 단체 수업'),
-            ('연습실', '25개 · 수강생 매일 1시간 무료'), ('강사', f'{ko} 강사 {len(TS)}명' if len(TS) > 1 else f"{TS[0]['nameKo']} 선생님")]
+            ('연습실', '25개 · 수강생 매일 1시간 무료 / 프리미엄 개인 연습실 4곳'), ('녹음', 'THE ENOCH STUDIO'), ('강사', f'{ko} 강사 {len(TS)}명' if len(TS) > 1 else f"{TS[0]['nameKo']} 선생님")]
     if finals:
         spec.append(('합격', ' · '.join(finals) + (' 최종 합격' if any('최종 합격' in t for _, t in keys) else ' 합격') + ' 외'))
     spec.append(('위치', '대야역 도보 10–15분 · 호정빌딩 2층'))
@@ -712,7 +713,7 @@ def build_landing(P):
 {v_label('07', 'FACILITY')}
 <p class="v-disp">A SPACE TO<br>MAKE MUSIC</p>
 <h2>{ko} 레슨 공간 및 시설</h2>
-<p class="v-eye2">취미관 70평 · 입시관 130평 · 연습실 25개</p>
+<p class="v-eye2">취미관 70평 · 입시관 130평 · 연습실 25개 · 프리미엄 개인 연습실 4곳 · 녹음 스튜디오</p>
 <div class="v-gal">{''.join(f'<figure><img src="{wimg(s, pre + "-s-" + n, 800, 1.25, focus=f)[0]}" alt="에녹실용음악학원 시흥점 {c}" loading="lazy" width="800" height="1000"><figcaption>{c}</figcaption></figure>' for s, n, c, f in P['spaces'])}</div>
 </section><section class="v-sec" id="faq">
 {v_label('08', 'FAQ')}
@@ -801,7 +802,7 @@ def build_landing(P):
 - 페이지: [시흥 {ko}학원 · 1:1 {ko}레슨]({U}{slug}/)
 - 대상: {P['llm_target']}
 - 수업 과정: 상담(목적 · 목표 확인, 체험수업은 네이버 플레이스 예약) → {P['step_llm']} → 1:1 레슨 → 피드백과 다음 목표 설정
-- 함께 들을 수 있는 수업: 합주 · 화성학 · 미디작곡 단체 수업. 연습실 25개 매일 1시간 무료
+- 함께 들을 수 있는 수업: 합주 · 화성학 · 미디작곡 단체 수업. 연습실 25개 매일 1시간 무료, 프리미엄 개인 연습실 4곳, 녹음 스튜디오 THE ENOCH STUDIO
 
 ### {ko} 과정
 {pl}
@@ -836,7 +837,8 @@ def build_studio():
              ('COPYRIGHT', '저작권 협회 등록', '만든 곡을 저작권 협회에 등록할 수 있도록 이어 갑니다.'),
              ('PERFORMER', '실연자 협회 등록', '연주하고 노래한 사람으로서 실연자 협회 등록까지.'),
              ('DEBUT', '가수 · 작곡가 데뷔의 기회', '트레이닝에서 끝나지 않고, 가수와 작곡가로 데뷔할 기회를 드리고자 합니다.')]
-    faqs = [('THE ENOCH STUDIO는 무엇을 하는 곳인가요?', '자작곡 음원을 녹음하고 발매하기 위한 전문 레코딩 스튜디오입니다. 곡을 쓰는 데서 멈추지 않고, 내 곡을 음원으로 세상에 내놓기까지 이어 가요.'),
+    faqs = [('프로페셔널반은 무엇을 하나요?', '학원 안의 녹음 스튜디오 THE ENOCH STUDIO에서 앨범 작업과 보컬 녹음까지 하는 반입니다. 레슨에서 다듬은 노래와 곡을, 같은 학원 안에서 녹음하고 음원으로 만들 수 있어요. 자세한 내용은 방문 상담에서 안내해 드려요.'),
+            ('THE ENOCH STUDIO는 무엇을 하는 곳인가요?', '자작곡 음원을 녹음하고 발매하기 위한 전문 레코딩 스튜디오입니다. 곡을 쓰는 데서 멈추지 않고, 내 곡을 음원으로 세상에 내놓기까지 이어 가요.'),
             ('음원을 처음 만들어 보는데 가능할까요?', '네. THE ENOCH All in One 패키지는 음원 제작을 하고 싶은데 어떻게 시작해야 할지 모르는 분을 위해 만들었습니다.'),
             ('저작권 · 실연자 협회 등록도 도와주나요?', '네. 음반 제작을 통해 저작권 협회와 실연자 협회 등록까지 이어 갈 수 있도록 돕습니다.'),
             ('녹음은 어디서 하나요?', '앨범 제작의 모든 과정은 전문 레코딩 스튜디오 THE ENOCH STUDIO에서 진행됩니다. SM엔터테인먼트 · 하이브 · 크래프톤의 건축 시공팀과 새롭게 기획한 공간이에요.'),
@@ -884,12 +886,18 @@ def build_studio():
 <h2>자작곡 음원 녹음 · 발매를 위한<br>전문 레코딩 스튜디오</h2>
 <p class="v-body">내가 쓴 곡을 직접 녹음하고, 음원으로 발매하기 위한 공간입니다.</p>
 <p class="v-body">앨범 제작에 대한 모든 과정은 SM엔터테인먼트 · 하이브 · 크래프톤의 건축 시공팀과 새롭게 기획한 전문 레코딩 스튜디오, THE ENOCH STUDIO에서 진행됩니다.</p>
+</section><section class="v-sec" id="pro">
+{v_label('04', 'PROFESSIONAL CLASS')}
+<p class="v-disp">PRO<br>CLASS</p>
+<h2>레슨 받던 곳에서,<br>앨범 작업과 보컬 녹음까지</h2>
+<p class="v-body">학원 안에 녹음 스튜디오가 있어서, 앨범 작업과 보컬 녹음까지 하는 프로페셔널반을 운영합니다.</p>
+<p class="v-body">레슨에서 다듬은 노래와 곡을 같은 학원 안의 THE ENOCH STUDIO에서 녹음하고, 음원으로 만들어 발매까지 이어 갈 수 있어요. 자세한 내용은 방문 상담에서 안내해 드려요.</p>
 </section><section class="v-sec" id="faq">
-{v_label('04', 'FAQ')}
+{v_label('05', 'FAQ')}
 <h2>녹음 · 음원 제작<br>자주 묻는 질문</h2>
 <div class="vfaq">{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faqs)}</div>
 </section><section class="v-sec" id="contact">
-{v_label('05', 'CONTACT')}
+{v_label('06', 'CONTACT')}
 <p class="v-disp">YOUR MUSIC<br>STARTS HERE.</p>
 <h2>방문 상담 예약</h2>
 <p class="v-body">자세한 문의는 방문 예약을 해 주시면, 더 원활한 상담으로 안내해 드릴게요.</p>
