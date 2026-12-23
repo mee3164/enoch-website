@@ -58,7 +58,7 @@ A_FAQ = [
     ('입시 수업은 어떻게 진행되나요?',
      '전공 1:1 개인 레슨을 중심으로, 합주 · 화성학 · 미디작곡은 단체 수업으로도 배웁니다. 시험장에서도 연습한 만큼 연주할 수 있도록, 주기적으로 모의고사를 진행합니다.'),
     ('연습은 어디서 하나요?',
-     '입시반은 전공과 성별에 따라 개인 연습실을 나눈 전용 스튜디오 4곳을 따로 씁니다. 학원 안 연습실 25개도 매일 1시간 무료로 이용할 수 있어요.'),
+     '학원 안 연습실 25개를 매일 1시간 무료로 쓸 수 있고, 이와 별도로 전공과 성별에 따라 나눈 프리미엄 개인 연습실 4곳을 따로 운영합니다. 이용은 상담에서 안내해 드려요.'),
     ('어떤 전공을 준비할 수 있나요?',
      '보컬 · 피아노 · 기타 · 드럼 · 베이스 · 싱어송라이터 · 작곡 · 미디 전공의 합격생이 있습니다. 전공별 합격 학교는 이 페이지 위쪽에 정리했습니다.'),
     ('입시 상담은 어떻게 받나요?',
@@ -98,7 +98,7 @@ ld_a = [
     {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in A_FAQ]},
     {"@context": "https://schema.org", "@type": "Course", "name": "실용음악 입시 과정 (예술고등학교 · 예술대학)",
-     "description": "입시관 130평, 입시반 전용 스튜디오 4곳, 전공 1:1 레슨과 합주 · 화성학 · 미디작곡 단체 수업, 주기적 모의고사.",
+     "description": "입시관 130평, 프리미엄 개인 연습실 4곳, 전공 1:1 레슨과 합주 · 화성학 · 미디작곡 단체 수업, 주기적 모의고사.",
      "provider": {"@type": "MusicSchool", "name": B['name'], "url": SITE_URL or None, "telephone": B['phone']}},
 ]
 a_faq_html = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in A_FAQ)
@@ -112,7 +112,7 @@ a_body = f"""<div class="wrap">
 <p class="en">ADMISSION</p>
 <h1>시흥에서 실용음악 입시를,<br>한 곳에서.</h1>
 <p class="lead">취미관과 따로 운영하는 130평 입시관. 실용음악 예술고등학교와 예술대학 진학을 준비하는 공간입니다.</p>
-<ul class="afacts"><li><b>130평</b><span>입시관</span></li><li><b>4곳</b><span>입시반 전용 스튜디오</span></li><li><b>{len(UNI_ALL)}곳</b><span>합격 대학교 ({YEAR_SPAN})</span></li><li><b>{len(HIGH_ALL)}곳</b><span>합격 예술고등학교</span></li></ul>
+<ul class="afacts"><li><b>130평</b><span>입시관</span></li><li><b>4곳</b><span>프리미엄 개인 연습실</span></li><li><b>{len(UNI_ALL)}곳</b><span>합격 대학교 ({YEAR_SPAN})</span></li><li><b>{len(HIGH_ALL)}곳</b><span>합격 예술고등학교</span></li></ul>
 <div class="hcta"><a class="pri" href="#contact">입시 상담 예약</a><a class="sec2" href="../results/">합격자 명단 보기</a></div>
 </section>
 <section id="keys" class="sec">{label('', 'KEY SCHOOLS')}<h2>많이 찾는 학교에서,<br>해마다 이름이 나옵니다.</h2>
@@ -125,7 +125,7 @@ a_body = f"""<div class="wrap">
   <div><p class="ptag">ACADEMY CAMPUS</p><h3>입시관 · 130평</h3><p>실용음악 예술고등학교와 예술대학 진학을 준비하는 전공 입시 공간입니다. 취미관(70평)과 나눠 운영해요.</p></div>
   <div><p class="ptag">LESSON</p><h3>1:1 레슨 + 단체 수업</h3><p>전공 1:1 개인 레슨을 중심으로, 합주 · 화성학 · 미디작곡은 단체 수업으로도 배웁니다.</p></div>
   <div><p class="ptag">MOCK EXAM</p><h3>주기적 모의고사</h3><p>시험장에서도 연습한 만큼 연주할 수 있도록, 주기적으로 모의고사를 진행합니다.</p></div>
-  <div><p class="ptag">PRIVATE STUDIO</p><h3>입시반 전용 스튜디오 4곳</h3><p>전공과 성별에 따라 개인 연습실을 나눈 전용 스튜디오를 따로 운영합니다. 학원 안 연습실 25개도 함께 써요.</p></div>
+  <div><p class="ptag">PREMIUM PRIVATE ROOMS</p><h3>프리미엄 개인 연습실 4곳</h3><p>무료 연습실 25개와 별도로, 전공과 성별에 따라 나눈 프리미엄 개인 연습실 4곳을 따로 운영합니다. 이용은 상담에서 안내해 드려요.</p></div>
 </div>
 <ol class="principles">{PRINC}</ol>
 </section>
