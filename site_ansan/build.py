@@ -23,7 +23,7 @@ A = {
     'license': '안산교육청 지정 교육기관 제3652호',
     'naverMap': 'https://map.naver.com/p/search/%EC%97%90%EB%85%B9%EC%8B%A4%EC%9A%A9%EC%9D%8C%EC%95%85%ED%95%99%EC%9B%90',
     'instagram': 'https://www.instagram.com/enoch___music',
-    'siteUrl': '',
+    'siteUrl': 'https://enoch-ansan.kr/',  # 2026-12-26 원장님 구매
 }
 YEARS = 2026 - A['since']
 
@@ -272,4 +272,7 @@ page = f"""<!doctype html>
 </html>"""
 open(os.path.join(DIST, 'index.html'), 'w', encoding='utf-8').write(page)
 open(os.path.join(DIST, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\n' + (f"Sitemap: {A['siteUrl']}sitemap.xml\n" if A['siteUrl'] else ''))
+open(os.path.join(DIST, 'CNAME'), 'w').write('enoch-ansan.kr\n')  # GitHub Pages 사용자 도메인
+if A['siteUrl']:
+    open(os.path.join(DIST, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{A["siteUrl"]}</loc></url></urlset>\n')
 print('ansan site →', DIST)
