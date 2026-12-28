@@ -1,7 +1,7 @@
-# 에녹실용음악학원 안산점 홈페이지 생성기 (2026-12-26, 시흥점 홈페이지와 같은 결)
+# 에녹실용음악학원 안산점 홈페이지 생성기 (2026-12-26). 기준: site_ansan/CLAUDE.md
 # python3 site_ansan/build.py → site_ansan/dist/ (index.html · img/ · fonts/)
-# 학원 정보는 아래 A 한 곳에서 고친다. 사진: images/안산/ (원장님이 보내 준 실제 사진)
-# 시흥점 site/dist 와 섞이지 않게 따로 빌드한다. 공개 주소가 정해지면 A['siteUrl']에 넣는다.
+# 학원 정보: site_ansan/data/brand.json 한 곳. 사진: images/안산/ (원장님이 보내 준 실제 사진)
+# 다른 지점 파일(site/ · templates/brand.json)과 섞지 않고 따로 빌드 · 배포한다.
 import json, os, shutil, html
 from PIL import Image, ImageOps
 
@@ -10,21 +10,7 @@ ROOT = os.path.dirname(HERE)
 DIST = os.path.join(HERE, 'dist')
 e = html.escape
 
-A = {
-    'name': '에녹실용음악학원 안산점',
-    'since': 2006,
-    'address': '경기 안산시 단원구 광덕대로 193 신양타운 8층',
-    'subway': '4호선 · 수인분당선 고잔역 2번 출구에서 847m',
-    'phone': '0507-1307-4295',
-    'tel': '050713074295',
-    'hours': [('월–금', '13:00–22:00'), ('토 · 일', '10:00–19:00')],
-    'passed': '500명+',
-    'rooms': 50,
-    'license': '안산교육청 지정 교육기관 제3652호',
-    'naverMap': 'https://map.naver.com/p/search/%EC%97%90%EB%85%B9%EC%8B%A4%EC%9A%A9%EC%9D%8C%EC%95%85%ED%95%99%EC%9B%90',
-    'instagram': 'https://www.instagram.com/enoch___music',
-    'siteUrl': 'https://enoch-ansan.kr/',  # 2026-12-26 원장님 구매
-}
+A = json.load(open(os.path.join(HERE, 'data/brand.json'), encoding='utf-8'))  # 안산점 정보는 이 파일 한 곳에서만 고친다
 YEARS = 2026 - A['since']
 
 os.makedirs(os.path.join(DIST, 'img'), exist_ok=True)
