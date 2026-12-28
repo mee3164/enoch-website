@@ -70,5 +70,5 @@
 - 빌드: `python3 site_ansan/build.py` → `site_ansan/dist/` (index.html · img · fonts · CNAME · sitemap · robots)
 - 배포: 별도 저장소 `mee3164/enoch-ansan` (공개, main 브랜치 / root → GitHub Pages, 도메인 enoch-ansan.kr). 시흥 저장소의 Pages 워크플로(`site/dist`)에는 넣지 않는다.
   - 순서: 빌드 → `git clone https://github.com/mee3164/enoch-ansan` → `dist/`의 내용을 저장소 루트에 그대로 복사(`.nojekyll` · `README.md`는 유지) → main에 커밋 · 푸시. 그 저장소에서 직접 고치지 않는다 (원본은 여기).
-  - 2026-12-28 첫 배포(파일 업로드 완료). Pages 켜기는 세션 API가 막혀 있어 브라우저로: `templates/browser_prompts/github_pages_ansan.md`
+  - 2026-12-28 첫 배포 완료: Pages(main / root) 켜짐, "DNS check successful", Enforce HTTPS 체크, https://enoch-ansan.kr 열림 확인. Pages 설정은 세션 API가 막혀 있어 브라우저로 했음: `templates/browser_prompts/github_pages_ansan.md`
 - DNS: A 185.199.108–111.153, CNAME www → mee3164.github.io (2026-12-27 원장님 등록 완료)
