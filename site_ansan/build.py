@@ -42,22 +42,38 @@ SPACES = [('합주실.jpg', 'stage', '합주 · 공연 연습실', 'ENSEMBLE ROO
           ('입구.jpg', 'entry', '8층 입구', 'ENTRANCE')]
 SPACES = [(img('images/안산/' + f, 'space-' + n, 900, 1.0), ko, en) for f, n, ko, en in SPACES]
 
-DESC = (f"{A['since']}년 개원, 입시 합격생 {A['passed']} 배출. 안산 고잔역 실용음악학원 에녹실용음악학원 안산점. "
-        f"보컬 · 기타 · 드럼 입시반 · 취미반, 개인연습실 {A['rooms']}개 수강생 무료. {A['address']} · {A['phone']}")
+COURSES = ' · '.join(A['courses'])
+SUBJECTS = ' · '.join(A['subjectsConfirmed'])
+SUBJ_EN = dict(zip(A['subjectsConfirmed'], (x.upper() for x in A['subjectsEn'])))
+N_SUBJ = len(A['subjectsConfirmed'])
+TITLE_SUBJ = ' · '.join(s for s in A['subjectsConfirmed'] if s in ('보컬', '기타', '드럼', '피아노', '색소폰'))  # 제목에는 대표 과목만
+INTL_TEL = '+82-' + A['phone'][1:]  # 031-401-3444 → +82-31-401-3444
+WEEKEND = next(h for h in A['hours'] if '토' in h[0])
+AMEN_SPACE = [a for a in A['amenities'] if a in ('무선 인터넷', '남/녀 화장실 구분')]  # 05 SPACE 아래 작은 줄
+DESC = (f"안산 실용음악학원 {A['name']}. {A['since']}년 개원, 입시 합격생 {A['passed']}. "
+        f"안산 {SUBJECTS} {N_SUBJ}과목 레슨, {COURSES}. 개인연습실 {A['rooms']}개 수강생 무료. "
+        f"고잔역 2번 출구, {A['address']} · 대표전화 {A['phone']} · 휴대폰 {A['mobile']}")
 FAQ = [
-    ('처음 배우는데 괜찮을까요?', '괜찮습니다. 취미반은 처음 시작하는 분에 맞춰 수업합니다. 자세한 내용은 상담 때 안내해 드려요.'),
-    ('연습실은 따로 돈을 내야 하나요?', f"아니요. 개인연습실 {A['rooms']}개를 수강생은 무료로 이용합니다."),
-    ('어떤 과목이 있나요?', '보컬 · 기타 · 드럼 등 실용음악 과목을 운영합니다. 전체 과목은 상담 때 안내해 드려요.'),
-    ('어떻게 찾아가나요?', f"{A['address']}. {A['subway']}."),
-    ('상담은 어떻게 하나요?', f"전화 {A['phone']}로 편하게 문의해 주세요."),
+    ('어떤 과정이 있나요?', f"{A['name']}은 {COURSES}, 세 과정을 운영합니다. 어떤 과정이 맞을지는 상담 때 안내해 드려요."),
+    ('전문반은 어떤 과정인가요?', '입시가 아니어도, 음악을 전문적으로 이어 가려는 분을 위한 과정입니다. 자세한 내용은 상담 때 안내해 드려요.'),
+    ('처음 배우는데 괜찮을까요?', '괜찮습니다. 취미반은 처음 시작하는 분도 배울 수 있는 과정이에요. 자세한 내용은 상담 때 안내합니다.'),
+    ('어떤 과목이 있나요?', f"안산점에서는 {SUBJECTS}, {N_SUBJ}과목 레슨을 받을 수 있어요. 과목별 수업은 상담 때 안내해 드립니다."),
+    ('연습실은 따로 돈을 내야 하나요?', f"아니요. 수강생은 개인연습실 {A['rooms']}개를 무료로 이용할 수 있습니다. 이용 방법은 상담 때 물어보세요."),
+    ('운영시간이 어떻게 되나요?', f"{', '.join(f'{d} {t}' for d, t in A['hours'])}입니다."),
+    ('주말에도 운영하나요?', f"네. {WEEKEND[0]} 모두 {WEEKEND[1]} 운영해요. 주말 레슨 일정은 전화로 확인해 주세요."),
+    ('학원에 와이파이 · 화장실이 있나요?', '네. 무선 인터넷을 쓸 수 있고, 화장실은 남/녀가 구분되어 있어요.'),
+    ('예약하고 방문할 수 있나요?', f"네, 예약 후 방문할 수 있습니다. 상담과 예약은 대표전화 {A['phone']} 또는 휴대폰 {A['mobile']}로 문의해 주세요."),
+    ('어떻게 찾아가나요?', f"{A['address']}입니다. {A['subway']} 거리예요."),
 ]
 ld = {"@context": "https://schema.org", "@type": "MusicSchool", "name": A['name'], "alternateName": "ENOCH MUSIC ACADEMY 안산",
-      "description": DESC, "telephone": "+82-507-1307-4295", "foundingDate": str(A['since']),
+      "description": DESC, "telephone": INTL_TEL, "foundingDate": str(A['since']),
       "address": {"@type": "PostalAddress", "streetAddress": "광덕대로 193 신양타운 8층", "addressLocality": "안산시 단원구",
                   "addressRegion": "경기도", "addressCountry": "KR"},
       "openingHoursSpecification": [
           {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "13:00", "closes": "22:00"},
           {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "10:00", "closes": "19:00"}],
+      "knowsAbout": A['subjectsConfirmed'],
+      "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": a, "value": True} for a in AMEN_SPACE],
       "sameAs": [A['instagram']]}
 if A['siteUrl']:
     ld['url'] = A['siteUrl']
@@ -115,7 +131,7 @@ h2{font-size:30px;line-height:1.3;font-weight:700;letter-spacing:-.02em;margin-b
 .course .en{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:#556270}
 .course h3{font-size:20px;margin:4px 0 6px}.course p{font-size:14px;color:#3d4450}
 .subj{margin-top:22px;border-top:1px solid var(--bk)}
-.subj p{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--ln)}
+.subj h3{font-size:inherit;font-weight:inherit;display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--ln)}
 .subj b{font-family:var(--en);font-size:22px;letter-spacing:-.01em}.subj span{font-size:13px;color:var(--gy)}
 .two{display:grid;gap:26px}
 .two img{width:100%;aspect-ratio:4/5;object-fit:cover}
@@ -130,7 +146,7 @@ figcaption small{font-family:var(--mono);font-size:10px;letter-spacing:.14em;col
 dl.info{display:grid;grid-template-columns:84px 1fr;border-top:1px solid var(--bk)}
 .info dt,.info dd{padding:15px 0;border-bottom:1px solid var(--ln)}
 .info dt{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--gy);padding-top:18px}
-.info dd{font-size:15px}
+.info dd{font-size:15px}.info dd small.old{font-size:12px;color:var(--gy)}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
 .btns a{text-align:center;padding:15px 8px;font-size:14px;font-weight:700;border:1px solid var(--bk)}
 .btns a:first-child{background:var(--bk);color:var(--iv)}
@@ -142,6 +158,7 @@ footer .ghost{font-family:var(--en);font-weight:700;font-size:min(27vw,210px);le
 footer h2{margin:22px 0 10px}footer .sub{color:#aaa;font-weight:300;margin-bottom:24px}
 footer .btns a{border-color:var(--iv)}footer .btns a:first-child{background:var(--lime);color:#111;border-color:var(--lime)}
 footer .small{margin-top:30px;font-size:12px;color:#999;line-height:1.8;border-top:1px solid #333;padding-top:16px}
+.nw{white-space:nowrap}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bk);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
 .dock div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
 .dock a{display:flex;align-items:center;justify-content:center;height:50px;font-weight:600;font-size:14px;background:var(--iv);color:#111}
@@ -150,17 +167,17 @@ footer .small{margin-top:30px;font-size:12px;color:#999;line-height:1.8;border-t
  .top{padding:26px 48px}.mid{left:48px;right:48px;bottom:140px}.mid h1{font-size:40px}
  .menu{padding:26px 48px}.menu ol{max-width:900px;width:100%;margin:0 auto}.menu li b{font-size:44px}
  .sec{padding:96px 48px}h2{font-size:42px}
- .course{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr 1.1fr;align-items:center;gap:56px}
+ .course{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr 1.1fr;align-items:center;gap:56px}
  .rail{margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}.hint{display:none}
- footer{padding:80px 48px}
+ footer{padding:80px 48px}footer .wrap{padding:0 48px}
 }
 @media (prefers-reduced-motion:reduce){.home .bg,.fade,.tick span{animation:none;opacity:1;transform:none}}
 """
 
-MENU = [('about', '학원 소개', 'ABOUT'), ('class', '수업', 'CLASS'), ('space', '시설', 'SPACE'), ('faq', '자주 묻는 질문', 'FAQ'), ('visit', '오시는 길', 'VISIT')]
+MENU = [('about', '학원 소개', 'ABOUT'), ('course', '과정', 'COURSE'), ('subject', '과목', 'SUBJECT'), ('space', '시설', 'SPACE'), ('faq', '자주 묻는 질문', 'FAQ'), ('visit', '오시는 길', 'VISIT')]
 menu_html = ''.join(f'<li><a href="#{k}" class="mi"><span>0{i + 1}</span><b>{ko}</b><i>{en}</i></a></li>' for i, (k, ko, en) in enumerate(MENU))
 hours = ' / '.join(f'{d} {t}' for d, t in A['hours'])
-tick = f"ENOCH MUSIC ACADEMY · ANSAN · SINCE {A['since']} · 고잔역 · VOCAL · GUITAR · DRUM · "
+tick = f"ENOCH MUSIC ACADEMY · ANSAN · SINCE {A['since']} · 고잔역 · {COURSES} · {' · '.join(SUBJ_EN.values())} · "
 figs = ''.join(f'<figure><img src="{s}" alt="{e(A["name"])} {e(ko)}" loading="lazy"><figcaption>{e(ko)}<small>{en}</small></figcaption></figure>' for s, ko, en in SPACES)
 
 page = f"""<!doctype html>
@@ -168,11 +185,11 @@ page = f"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>에녹실용음악학원 안산점 · 안산 고잔역 실용음악학원 | 보컬 · 기타 · 드럼 입시 · 취미</title>
+<title>안산 실용음악학원 에녹 안산점 · 고잔역 | {TITLE_SUBJ} 등 {N_SUBJ}과목 입시 · 전문 · 취미</title>
 <meta name="description" content="{e(DESC)}">
 <meta name="theme-color" content="#0E0E0E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="에녹실용음악학원 안산점 · 안산 고잔역 실용음악학원">
+<meta property="og:title" content="{e(A['name'])} · 안산 고잔역 실용음악학원">
 <meta property="og:description" content="{e(DESC)}">
 <meta property="og:image" content="{A['siteUrl']}{HOME_BG}">
 <meta property="og:locale" content="ko_KR">
@@ -184,7 +201,7 @@ page = f"""<!doctype html>
 <body>
 <main>
 <section class="home">
- <img class="bg" src="{HOME_BG}" alt="ENOCH 로고가 걸린 에녹실용음악학원 안산점 녹음 컨트롤룸">
+ <img class="bg" src="{HOME_BG}" alt="안산 실용음악학원 {e(A['name'])} 녹음 컨트롤룸">
  <div class="top"><span>ENOCH MUSIC ACADEMY</span><button class="mb" id="mo" aria-label="메뉴 열기">MENU ＋</button></div>
  <div class="mid">
   <span class="tag fade f1">SINCE {A['since']} · 고잔역 2번 출구</span>
@@ -199,43 +216,52 @@ page = f"""<!doctype html>
 <section class="sec" id="about">
  <p class="label"><span>01</span>ABOUT</p>
  <h2>숫자로 보는 에녹</h2>
- <p class="lead">고잔동에서 {A['since']}년부터, 취미의 첫 곡부터 실용음악 입시까지 함께합니다.</p>
+ <p class="lead">안산 단원구 고잔동에서 {A['since']}년부터 이어 온 실용음악학원입니다.</p>
  <ul class="nums"><li><b>{A['since']}</b><span>개원</span></li><li><b>{A['passed']}</b><span>입시 합격생</span></li><li><b>{A['rooms']}</b><span>개인연습실<br>수강생 무료</span></li></ul>
  <p class="note">{e(A['license'])}</p>
 </section>
-<section class="sec" id="class">
- <p class="label"><span>02</span>CLASS</p>
- <h2>목표에 맞춘 수업</h2>
- <p class="lead">같은 과목도, 목표가 다르면 수업이 달라집니다.</p>
+<section class="sec" id="course">
+ <p class="label"><span>02</span>COURSE</p>
+ <h2>{COURSES}</h2>
+ <p class="lead">같은 과목도 목표가 다르면 과정이 달라집니다. 안산 실용음악 입시부터 취미까지, 세 과정으로 나눠 운영해요.</p>
  <div class="course">
-  <div><p class="en">ADMISSION</p><h3>입시반</h3><p>실용음악 진학을 준비하는 학생을 위한 전문 과정입니다.</p></div>
+  <div><p class="en">ADMISSION</p><h3>입시반</h3><p>실용음악 진학을 준비하는 분을 위한 과정입니다.</p></div>
+  <div><p class="en">PROFESSIONAL</p><h3>전문반</h3><p>입시가 아니어도, 음악을 전문적으로 이어 가려는 분을 위한 과정. 자세한 내용은 상담 때 안내합니다.</p></div>
   <div><p class="en">HOBBY</p><h3>취미반</h3><p>처음 시작하는 분도 즐겁게 배울 수 있는 과정이에요.</p></div>
  </div>
- <div class="subj"><p><b>VOCAL</b><span>보컬</span></p><p><b>GUITAR</b><span>기타</span></p><p><b>DRUM</b><span>드럼</span></p></div>
- <p class="note">그 밖의 과목은 상담 때 안내해 드립니다.</p>
+ <p class="note">어떤 과정이 맞을지는 상담 때 함께 이야기해 보세요.</p>
+</section>
+<section class="sec" id="subject">
+ <p class="label"><span>03</span>SUBJECT</p>
+ <h2>{A['subjectsConfirmed'][0]}부터 {A['subjectsConfirmed'][-1]}까지,<br>{N_SUBJ}과목</h2>
+ <p class="lead">안산에서 {SUBJECTS} 레슨을 받을 수 있습니다.</p>
+ <div class="subj">{''.join(f'<h3><b>{SUBJ_EN.get(s, s)}</b><span>{e(s)} · 안산 {e(s)} 레슨</span></h3>' for s in A['subjectsConfirmed'])}</div>
 </section>
 <section class="sec">
  <div class="two"><img src="{STUDENT}" alt="마이크 앞에서 기타를 치며 노래하는 수강생" loading="lazy">
- <div><p class="label"><span>03</span>PRACTICE</p><h2>배운 것은,<br>직접 불러 보고 연주해 봅니다.</h2>
- <p>레슨에서 배운 것을 연습실에서 다시 해 보고, 합주실에서 함께 맞춰 봅니다. 개인연습실 {A['rooms']}개와 합주 공간, 녹음 장비를 갖추고 있어요.</p></div></div>
+ <div><p class="label"><span>04</span>PRACTICE</p><h2>배운 것은,<br>직접 불러 보고 연주해 봅니다.</h2>
+ <p>수강생은 개인연습실 {A['rooms']}개를 무료로 쓸 수 있어요. 합주실과 녹음 장비도 학원 안에 갖추고 있습니다.</p></div></div>
 </section>
 <section class="sec" id="space">
- <p class="label"><span>04</span>SPACE</p>
+ <p class="label"><span>05</span>SPACE</p>
  <h2>연습에 집중할 수 있는 공간</h2>
  <p class="lead">신양타운 8층, 합주실 · 녹음 작업실 · 피아노 연습실 · 개인연습실 {A['rooms']}개.</p>
  <div class="rail">{figs}</div>
  <p class="hint">← 넘겨 보기</p>
+ <p class="note">{' · '.join(AMEN_SPACE)}</p>
 </section>
 <section class="sec" id="faq">
- <p class="label"><span>05</span>FAQ</p>
+ <p class="label"><span>06</span>FAQ</p>
  <h2>자주 묻는 질문</h2>
  <div class="faq">{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)}</div>
 </section>
 <section class="sec" id="visit">
- <p class="label"><span>06</span>VISIT</p>
+ <p class="label"><span>07</span>VISIT</p>
  <h2>고잔역 2번 출구,<br>신양타운 8층.</h2>
- <dl class="info"><dt>ADDRESS</dt><dd>{e(A['address'])}</dd><dt>SUBWAY</dt><dd>{e(A['subway'])}</dd>
- <dt>HOURS</dt><dd>{'<br>'.join(f'{d} {t}' for d, t in A['hours'])}</dd><dt>TEL</dt><dd><a href="tel:{A['tel']}">{A['phone']}</a></dd></dl>
+ <dl class="info"><dt>ADDRESS</dt><dd>{e(A['address'])}<br><small class="old">지번 {e(A['addressOld'])}</small></dd><dt>SUBWAY</dt><dd>{e(A['subway'])}</dd>
+ <dt>HOURS</dt><dd>{'<br>'.join(f'{d} {t}' for d, t in A['hours'])}</dd><dt>TEL</dt><dd><a href="tel:{A['tel']}">{A['phone']}</a> <small class="old">대표</small></dd>
+ <dt>MOBILE</dt><dd><a href="tel:{A['mobileTel']}">{A['mobile']}</a></dd>
+ <dt>AMENITIES</dt><dd>{e(' · '.join(A['amenities']))}</dd></dl>
  <div class="btns"><a href="{A['naverMap']}" target="_blank" rel="noopener">네이버 지도 보기</a><a href="tel:{A['tel']}">전화 상담</a></div>
 </section>
 </div>
@@ -243,14 +269,14 @@ page = f"""<!doctype html>
 <footer><div class="wrap">
  <p class="ghost">ENOCH</p>
  <h2>상담부터 편하게<br>시작하세요.</h2>
- <p class="sub">전화 {A['phone']}</p>
+ <p class="sub">대표전화 {A['phone']}<br>휴대폰 {A['mobile']}</p>
  <div class="btns"><a href="tel:{A['tel']}">전화하기</a><a href="{A['instagram']}" target="_blank" rel="noopener">인스타그램</a></div>
- <p class="small">{e(A['name'])} · {e(A['address'])} · {A['phone']}<br>{hours} · {e(A['license'])}</p>
+ <p class="small">{e(A['name'])} · {e(A['address'])}<br>대표전화 {A['phone']} · 휴대폰 {A['mobile']}<br>{hours} · <span class="nw">{e(A['license'])}</span></p>
 </div></footer>
 <nav class="menu" id="menu" aria-label="전체 메뉴">
  <div class="top"><span>ENOCH MUSIC ACADEMY · ANSAN</span><button class="mb" id="mc" aria-label="메뉴 닫기">CLOSE ×</button></div>
  <ol>{menu_html}</ol>
- <p class="foot">{e(A['address'])} · {A['phone']}<br>{hours}</p>
+ <p class="foot">{e(A['address'])}<br>대표 {A['phone']} · 휴대폰 {A['mobile']}<br>{hours}</p>
 </nav>
 <div class="dock"><div><a href="tel:{A['tel']}">전화 상담</a><a href="{A['naverMap']}" target="_blank" rel="noopener">지도</a><a href="{A['instagram']}" target="_blank" rel="noopener">인스타</a></div></div>
 <script>const m=document.getElementById('menu');document.getElementById('mo').onclick=()=>m.classList.add('on');document.getElementById('mc').onclick=()=>m.classList.remove('on');document.querySelectorAll('.mi').forEach(a=>a.onclick=()=>m.classList.remove('on'));</script>

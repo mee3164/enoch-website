@@ -4,8 +4,8 @@
   "address": "경기 안산시 단원구 광덕대로 193 신양타운 8층",
   "addressOld": "고잔동 706-1 신양타운",
   "subway": "4호선 · 수인분당선 고잔역 2번 출구에서 847m",
-  "phone": "0507-1307-4295",
-  "tel": "050713074295",
+  "phone": "031-401-3444",
+  "tel": "0314013444",
   "hours": [
     [
       "월–금",
@@ -24,7 +24,12 @@
   "subjectsConfirmed": [
     "보컬",
     "기타",
-    "드럼"
+    "드럼",
+    "베이스",
+    "피아노",
+    "미디",
+    "작곡",
+    "색소폰"
   ],
   "passed": "500명+",
   "rooms": 50,
@@ -38,5 +43,18 @@
   "naverMap": "https://map.naver.com/p/search/%EC%97%90%EB%85%B9%EC%8B%A4%EC%9A%A9%EC%9D%8C%EC%95%85%ED%95%99%EC%9B%90",
   "instagram": "https://www.instagram.com/enoch___music",
   "siteUrl": "https://enoch-ansan.kr/",
-  "_source": "원장님 제공 index.html(2026-12-26) · 네이버 플레이스 캡처(2026-12-19) · 도메인 2026-12-26 구매"
+  "_source": "원장님 제공 index.html(2026-12-26) · 네이버 플레이스 캡처(2026-12-19) · 도메인 2026-12-26 구매 · 과목 · 전화 2026-12-28 원장님",
+  "mobile": "010-6565-3444",
+  "mobileTel": "01065653444",
+  "phoneOld": "0507-1307-4295 (네이버 플레이스 번호, 대표번호 아님)",
+  "subjectsEn": [
+    "Vocal",
+    "Guitar",
+    "Drum",
+    "Bass",
+    "Piano",
+    "MIDI",
+    "Composition",
+    "Saxophone"
+  ]
 }
