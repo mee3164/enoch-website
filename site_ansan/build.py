@@ -194,6 +194,8 @@ page = f"""<!doctype html>
 <meta property="og:image" content="{A['siteUrl']}{HOME_BG}">
 <meta property="og:locale" content="ko_KR">
 {f'<link rel="canonical" href="{A["siteUrl"]}">' if A['siteUrl'] else ''}
+{f'<meta name="naver-site-verification" content="{e(A["naverVerify"])}">' if A.get('naverVerify') else ''}
+{f'<meta name="google-site-verification" content="{e(A["googleVerify"])}">' if A.get('googleVerify') else ''}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(ld_faq, ensure_ascii=False)}</script>
 <style>{CSS}</style>
