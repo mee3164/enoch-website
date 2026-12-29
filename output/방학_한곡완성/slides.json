@@ -8,14 +8,16 @@
     {
       "layout": "cover",
       "image": "images/공간/무대로고_01.jpg",
-      "imagePosition": "center 12%",
+      "imagePosition": "center 0%",
       "en": "두 달,\n한 곡",
       "enSize": 124,
       "ko": "겨울방학 8주",
       "sub": "한 곡을 끝까지 가 보는 겨울",
       "issue": "WINTER\n2027",
-      "imageHeight": 620,
-      "subSize": 34
+      "subSize": 34,
+      "full": true,
+      "ticker": false,
+      "imageFilter": "none"
     },
     {
       "layout": "numbers",
