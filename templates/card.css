@@ -197,7 +197,7 @@ body { font-family: var(--ko); word-break: keep-all; -webkit-font-smoothing: ant
 .layout-way .rows { margin-top: 150px; }
 .layout-way .r { grid-template-columns: 122px 1fr; min-height: 143px; align-items: center; }
 .layout-way .r .no { padding-top: 0; align-self: center; margin-top: -8px; }
-.r .s { font-size: 36px; font-weight: 700; letter-spacing: -1px; }
+.r .s { font-size: 36px; font-weight: 700; letter-spacing: -1px; white-space: pre-line; }
 /* compact: 항목 4개(자동) 또는 제목 3줄일 때 — 꼬리말 실선과 간격을 지킨다 */
 .layout-way.compact { padding-top: 200px; }
 .layout-way.compact .rows { margin-top: 72px; }
