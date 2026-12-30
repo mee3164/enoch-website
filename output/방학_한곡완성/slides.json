@@ -20,32 +20,11 @@
       "imageFilter": "none"
     },
     {
-      "layout": "note",
-      "kicker": "Someday",
-      "title": "언젠가 배우고 싶던\n그 악기",
-      "paragraphs": [
-        "손에 익히고 싶던 기타, 혼자 쳐 보고 싶던 피아노, 마음껏 두드려 보고 싶던 드럼. 언젠가 배워야지 하고 미뤄 둔 악기가 하나쯤 있습니다.",
-        "바빠서, 이제 시작하기엔 늦은 것 같아서. 집에 악기가 없어서 미뤄 온 분도 있을 거예요.",
-        "그 마음이 아직 남아 있다면, 이번 겨울에 꺼내 보세요."
-      ],
-      "doodles": [
-        {
-          "name": "guitar",
-          "x": 820,
-          "y": 160,
-          "size": 120,
-          "rotate": 8,
-          "fill": "mist"
-        },
-        {
-          "name": "star",
-          "x": 730,
-          "y": 210,
-          "size": 40,
-          "rotate": 10,
-          "fill": "mist"
-        }
-      ]
+      "layout": "figure",
+      "kicker": "",
+      "title": "",
+      "src": "fig_02_final.html",
+      "_memo": "원장님 완성본(src/02_note.png). 이전 문구 장: {\"layout\": \"note\", \"kicker\": \"Someday\", \"title\": \"언젠가 배우고 싶던\\n그 악기\", \"paragraphs\": [\"손에 익히고 싶던 기타, 혼자 쳐 보고 싶던 피아노, 마음껏 두"
     },
     {
       "layout": "figure",
