@@ -49,9 +49,10 @@
     },
     {
       "layout": "figure",
-      "kicker": "Two Winters",
+      "kicker": "",
       "title": "",
-      "src": "fig_toon.html"
+      "src": "fig_toon_final.html",
+      "_memo": "원장님 툰(src/03_toon.png) + 칸 아래 라벨 교체: python3 output/방학_한곡완성/toon_final.py"
     },
     {
       "layout": "parts",
