@@ -48,24 +48,10 @@
       ]
     },
     {
-      "layout": "dictionary",
-      "theme": "black",
-      "kicker": "Dictionary",
-      "word": "나중에",
-      "en": "Someday",
-      "definition": "가장 자주 미뤄지는 날. 시간이 조금 비는 이 겨울을 그냥 보내면, '나중에'는 또 다음으로 넘어가기 쉽습니다.",
-      "terms": [
-        {
-          "ko": "겨울방학",
-          "en": "Winter Break",
-          "text": "학기 중보다 시간이 조금 여유 있는 때."
-        },
-        {
-          "ko": "새해",
-          "en": "A New Start",
-          "text": "무언가를 새로 시작하기 좋은 때. 학생이 아니어도 마찬가지입니다."
-        }
-      ]
+      "layout": "figure",
+      "kicker": "Two Winters",
+      "title": "",
+      "src": "fig_toon.html"
     },
     {
       "layout": "parts",
