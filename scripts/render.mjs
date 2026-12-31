@@ -196,7 +196,7 @@ const layouts = {
   parts: (s) => `${kicker(s)}${title(s)}
     <div class="rows">${(s.items || [])
       .map((it, n) => `<div class="r"><div class="no">${esc(it.no || two((s.start || 1) + n))}</div><div>
-        <div class="part-en">${esc(it.en)}<span>${esc(it.ko || "")}</span></div><div class="part-t">${rich(it.text || "")}</div></div></div>`)
+        <div class="part-en"${s.enSize ? ` style="font-size:${+s.enSize}px;letter-spacing:${-Math.max(1, Math.round(+s.enSize / 28))}px"` : ""}>${esc(it.en)}<span>${esc(it.ko || "")}</span></div><div class="part-t">${rich(it.text || "")}</div></div></div>`)
       .join("")}</div>`,
 
   // 08 STEPS: STEP 01 + 굵은 제목 + 설명
@@ -232,7 +232,7 @@ const layouts = {
   figure: async (s) => `${kicker(s)}${title(s)}<div class="figure">${await readFile(path.join(projectDir, s.src), "utf8")}</div>${s.note ? `<p class="fig-note">${rich(s.note)}</p>` : ""}`,
 
   // 실제 사진 한 장
-  photo: async (s, i) => `${(await photo(i, s.image, "photo", s.imagePosition, s.imageSize)).replace('style="', s.imageHeight ? `style="height:${+s.imageHeight}px;` : 'style="')}${title(s)}${paras(s.body)}`,
+  photo: async (s, i) => `${(await photo(i, s.image, "photo", s.imagePosition, s.imageSize)).replace('style="', s.imageHeight ? `style="height:${+s.imageHeight}px;` : 'style="').replace('style="', s.imageFilter ? `style="filter:${esc(s.imageFilter)};` : 'style="')}${title(s)}${paras(s.body)}`,
 
   // 강사 소개 포스터 (인용문 없음)
   instructor: async (s, i) => {

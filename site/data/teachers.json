@@ -77,6 +77,23 @@
     ]
   },
   {
+    "id": "kimgeonwoo",
+    "nameKo": "김건우",
+    "nameEn": "KIM GEONWOO",
+    "subject": "Drum",
+    "photo": "images/강사/김건우_드럼_01.jpg",
+    "focus": [
+      0.66,
+      0.3
+    ],
+    "career": [
+      "서울신학대학교 실용음악과 드럼 전공",
+      "서울공연예술고등학교 실용음악과 드럼 전공",
+      "홍대 라이브 클럽 공연 · 버스킹",
+      "CCM 라이브 세션 다수 참여"
+    ]
+  },
+  {
     "id": "kimjinkyung",
     "nameKo": "김진경",
     "nameEn": "KIM JIN KYUNG",

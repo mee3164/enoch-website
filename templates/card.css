@@ -80,7 +80,7 @@ body { font-family: var(--ko); word-break: keep-all; -webkit-font-smoothing: ant
 .cover-full .cover-sub .ko { opacity: .88; }
 .cover-en { margin-top: 56px; font-family: var(--en); font-size: 162px; font-weight: 700; line-height: .86; letter-spacing: -3px; text-transform: uppercase; white-space: nowrap; }
 .cover-sub { margin-top: 40px; display: flex; justify-content: space-between; align-items: flex-end; }
-.cover-sub .ko { font-size: 40px; font-weight: 300; color: var(--sub); letter-spacing: -1px; }
+.cover-sub .ko { font-size: 40px; font-weight: 300; color: var(--sub); letter-spacing: -1px; white-space: pre-line; }
 .cover-sub .ko b { font-weight: 700; color: var(--fg); }
 .cover-sub .issue { flex-shrink: 0; white-space: nowrap; font-family: var(--mono); font-size: 20px; line-height: 1.5; letter-spacing: 2px; text-align: left; }
 .ticker {
@@ -180,7 +180,7 @@ body { font-family: var(--ko); word-break: keep-all; -webkit-font-smoothing: ant
 .r .no { font-family: var(--mono); font-size: 21px; padding-top: 6px; }
 .part-en { font-family: var(--en); font-size: 84px; font-weight: 700; line-height: .95; letter-spacing: -3px; text-transform: uppercase; }
 .part-en span { font-family: var(--ko); font-size: 29px; font-weight: 400; letter-spacing: 0; color: var(--sub); text-transform: none; margin-left: 16px; }
-.part-t { margin-top: 18px; font-size: 28px; font-weight: 300; line-height: 1.6; color: var(--body); }
+.part-t { margin-top: 18px; font-size: 28px; font-weight: 300; line-height: 1.6; color: var(--body); white-space: pre-line; }
 
 /* ── steps (LISTEN AT HOME) ─────────────────── */
 .layout-steps { padding-top: 200px; }
@@ -197,7 +197,7 @@ body { font-family: var(--ko); word-break: keep-all; -webkit-font-smoothing: ant
 .layout-way .rows { margin-top: 150px; }
 .layout-way .r { grid-template-columns: 122px 1fr; min-height: 143px; align-items: center; }
 .layout-way .r .no { padding-top: 0; align-self: center; margin-top: -8px; }
-.r .s { font-size: 36px; font-weight: 700; letter-spacing: -1px; }
+.r .s { font-size: 36px; font-weight: 700; letter-spacing: -1px; white-space: pre-line; }
 /* compact: 항목 4개(자동) 또는 제목 3줄일 때 — 꼬리말 실선과 간격을 지킨다 */
 .layout-way.compact { padding-top: 200px; }
 .layout-way.compact .rows { margin-top: 72px; }
