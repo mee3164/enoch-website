@@ -150,6 +150,21 @@ LANDINGS = [
         step_llm='연주 수준 파악(박 · 리듬 · 연주 습관)',
         proc_h2='나의 박을<br>만들어 가는 과정.',
         fac_body='대학 출강과 무대 · 투어 현장을 거치며, 오랜 시간 학생을 가르쳐 온 드럼 강사진입니다.',
+        real=dict(  # 리얼 드럼 vs 전자드럼 (output/블로그_리얼드럼 내용, 2026-12-31 원장님 요청)
+            img=('images/공간/드럼세트_01.jpg', (0.4, 0.6), '에녹실용음악학원 시흥점 드럼 레슨실의 어쿠스틱 드럼 세트'),
+            h2='전자드럼 말고,<br>리얼 드럼으로 배우는 이유.',
+            intro=['ENOCH 드럼 레슨실에는 마이크가 걸린 실제 어쿠스틱 드럼 세트가 놓여 있습니다.',
+                   '전자드럼이 나쁘다는 이야기는 아니에요. 소리가 작고 헤드폰을 끼면 밤에도 칠 수 있어서, 집에서 꾸준히 연습하기에는 좋은 악기입니다. 다만 배우는 시간만큼은 리얼 드럼 앞에 앉는 편이 낫다고 봐요.'],
+            cmp=[('소리', '치는 자리와 세기에 따라 계속 달라지는 소리', '패드가 받은 신호로 저장된 소리를 냄 (기종마다 차이)'),
+                 ('손의 느낌', '헤드와 심벌이 실제로 울리며 돌아오는 반발', '고무 패드 · 메시 헤드의 반발, 실제와 조금 다름'),
+                 ('듣는 소리', '방 안에서 몸으로 울리는 실제 음량', '헤드폰 · 스피커로 듣는 소리, 볼륨 조절 가능'),
+                 ('음량', '매우 큼, 방음된 공간이 필요', '작음, 집에서도 연습 가능'),
+                 ('놓인 곳', '공연장 · 합주실 · 입시 실기 시험장 대부분', '집 연습')],
+            why=[('세게, 여리게. 그 사이가 들립니다', '스네어 가운데를 칠 때와 가장자리를 칠 때, 심벌 끝을 스칠 때와 가운데를 칠 때. 리얼 드럼은 전부 다른 소리를 냅니다. 드럼을 잘 친다는 건 결국 이 사이를 다룰 줄 안다는 것. 크게 치는 것보다 여리게 치는 게 더 어렵거든요.'),
+                 ('손에 돌아오는 느낌이 다릅니다', '전자드럼으로만 연습하다 리얼 드럼 앞에 앉으면, 스틱이 튕겨 나오는 느낌과 소리 크기가 달라 당황하기 쉬워요. 내가 얼마나 크게 치고 있는지도 리얼 드럼 앞에서 더 정확하게 알게 됩니다.'),
+                 ('무대와 시험장에 놓인 건, 대부분 리얼 드럼', '공연장, 합주실, 입시 실기 시험장까지. 평소에도 같은 악기에 익숙해져 있어야 연습한 만큼 그 자리에서 칠 수 있습니다. 입시 과정에서는 시험장에서도 연습한 만큼 연주할 수 있도록, 주기적으로 모의고사를 진행해요.')],
+            note='대신 리얼 드럼은 소리가 커서, 집에서는 거의 칠 수 없습니다. 그래서 학원 연습실에서 드럼 연습을 할 수 있게 해 두었어요. 수강생은 연습실을 매일 1시간 무료로 이용합니다.',
+        ),
         stage=None, story=None, studio=None,
         spaces=[('images/공간/드럼스튜디오_01.jpg', 'studio', '드럼 스튜디오', (0.5, 0.5)),
                 ('images/공간/드럼세트_01.jpg', 'set', '드럼 레슨실', (0.4, 0.6)),
@@ -160,6 +175,8 @@ LANDINGS = [
         faq=[('드럼을 처음 쳐 보는데 괜찮을까요?', '괜찮습니다. 누구나 기초부터 시작하는 취미관이 따로 있고, 1:1 레슨이라 지금 내 실력에서 내 속도로 시작해요.'),
              ('박자감이 없는 편인데 배울 수 있나요?', '네. 1:1 레슨에서 지금의 박 · 리듬 · 연주 습관을 함께 살펴보고, 그에 맞춰 수업을 이어 갑니다.'),
              ('실용음악 예고 · 대학 드럼 입시도 준비할 수 있나요?', '네. 드럼 전공 1:1 레슨과 함께 합주 · 화성학 · 미디작곡 단체 수업을 들을 수 있어요. ' + EXAM_LINE),
+             ('완전히 처음인데, 바로 리얼 드럼으로 배워도 되나요?', '네. 처음이라서 오히려 리얼 드럼 소리를 먼저 들어 보셨으면 해요. 어디서부터 시작할지는 사람마다 달라서, 진도도 한 사람에게 맞춰 정합니다.'),
+             ('집에 전자드럼이 있어요. 그래도 학원을 다녀야 할까요?', '집 연습은 전자드럼으로 그대로 하셔도 괜찮습니다. 레슨 시간에는 리얼 드럼으로 세기와 소리를 확인하고, 집에서는 전자드럼으로 손에 익히는 식으로 나눠 쓰면 돼요. 둘 중 하나만 고르실 필요는 없습니다.'),
              ('집에 드럼이 없는데, 연습은 어디서 하나요?', '학원 연습실에서 드럼 연습을 할 수 있습니다. 수강생은 연습실을 매일 1시간 무료로 이용해요.'),
              ('악기가 없어도 시작할 수 있나요?', '네, 악기가 없어도 시작할 수 있습니다. 수업에 필요한 악기는 학원에서 대여해 드려요.'),
              ('좋아하는 곡으로 수업할 수 있나요?', '물론입니다. 치고 싶은 곡이 있다면 상담 때, 또는 선생님을 만났을 때 말씀해 주세요. 그 곡으로 수업을 이어 갈 수 있어요.')],
@@ -435,6 +452,13 @@ V_CSS = """
 .v-prog li{font-size:14px;padding:7px 0;border-bottom:1px solid #e2dccf}.v-prog li:before{content:"— ";color:var(--gy)}
 .v-more{margin-top:18px;display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:600}.v-more a{text-decoration:none;border-bottom:1px solid currentColor}
 .v-why{margin-top:30px}
+.v-cmp{margin-top:30px;border-top:1px solid var(--bk);font-size:14px;line-height:1.6}
+.v-cmp>div{display:grid;grid-template-columns:76px 1fr 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--ln)}
+.v-cmp>div span:first-child{font-size:12px;letter-spacing:0;color:var(--gy);padding-top:2px}
+.v-cmp>div span{color:#3d3a35;font-weight:300}.v-cmp>div span:nth-child(2){color:var(--bk);font-weight:500}
+.v-cmp .h span{font-size:12px!important;letter-spacing:0;color:var(--gy)!important;font-weight:400!important}
+.v-why.v-real h3{font-family:inherit;font-size:16px;letter-spacing:0;font-weight:700}
+.v-note2{border-left:2px solid var(--bk);padding-left:14px;margin-top:28px}
 .v-why figure img{width:100%;height:auto;filter:saturate(.8)}
 .v-why ol{list-style:none;margin-top:8px}
 .v-why li{display:grid;grid-template-columns:40px 1fr;padding:20px 0;border-bottom:1px solid var(--ln)}
@@ -643,7 +667,21 @@ def build_landing(P):
     if finals:
         spec.append(('합격', ' · '.join(finals) + (' 최종 합격' if any('최종 합격' in t for _, t in keys) else ' 합격') + ' 외'))
     spec.append(('위치', '대야역 도보 10–15분 · 호정빌딩 2층'))
-    toc = [('intro', '소개'), ('program', '과정'), ('why', '수업 방식'), ('process', '수업 과정'), ('faculty', '강사진'), ('story', '후기 · 합격'), ('facility', '시설'), ('faq', '자주 묻는 질문'), ('location', '오시는 길')]
+    R_ = P.get('real')
+    real_html = ''
+    if R_:
+        RI, RI_SZ = wimg(R_['img'][0], f'{pre}-real', 1000, 1.25, focus=R_['img'][1])
+        real_html = f'''<section class="v-sec" id="real">
+{v_label('03', 'REAL ' + en)}
+<p class="v-disp">REAL<br>{en}</p>
+<h2>{R_['h2']}</h2>
+{''.join(f'<p class="v-body">{x}</p>' for x in R_['intro'])}
+<div class="v-cmp" role="table" aria-label="리얼 드럼과 전자드럼 비교"><div class="h" role="row"><span role="columnheader"></span><span role="columnheader">리얼 드럼</span><span role="columnheader">전자드럼</span></div>{''.join(f'<div role="row"><span role="rowheader">{k}</span><span role="cell">{a}</span><span role="cell">{b}</span></div>' for k, a, b in R_['cmp'])}</div>
+<div class="v-why v-real"><figure><img src="{RI}" alt="{R_['img'][2]}" loading="lazy" width="{RI_SZ[0]}" height="{RI_SZ[1]}"></figure>
+<ol>{''.join(f'<li><span>0{i + 1}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(R_['why']))}</ol></div>
+<p class="v-body v-note2">{R_['note']}</p>
+</section>'''
+    toc = [('intro', '소개'), ('program', '과정'), ('why', '수업 방식'), *([('real', '리얼 ' + ko)] if P.get('real') else []), ('process', '수업 과정'), ('faculty', '강사진'), ('story', '후기 · 합격'), ('facility', '시설'), ('faq', '자주 묻는 질문'), ('location', '오시는 길')]
     _fq = list(P['faq'])
     _ix = next((i for i, (q, _) in enumerate(_fq) if '입시' in q), None)
     if _ix is not None:
@@ -689,7 +727,7 @@ def build_landing(P):
 <div class="v-why"><figure><img src="{WHY_}" alt="{P['why_alt']}" loading="lazy" width="{WHY_SZ[0]}" height="{WHY_SZ[1]}"></figure>
 <ol>{''.join(f'<li><span>0{i + 1}</span><h3>{wen}</h3><p>{wko}</p></li>' for i, (wen, wko) in enumerate(WHY))}</ol></div>
 <div class="v-grp">{''.join(f'<figure><img src="{s}" alt="에녹실용음악학원 단체 수업 장면" loading="lazy" width="600" height="750"></figure>' for s in GROUP_)}<p>단체 수업</p></div>
-</section><section class="v-sec dark" id="process">
+</section>{real_html}<section class="v-sec dark" id="process">
 {v_label('04', en + ' LESSON PROCESS')}
 <h2>{P['proc_h2']}</h2>
 <ol class="v-steps">{''.join(f'<li><span>0{i + 1}</span><p class="en">{sen}</p><h3>{sko}</h3><p>{d}</p></li>' for i, (sen, sko, d) in enumerate(STEPS))}</ol>
@@ -754,6 +792,9 @@ def build_landing(P):
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "에녹실용음악학원", "item": SITE_URL or "../"},
             {"@type": "ListItem", "position": 2, "name": f"시흥 {ko}학원 · {ko} 레슨", "item": url or "./"}]}]}
+    import re as _rn
+    _cnt = iter(range(1, 99))
+    secs = _rn.sub(r'<p class="v-k"><span>\d\d</span>', lambda m: f'<p class="v-k"><span>{next(_cnt):02d}</span>', secs)
     css = V_CSS.replace('object-position:54% 0;', f"object-position:{P['hero_pos'][0]};").replace(' .v-hero .bg{object-position:50% 20%}', f" .v-hero .bg{{object-position:{P['hero_pos'][1]}}}")
     html_ = f"""<!doctype html>
 <html lang="ko">
@@ -813,6 +854,9 @@ def build_landing(P):
         if years:
             sec += f"\n### {ko} 전공 합격 ({years[0]}–{years[-1]}학년도, 학원 게시 명단 기준)\n{rl}\n" + (f"- 그 밖에: {', '.join(others)}\n" if others else '')
         sec += f"\n### {ko} 레슨 자주 묻는 질문\n" + '\n'.join(f'- Q. {q} A. {a}' for q, a in FAQS) + '\n'
+        if P.get('real'):
+            _R = P['real']
+            sec += f"\n### 리얼 드럼으로 배우는 이유 (전자드럼과 차이)\n- " + ' '.join(_R['intro']) + '\n' + '\n'.join(f'- {k}: 리얼 드럼은 {a} / 전자드럼은 {b}' for k, a, b in _R['cmp']) + '\n' + '\n'.join(f'- {t}: {d}' for t, d in _R['why']) + f"\n- {_R['note']}\n"
         if RV:
             sec += f"\n### {ko} 수강생 후기 (네이버 플레이스)\n{vl}\n"
         l = l.replace('## 기본 정보', sec + '\n## 기본 정보', 1)
