@@ -94,6 +94,20 @@
     ]
   },
   {
+    "id": "chusohyun",
+    "nameKo": "추소현",
+    "nameEn": "CHU SOHYUN",
+    "subject": "Drum",
+    "photo": "images/강사/추소현_01.jpg",
+    "focus": [
+      0.55,
+      0.4
+    ],
+    "career": [
+      "서울신학대학교 졸업"
+    ]
+  },
+  {
     "id": "kimjinkyung",
     "nameKo": "김진경",
     "nameEn": "KIM JIN KYUNG",
