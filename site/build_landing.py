@@ -72,6 +72,17 @@ LANDINGS = [
                  ('바쁜 일상에 맞춰', '평일은 밤 10시, 토요일은 오후 6시까지 운영합니다. 수업 시간은 최대한 맞춰 드리고, 1:1 수업이라 선생님 일정에 따라 조율해요. 수강생은 학원 연습실을 매일 1시간 무료로 이용할 수 있습니다.')],
             note='더 해 보고 싶어지면 그다음도 있습니다. 합주 단체 수업으로 다른 악기와 맞춰 볼 수 있고, 자작곡이 생기면 학원 안 녹음 스튜디오 THE ENOCH STUDIO에서 음원 녹음까지 이어 갈 수 있어요.',
         ),
+        real_more=[dict(  # 레코딩 · 녹음 수업 (2027-01-01 원장님 요청)
+            img=('images/공간/녹음부스_01.jpg', (0.5, 0.4), '에녹실용음악학원 시흥점 녹음 부스'),
+            label='RECORDING', disp='HEAR<br>YOURSELF', toc='녹음 수업', llm_h='보컬 레코딩 · 녹음 수업',
+            eye='레코딩 · 녹음 수업', h2='내 목소리는,<br>녹음해 봐야 들립니다.',
+            intro=['노래할 때 내 귀에 들리는 목소리와, 다른 사람에게 들리는 목소리는 다릅니다. 처음 녹음한 내 노래를 듣고 어색했던 경험, 한 번쯤 있으실 거예요.',
+                   'ENOCH에는 학원 안에 녹음 부스와 전문 레코딩 스튜디오 THE ENOCH STUDIO가 있습니다. 연습실에서 부르는 노래와 마이크 앞에서 녹음하는 노래, 그 차이를 직접 경험해 볼 수 있어요.'],
+            why=[('부를 때는 놓치는 것이, 들으면 보입니다', '음정이 흔들린 곳, 박자가 밀린 곳, 숨이 모자란 곳. 노래하는 동안에는 알아차리기 어려운 부분도 녹음을 다시 들으면 분명하게 들려요.'),
+                 ('마이크 앞은, 또 다른 무대', '마이크와의 거리, 작은 소리와 큰 소리의 차이, 헤드폰으로 듣는 내 목소리. 녹음은 연습실과 다른 감각이 필요합니다. 오디션 영상이나 입시 녹음을 앞둔 분이라면 미리 익숙해져 두는 게 좋아요.'),
+                 ('어제의 나와, 비교할 수 있습니다', '녹음은 기록으로 남습니다. 몇 달 전의 녹음과 지금을 나란히 들어 보면, 달라진 점과 다음에 다듬을 점이 함께 보여요.')],
+            note='전문 보컬 과정은 녹음과 모니터링을 수업 내용으로 다루고, 프로페셔널반은 THE ENOCH STUDIO에서 앨범 작업과 보컬 녹음까지 이어 갑니다. 취미로 시작했더라도 내 노래를 음원으로 남기고 싶다면 상담 때 말씀해 주세요. <a href="../studio/">THE ENOCH STUDIO 보기 →</a>',
+        )],
         stage=('images/강사/무대_강사_01.jpg', '에녹실용음악학원 보컬 강사 무대 공연 모습'),  # 무대 위 강사진 (이름 없이, 원장님)
         story=('images/학생/스튜디오보컬_06.jpg', (0.45, 0.5), '에녹실용음악학원 스튜디오에서 노래하는 수강생'),  # 얼굴 가린 수강생 사진 (원장님 제공)
         studio=([1, 2, 3, 5], '스튜디오에서 노래하는 수강생들', '에녹실용음악학원 스튜디오에서 노래하는 수강생'),
@@ -716,11 +727,11 @@ def build_landing(P):
     if finals:
         spec.append(('합격', ' · '.join(finals) + (' 최종 합격' if any('최종 합격' in t for _, t in keys) else ' 합격') + ' 외'))
     spec.append(('위치', '대야역 도보 10–15분 · 호정빌딩 2층'))
-    R_ = P.get('real')
+    RS_ = ([('real', P['real'])] if P.get('real') else []) + [(f'real{j + 2}', x) for j, x in enumerate(P.get('real_more', []))]
     real_html = ''
-    if R_:
-        RI, RI_SZ = wimg(R_['img'][0], f'{pre}-real', 1000, 1.25, focus=R_['img'][1])
-        real_html = f'''<section class="v-sec" id="real">
+    for RID_, R_ in RS_:
+        RI, RI_SZ = wimg(R_['img'][0], f'{pre}-{RID_}', 1000, 1.25, focus=R_['img'][1])
+        real_html += f'''<section class="v-sec" id="{RID_}">
 {v_label('03', R_.get('label', 'REAL ' + en))}
 <p class="v-disp">{R_.get('disp', 'REAL<br>' + en)}</p>
 {f'<p class="v-eye">{R_["eye"]}</p>' if R_.get('eye') else ''}<h2>{R_['h2']}</h2>
@@ -731,7 +742,7 @@ def build_landing(P):
 <ol>{''.join(f'<li><span>0{i + 1}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(R_['why']))}</ol></div>
 <p class="v-body v-note2">{R_['note']}</p>
 </section>'''
-    toc = [('intro', '소개'), ('program', '과정'), ('why', '수업 방식'), *([('real', P['real'].get('toc', '리얼 ' + ko))] if P.get('real') else []), ('process', '수업 과정'), ('faculty', '강사진'), ('story', '후기 · 합격'), ('facility', '시설'), ('faq', '자주 묻는 질문'), ('location', '오시는 길')]
+    toc = [('intro', '소개'), ('program', '과정'), ('why', '수업 방식'), *[(i_, r_.get('toc', '리얼 ' + ko)) for i_, r_ in RS_], ('process', '수업 과정'), ('faculty', '강사진'), ('story', '후기 · 합격'), ('facility', '시설'), ('faq', '자주 묻는 질문'), ('location', '오시는 길')]
     _fq = list(P['faq'])
     _ix = next((i for i, (q, _) in enumerate(_fq) if '입시' in q), None)
     if _ix is not None:
@@ -904,9 +915,8 @@ def build_landing(P):
         if years:
             sec += f"\n### {ko} 전공 합격 ({years[0]}–{years[-1]}학년도, 학원 게시 명단 기준)\n{rl}\n" + (f"- 그 밖에: {', '.join(others)}\n" if others else '')
         sec += f"\n### {ko} 레슨 자주 묻는 질문\n" + '\n'.join(f'- Q. {q} A. {a}' for q, a in FAQS) + '\n'
-        if P.get('real'):
-            _R = P['real']
-            sec += f"\n### {_R['llm_h']}\n- " + ' '.join(_R['intro']) + (f" 목적별 반: {' · '.join(_R['tags'])}" if _R.get('tags') else '') + '\n' + ''.join(f"- {k}: {_R['cols'][0]}은 {a} / {_R['cols'][1]}은 {b}\n" for k, a, b in _R.get('cmp', [])).rstrip('\n') + '\n' + '\n'.join(f'- {t}: {d}' for t, d in _R['why']) + f"\n- {_R['note']}\n"
+        for _R in ([P['real']] if P.get('real') else []) + P.get('real_more', []):
+            sec += f"\n### {_R['llm_h']}\n- " + ' '.join(_R['intro']) + (f" 목적별 반: {' · '.join(_R['tags'])}" if _R.get('tags') else '') + '\n' + ''.join(f"- {k}: {_R['cols'][0]}은 {a} / {_R['cols'][1]}은 {b}\n" for k, a, b in _R.get('cmp', [])) + '\n'.join(f'- {t}: {d}' for t, d in _R['why']) + f"\n- {re.sub(r'<[^>]+>', '', _R['note']).replace(' →', '')}\n"
         if RV:
             sec += f"\n### {ko} 수강생 후기 (네이버 플레이스)\n{vl}\n"
         l = l.replace('## 기본 정보', sec + '\n## 기본 정보', 1)
