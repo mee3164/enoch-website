@@ -61,7 +61,7 @@ LANDINGS = [
         real=dict(  # 성인 취미 보컬 섹션 (2027-01-01 원장님 요청: 보컬 페이지 안에 따로)
             img=('images/공간/보컬부스_02.jpg', (0.5, 0.55), '에녹실용음악학원 시흥점 보컬 레슨실 마이크'),
             label='ADULT HOBBY VOCAL', disp='JUST FOR<br>THE JOY', toc='성인 취미', llm_h='성인 취미 보컬',
-            h2='성인 취미 보컬,<br>노래가 좋아서 시작하는 분께.',
+            eye='성인 취미 보컬', h2='나도 몰랐던 나의 목소리를 찾고,<br>자신감도 찾는 시간.',  # 원장님 문구 (2027-01-01)
             intro=['좋아하는 노래를 끝까지 편하게 불러 보고 싶어서, 한 곡쯤은 자신 있게 부르고 싶어서, 그냥 노래하는 시간이 좋아서. 취미로 노래를 배우려는 이유는 사람마다 다릅니다.',
                    'ENOCH 취미관은 누구나 입문 · 기초부터 시작하는 공간이에요. 모든 수업이 1:1이라, 다른 사람의 속도를 신경 쓰지 않고 내 목소리에만 집중할 수 있습니다.',
                    '결혼식 축가를 준비하는 분, 오디션을 앞둔 분, 발성이나 목소리 자체를 다듬고 싶은 분, 음정이 자꾸 어긋나 고민인 분, 짧은 기간에 집중하고 싶은 분, 내 앨범을 만들고 싶은 분, 합창 · 성가대 · 찬양팀에서 노래하는 분까지. 목적에 맞춘 반도 따로 있습니다. 자세한 내용은 상담 때 안내해 드려요.'],
@@ -723,7 +723,7 @@ def build_landing(P):
         real_html = f'''<section class="v-sec" id="real">
 {v_label('03', R_.get('label', 'REAL ' + en))}
 <p class="v-disp">{R_.get('disp', 'REAL<br>' + en)}</p>
-<h2>{R_['h2']}</h2>
+{f'<p class="v-eye">{R_["eye"]}</p>' if R_.get('eye') else ''}<h2>{R_['h2']}</h2>
 {''.join(f'<p class="v-body">{x}</p>' for x in R_['intro'])}
 {(f'<p class="v-eye2" style="margin-top:28px">{R_["tags_h"]}</p><ul class="v-tags">' + ''.join(f'<li>{x}</li>' for x in R_['tags']) + '</ul>') if R_.get('tags') else ''}
 {'' if not R_.get('cmp') else f'''<div class="v-cmp" role="table" aria-label="{R_["cols"][0]}와 {R_["cols"][1]} 비교"><div class="h" role="row"><span role="columnheader"></span><span role="columnheader">{R_["cols"][0]}</span><span role="columnheader">{R_["cols"][1]}</span></div>{''.join(f'<div role="row"><span role="rowheader">{k}</span><span role="cell">{a}</span><span role="cell">{b}</span></div>' for k, a, b in R_['cmp'])}</div>'''}
