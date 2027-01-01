@@ -152,7 +152,7 @@ LANDINGS = [
         fac_body='대학 출강과 무대 · 투어 현장을 거치며, 오랜 시간 학생을 가르쳐 온 드럼 강사진입니다.',
         real=dict(  # 리얼 드럼 vs 전자드럼 (output/블로그_리얼드럼 내용, 2026-12-31 원장님 요청)
             img=('images/공간/드럼세트_01.jpg', (0.4, 0.6), '에녹실용음악학원 시흥점 드럼 레슨실의 어쿠스틱 드럼 세트'),
-            h2='전자드럼 말고,<br>리얼 드럼으로 배우는 이유.',
+            h2='전자드럼 말고,<br>리얼 드럼으로 배우는 이유.', cols=('리얼 드럼', '전자드럼'), llm_h='리얼 드럼으로 배우는 이유 (전자드럼과 차이)',
             intro=['ENOCH 드럼 레슨실에는 마이크가 걸린 실제 어쿠스틱 드럼 세트가 놓여 있습니다.',
                    '전자드럼이 나쁘다는 이야기는 아니에요. 소리가 작고 헤드폰을 끼면 밤에도 칠 수 있어서, 집에서 꾸준히 연습하기에는 좋은 악기입니다. 다만 배우는 시간만큼은 리얼 드럼 앞에 앉는 편이 낫다고 봐요.'],
             cmp=[('소리', '치는 자리와 세기에 따라 계속 달라지는 소리', '패드가 받은 신호로 저장된 소리를 냄 (기종마다 차이)'),
@@ -256,6 +256,22 @@ LANDINGS = [
         step_llm='연주 수준 파악(악보 읽기 · 리듬 · 터치)',
         proc_h2='나의 손으로<br>곡을 완성해 가는 과정.',
         fac_body='재즈 무대와 반주, 작곡 현장에서 활동하며, 오랜 시간 학생을 가르쳐 온 피아노 강사진입니다.',
+        real=dict(  # 리얼 피아노 vs 디지털 피아노 (2026-12-31 원장님 요청, 레슨실 업라이트 피아노 사진 기준)
+            img=('images/공간/피아노_03.jpg', (0.5, 0.5), '에녹실용음악학원 시흥점 피아노 레슨실의 업라이트 피아노 건반'),
+            label='REAL PIANO', disp='REAL<br>PIANO', toc='리얼 피아노', cols=('리얼 피아노', '디지털 피아노'), llm_h='리얼 피아노로 연습하는 이유 (디지털 피아노와 차이)',
+            h2='디지털 피아노 말고,<br>리얼 피아노로 연습하는 이유.',
+            intro=['ENOCH 피아노 레슨실에는 실제 업라이트 피아노가 놓여 있습니다.',
+                   '디지털 피아노가 나쁘다는 이야기는 아니에요. 볼륨을 줄이거나 헤드폰을 끼면 늦은 시간에도 칠 수 있고, 관리도 쉬워서 집에서 연습하기에는 좋은 악기입니다. 다만 배우는 시간만큼은 리얼 피아노 앞에 앉는 편이 낫다고 봐요.'],
+            cmp=[('소리', '해머가 현을 때려 나는 소리, 현과 몸통이 함께 울림', '녹음된 피아노 소리를 스피커로 재생 (기종마다 차이)'),
+                 ('건반', '해머와 이어진 건반의 실제 무게와 반응', '해머 액션을 흉내 낸 건반, 기종마다 무게가 다름'),
+                 ('터치', '누르는 세기와 속도에 따라 음색까지 달라짐', '세기는 반영되지만 미세한 차이는 기종마다 다름'),
+                 ('페달', '댐퍼가 실제로 현에서 떨어지며 울림이 번짐', '울림을 소리로 흉내 냄'),
+                 ('놓인 곳', '공연장 · 입시 실기 시험장에 많음', '집 연습')],
+            why=[('손끝의 세기가, 소리가 됩니다', '리얼 피아노는 건반을 누르는 세기와 속도에 따라 소리의 크기뿐 아니라 음색까지 달라져요. 같은 음도 여리게, 단단하게, 둥글게. 터치와 다이나믹을 익히려면 이 차이가 그대로 들리는 악기가 필요합니다.'),
+                 ('건반의 무게에 손이 익어야 해요', '디지털 피아노로만 연습하다 리얼 피아노 앞에 앉으면, 건반이 무겁게 느껴지거나 소리가 생각과 다르게 나서 당황하기 쉽습니다. 평소에 익숙해 둔 손이 처음 앉는 피아노에서도 덜 흔들려요.'),
+                 ('시험장에 놓인 건, 대부분 리얼 피아노', '입시 실기 시험장에는 어쿠스틱 피아노가 놓이는 경우가 많습니다. 학교마다 다르니 지원하는 학교 요강을 꼭 확인해야 하고요. 입시 과정에서는 시험장에서도 연습한 만큼 연주할 수 있도록, 주기적으로 모의고사를 진행해요.')],
+            note='집 연습은 디지털 피아노로 그대로 하셔도 괜찮습니다. 레슨 시간에는 리얼 피아노로 터치와 소리를 확인하고, 집에서는 손에 익히는 식으로 나눠 쓰면 돼요. 학원 연습실은 수강생이 매일 1시간 무료로 이용합니다.',
+        ),
         stage=None, story=None, studio=None,
         spaces=[('images/공간/IMG_5189.jpg', 'keys', '피아노 레슨', (0.62, 1.0)),
                 ('images/공간/피아노룸_01.jpg', 'room', '피아노 레슨실', (0.7, 0.6)),
@@ -349,6 +365,21 @@ LANDINGS = [
         step_llm='방향 찾기(싱어송라이터 · 화성 중심 / 악기 중심, 경험과 목표)',
         proc_h2='나의 곡을<br>써 내려가는 과정.',
         fac_body='앨범 · 공연 현장에서 활동하며, 오랜 시간 학생을 가르쳐 온 작곡 강사진입니다.',
+        real=dict(  # 작곡도 리얼 피아노로 (2026-12-31 원장님 요청)
+            img=('images/공간/피아노방_02.jpg', (0.45, 0.6), '에녹실용음악학원 시흥점 업라이트 피아노가 있는 레슨실'),
+            label='REAL PIANO', disp='WRITE ON<br>A REAL PIANO', toc='리얼 피아노', cols=('리얼 피아노', '미디 건반 · 가상 악기'), llm_h='작곡도 리얼 피아노로 연습하는 이유',
+            h2='작곡도,<br>리얼 피아노로 연습하는 이유.',
+            intro=['작곡은 컴퓨터와 미디로도 할 수 있습니다. 그래도 곡을 쓰는 사람에게 리얼 피아노가 필요한 이유가 있어요.',
+                   'ENOCH 레슨실에는 실제 업라이트 피아노가 놓여 있습니다.'],
+            cmp=[('소리', '방 안에서 현과 몸통이 직접 울리는 소리', '컴퓨터 속 가상 악기 소리, 음색을 바꿀 수 있음'),
+                 ('화성', '코드를 누르면 여러 음이 함께 울리며 섞임', '음색과 볼륨 설정에 따라 느낌이 달라짐'),
+                 ('쓰임', '멜로디 · 코드를 바로 쳐 보고 불러 보기', '편곡 · 녹음 · 음원 작업'),
+                 ('시험', '작곡 실기에서 직접 연주하는 학교가 있음', '음원 제출 · 시퀀싱 실기 (미디 작곡)')],
+            why=[('화성은, 손으로 짚어 봐야 들립니다', '코드를 직접 누르고 그 울림을 들어 보면, 어떤 화성이 어떤 느낌을 내는지 귀와 손으로 함께 익히게 돼요. 같은 코드도 어떻게 짚느냐에 따라 느낌이 달라지거든요.'),
+                 ('떠오른 자리에서, 바로 쳐 볼 수 있어요', '컴퓨터를 켜지 않아도 멜로디와 코드를 바로 쳐 보고 불러 볼 수 있습니다. 싱어송라이터는 피아노나 기타로 내 노래를 직접 반주하게 되고요.'),
+                 ('시험장에서는, 직접 연주합니다', '작곡 실기에서 자작곡이나 자유곡을 피아노로 직접 연주하게 하는 학교가 있어요. 상위권 대학은 보통 재즈 피아노 전공 수준을 보기 때문에, 피아노 작곡 입시반은 재즈 피아노 수업을 강화해 준비합니다. 학교마다 다르니 지원하는 학교 요강은 꼭 확인해야 해요.')],
+            note='미디가 필요 없다는 이야기는 아닙니다. 피아노 작곡 입시반도 미디 작곡을 필수로 함께 배워요. 학원 연습실은 수강생이 매일 1시간 무료로 이용합니다.',
+        ),
         stage=None, story=None, studio=None,
         spaces=[('images/공간/작곡실_01.jpg', 'comp', '작곡실', (0.5, 0.6)),
                 ('images/공간/피아노_01.jpg', 'piano', '피아노', (0.4, 0.5)),
@@ -672,16 +703,16 @@ def build_landing(P):
     if R_:
         RI, RI_SZ = wimg(R_['img'][0], f'{pre}-real', 1000, 1.25, focus=R_['img'][1])
         real_html = f'''<section class="v-sec" id="real">
-{v_label('03', 'REAL ' + en)}
-<p class="v-disp">REAL<br>{en}</p>
+{v_label('03', R_.get('label', 'REAL ' + en))}
+<p class="v-disp">{R_.get('disp', 'REAL<br>' + en)}</p>
 <h2>{R_['h2']}</h2>
 {''.join(f'<p class="v-body">{x}</p>' for x in R_['intro'])}
-<div class="v-cmp" role="table" aria-label="리얼 드럼과 전자드럼 비교"><div class="h" role="row"><span role="columnheader"></span><span role="columnheader">리얼 드럼</span><span role="columnheader">전자드럼</span></div>{''.join(f'<div role="row"><span role="rowheader">{k}</span><span role="cell">{a}</span><span role="cell">{b}</span></div>' for k, a, b in R_['cmp'])}</div>
+<div class="v-cmp" role="table" aria-label="{R_["cols"][0]}와 {R_["cols"][1]} 비교"><div class="h" role="row"><span role="columnheader"></span><span role="columnheader">{R_["cols"][0]}</span><span role="columnheader">{R_["cols"][1]}</span></div>{''.join(f'<div role="row"><span role="rowheader">{k}</span><span role="cell">{a}</span><span role="cell">{b}</span></div>' for k, a, b in R_['cmp'])}</div>
 <div class="v-why v-real"><figure><img src="{RI}" alt="{R_['img'][2]}" loading="lazy" width="{RI_SZ[0]}" height="{RI_SZ[1]}"></figure>
 <ol>{''.join(f'<li><span>0{i + 1}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(R_['why']))}</ol></div>
 <p class="v-body v-note2">{R_['note']}</p>
 </section>'''
-    toc = [('intro', '소개'), ('program', '과정'), ('why', '수업 방식'), *([('real', '리얼 ' + ko)] if P.get('real') else []), ('process', '수업 과정'), ('faculty', '강사진'), ('story', '후기 · 합격'), ('facility', '시설'), ('faq', '자주 묻는 질문'), ('location', '오시는 길')]
+    toc = [('intro', '소개'), ('program', '과정'), ('why', '수업 방식'), *([('real', P['real'].get('toc', '리얼 ' + ko))] if P.get('real') else []), ('process', '수업 과정'), ('faculty', '강사진'), ('story', '후기 · 합격'), ('facility', '시설'), ('faq', '자주 묻는 질문'), ('location', '오시는 길')]
     _fq = list(P['faq'])
     _ix = next((i for i, (q, _) in enumerate(_fq) if '입시' in q), None)
     if _ix is not None:
@@ -856,7 +887,7 @@ def build_landing(P):
         sec += f"\n### {ko} 레슨 자주 묻는 질문\n" + '\n'.join(f'- Q. {q} A. {a}' for q, a in FAQS) + '\n'
         if P.get('real'):
             _R = P['real']
-            sec += f"\n### 리얼 드럼으로 배우는 이유 (전자드럼과 차이)\n- " + ' '.join(_R['intro']) + '\n' + '\n'.join(f'- {k}: 리얼 드럼은 {a} / 전자드럼은 {b}' for k, a, b in _R['cmp']) + '\n' + '\n'.join(f'- {t}: {d}' for t, d in _R['why']) + f"\n- {_R['note']}\n"
+            sec += f"\n### {_R['llm_h']}\n- " + ' '.join(_R['intro']) + '\n' + '\n'.join(f"- {k}: {_R['cols'][0]}은 {a} / {_R['cols'][1]}은 {b}" for k, a, b in _R['cmp']) + '\n' + '\n'.join(f'- {t}: {d}' for t, d in _R['why']) + f"\n- {_R['note']}\n"
         if RV:
             sec += f"\n### {ko} 수강생 후기 (네이버 플레이스)\n{vl}\n"
         l = l.replace('## 기본 정보', sec + '\n## 기본 정보', 1)
