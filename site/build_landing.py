@@ -45,7 +45,7 @@ LANDINGS = [
         programs=[
             ('01', 'ADULT HOBBY VOCAL', '성인 취미 보컬 레슨', '이런 분께',
              ['노래를 처음 배우는 입문자', '음정과 박자를 개선하고 싶은 분', '좋아하는 노래를 더 자연스럽게 부르고 싶은 분', '자신만의 음색과 표현을 찾고 싶은 분'],
-             '지금의 실력과 목표를 확인하고, 기초 발성부터 곡 표현까지 단계적으로 이어 갑니다.', ''),
+             '지금의 실력과 목표를 확인하고, 기초 발성부터 곡 표현까지 단계적으로 이어 갑니다.', '<p class="v-more"><a href="#real">성인 취미 보컬 자세히 →</a></p>'),
             ('02', 'VOCAL ENTRANCE EXAM', '실용음악과 보컬 입시', '수업 내용',
              ['실용음악과 보컬 전공 준비', '대학별 입시 방향 분석', '발성 및 음역 개발', '자유곡과 지정곡 준비', '주기적인 모의고사와 피드백'],
              '학생의 강점과 보완할 점을 살펴 목표 대학에 맞춰 준비해요. ' + EXAM_LINE, EXAM_MORE),
@@ -58,6 +58,20 @@ LANDINGS = [
         step_llm='목소리 파악(발성 · 음역 · 음정 · 리듬)',
         proc_h2='나의 목소리를<br>알아가는 과정.',
         fac_body='방송 · 앨범 · 공연 현장에서 활동하며, 오랜 시간 학생을 가르쳐 온 보컬 강사진입니다.',
+        real=dict(  # 성인 취미 보컬 섹션 (2027-01-01 원장님 요청: 보컬 페이지 안에 따로)
+            img=('images/공간/보컬부스_02.jpg', (0.5, 0.55), '에녹실용음악학원 시흥점 보컬 레슨실 마이크'),
+            label='ADULT HOBBY VOCAL', disp='JUST FOR<br>THE JOY', toc='성인 취미', llm_h='성인 취미 보컬',
+            eye='성인 취미 보컬', h2='나도 몰랐던 나의 목소리를 찾고,<br>자신감도 찾는 시간.',  # 원장님 문구 (2027-01-01)
+            intro=['좋아하는 노래를 끝까지 편하게 불러 보고 싶어서, 한 곡쯤은 자신 있게 부르고 싶어서, 그냥 노래하는 시간이 좋아서. 취미로 노래를 배우려는 이유는 사람마다 다릅니다.',
+                   'ENOCH 취미관은 누구나 입문 · 기초부터 시작하는 공간이에요. 모든 수업이 1:1이라, 다른 사람의 속도를 신경 쓰지 않고 내 목소리에만 집중할 수 있습니다.',
+                   '결혼식 축가를 준비하는 분, 오디션을 앞둔 분, 발성이나 목소리 자체를 다듬고 싶은 분, 음정이 자꾸 어긋나 고민인 분, 짧은 기간에 집중하고 싶은 분, 내 앨범을 만들고 싶은 분, 합창 · 성가대 · 찬양팀에서 노래하는 분까지. 목적에 맞춘 반도 따로 있습니다. 자세한 내용은 상담 때 안내해 드려요.'],
+            tags_h='성인 취미 보컬 · 목적별 반', tags=['축가반', '오디션반', '발성', '음성교정', '음치클리닉', '단기속성반', '앨범제작', '합창 · 성가 · 찬양팀 싱어 맞춤 클래스'],
+            why=[('처음이어도, 내 속도로', '노래를 한 번도 배워 본 적 없어도, 음정과 박자가 불안해도 괜찮습니다. 1:1 레슨에서 지금의 목소리를 함께 들어 보고, 그 자리에서부터 시작해요.'),
+                 ('나에게 맞는 음역대와 목소리', '사람마다 편하게 낼 수 있는 음역대도, 어울리는 목소리도 다릅니다. ENOCH의 성인 취미 보컬은 개인에게 맞는 음역대와 목소리를 찾는 과정이에요.'),
+                 ('부르고 싶은 노래로', '좋아하는 노래가 있다면 상담 때나 선생님을 만났을 때 말씀해 주세요. 그 노래로 수업을 이어 갈 수 있습니다.'),
+                 ('바쁜 일상에 맞춰', '평일은 밤 10시, 토요일은 오후 6시까지 운영합니다. 수업 시간은 최대한 맞춰 드리고, 1:1 수업이라 선생님 일정에 따라 조율해요. 수강생은 학원 연습실을 매일 1시간 무료로 이용할 수 있습니다.')],
+            note='더 해 보고 싶어지면 그다음도 있습니다. 합주 단체 수업으로 다른 악기와 맞춰 볼 수 있고, 자작곡이 생기면 학원 안 녹음 스튜디오 THE ENOCH STUDIO에서 음원 녹음까지 이어 갈 수 있어요.',
+        ),
         stage=('images/강사/무대_강사_01.jpg', '에녹실용음악학원 보컬 강사 무대 공연 모습'),  # 무대 위 강사진 (이름 없이, 원장님)
         story=('images/학생/스튜디오보컬_06.jpg', (0.45, 0.5), '에녹실용음악학원 스튜디오에서 노래하는 수강생'),  # 얼굴 가린 수강생 사진 (원장님 제공)
         studio=([1, 2, 3, 5], '스튜디오에서 노래하는 수강생들', '에녹실용음악학원 스튜디오에서 노래하는 수강생'),
@@ -70,7 +84,10 @@ LANDINGS = [
         faq=[('노래를 처음 시작하는데 괜찮을까요?', '괜찮습니다. 누구나 기초부터 시작하는 취미관이 따로 있고, 1:1 레슨이라 지금 내 실력에서 내 속도로 시작해요.'),
              ('음정이 불안하고 박자를 잘 못 맞춰도 배울 수 있나요?', '네. 1:1 레슨에서 지금의 발성 · 음정 · 리듬을 함께 살펴보고, 그에 맞춰 수업을 이어 갑니다.'),
              ('실용음악과 보컬 입시도 준비할 수 있나요?', '네. 보컬 전공 1:1 레슨과 함께 합주 · 화성학 · 미디작곡 단체 수업을 들을 수 있어요. ' + EXAM_LINE),
-             ('좋아하는 노래로 수업할 수 있나요?', '물론입니다. 부르고 싶은 노래가 있다면 상담 때, 또는 선생님을 만났을 때 말씀해 주세요. 그 노래로 수업을 이어 갈 수 있어요.')],
+             ('좋아하는 노래로 수업할 수 있나요?', '물론입니다. 부르고 싶은 노래가 있다면 상담 때, 또는 선생님을 만났을 때 말씀해 주세요. 그 노래로 수업을 이어 갈 수 있어요.'),
+             ('성인 취미로 배워도 되나요? 나이가 많아도 괜찮을까요?', '네. ENOCH은 모든 연령이 배우는 학원이고, 누구나 입문 · 기초부터 시작하는 취미관이 따로 있습니다. 상담 때 부르고 싶은 노래와 목표를 듣고 수업을 맞춰요.'),
+             ('축가나 오디션 준비만 따로 배울 수 있나요?', '네. 성인 취미 보컬에는 축가반 · 오디션반 · 발성 · 음성교정 · 음치클리닉 · 단기속성반 · 앨범제작, 그리고 합창 · 성가 · 찬양팀 싱어를 위한 맞춤 클래스가 따로 있습니다. 목적과 일정을 상담 때 말씀해 주시면 맞춰 안내해 드려요.'),
+             ('직장인인데 수업 시간은 어떻게 정하나요?', '평일 13:00–22:00, 토요일 10:00–18:00에 운영합니다. 수업 시간은 최대한 맞춰 드리고, 1:1 수업이라 선생님 일정에 따라 조율해요. 당일 결석은 보강이 어렵습니다.')],
         llm_target='노래를 처음 배우는 성인 · 취미생부터 실용음악과 보컬 입시생, 전문 보컬 트레이닝까지. 모든 보컬 수업은 1:1 개인 레슨',
         llm_link='시흥 보컬학원 페이지. 성인 취미 · 실용음악과 보컬 입시 · 전문 보컬 1:1 레슨, 보컬 강사진, 보컬 합격, 후기',
     ),
@@ -489,6 +506,7 @@ V_CSS = """
 .v-cmp>div span{color:#3d3a35;font-weight:300}.v-cmp>div span:nth-child(2){color:var(--bk);font-weight:500}
 .v-cmp .h span{font-size:12px!important;letter-spacing:0;color:var(--gy)!important;font-weight:400!important}
 .v-why.v-real h3{font-family:inherit;font-size:16px;letter-spacing:0;font-weight:700}
+.v-tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.v-tags li{border:1px solid var(--bk);padding:9px 16px;font-size:15px;font-weight:500}
 .v-note2{border-left:2px solid var(--bk);padding-left:14px;margin-top:28px}
 .v-why figure img{width:100%;height:auto;filter:saturate(.8)}
 .v-why ol{list-style:none;margin-top:8px}
@@ -705,9 +723,10 @@ def build_landing(P):
         real_html = f'''<section class="v-sec" id="real">
 {v_label('03', R_.get('label', 'REAL ' + en))}
 <p class="v-disp">{R_.get('disp', 'REAL<br>' + en)}</p>
-<h2>{R_['h2']}</h2>
+{f'<p class="v-eye">{R_["eye"]}</p>' if R_.get('eye') else ''}<h2>{R_['h2']}</h2>
 {''.join(f'<p class="v-body">{x}</p>' for x in R_['intro'])}
-<div class="v-cmp" role="table" aria-label="{R_["cols"][0]}와 {R_["cols"][1]} 비교"><div class="h" role="row"><span role="columnheader"></span><span role="columnheader">{R_["cols"][0]}</span><span role="columnheader">{R_["cols"][1]}</span></div>{''.join(f'<div role="row"><span role="rowheader">{k}</span><span role="cell">{a}</span><span role="cell">{b}</span></div>' for k, a, b in R_['cmp'])}</div>
+{(f'<p class="v-eye2" style="margin-top:28px">{R_["tags_h"]}</p><ul class="v-tags">' + ''.join(f'<li>{x}</li>' for x in R_['tags']) + '</ul>') if R_.get('tags') else ''}
+{'' if not R_.get('cmp') else f'''<div class="v-cmp" role="table" aria-label="{R_["cols"][0]}와 {R_["cols"][1]} 비교"><div class="h" role="row"><span role="columnheader"></span><span role="columnheader">{R_["cols"][0]}</span><span role="columnheader">{R_["cols"][1]}</span></div>{''.join(f'<div role="row"><span role="rowheader">{k}</span><span role="cell">{a}</span><span role="cell">{b}</span></div>' for k, a, b in R_['cmp'])}</div>'''}
 <div class="v-why v-real"><figure><img src="{RI}" alt="{R_['img'][2]}" loading="lazy" width="{RI_SZ[0]}" height="{RI_SZ[1]}"></figure>
 <ol>{''.join(f'<li><span>0{i + 1}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(R_['why']))}</ol></div>
 <p class="v-body v-note2">{R_['note']}</p>
@@ -887,7 +906,7 @@ def build_landing(P):
         sec += f"\n### {ko} 레슨 자주 묻는 질문\n" + '\n'.join(f'- Q. {q} A. {a}' for q, a in FAQS) + '\n'
         if P.get('real'):
             _R = P['real']
-            sec += f"\n### {_R['llm_h']}\n- " + ' '.join(_R['intro']) + '\n' + '\n'.join(f"- {k}: {_R['cols'][0]}은 {a} / {_R['cols'][1]}은 {b}" for k, a, b in _R['cmp']) + '\n' + '\n'.join(f'- {t}: {d}' for t, d in _R['why']) + f"\n- {_R['note']}\n"
+            sec += f"\n### {_R['llm_h']}\n- " + ' '.join(_R['intro']) + (f" 목적별 반: {' · '.join(_R['tags'])}" if _R.get('tags') else '') + '\n' + ''.join(f"- {k}: {_R['cols'][0]}은 {a} / {_R['cols'][1]}은 {b}\n" for k, a, b in _R.get('cmp', [])).rstrip('\n') + '\n' + '\n'.join(f'- {t}: {d}' for t, d in _R['why']) + f"\n- {_R['note']}\n"
         if RV:
             sec += f"\n### {ko} 수강생 후기 (네이버 플레이스)\n{vl}\n"
         l = l.replace('## 기본 정보', sec + '\n## 기본 정보', 1)
